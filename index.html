@@ -218,7 +218,7 @@ en:{
  p_off:"day off",p_sick:"sick leave",p_skd:"Sick days",p_wd:"Days worked",p_th:"Total hours"
 }};
 const K="hours-demo-v1";
-let db={rate:31,months:{}};
+let db={rate:0,months:{}};
 try{const r=localStorage.getItem(K);if(r)db=JSON.parse(r)}catch(e){}
 const detect=()=>{const n=((navigator.languages&&navigator.languages[0])||navigator.language||"en").toLowerCase();return n.startsWith("pl")?"pl":(n.startsWith("ru")||n.startsWith("be")||n.startsWith("uk"))?"ru":"en"};
 let ui=I18N[db.ui]?db.ui:detect();
