@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Godziny — kalkulator czasu pracy i wypłaty</title>
+<meta name="description" content="Darmowa aplikacja do liczenia godzin pracy i wypłaty netto w Polsce. Umowa zlecenie i umowa o pracę, polskie święta, raport PDF. Bez rejestracji i reklam.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Godziny — kalkulator czasu pracy i wypłaty">
+<meta property="og:description" content="Zapisuj zmiany jednym dotknięciem, a aplikacja policzy godziny i pieniądze za miesiąc. Za darmo, bez rejestracji.">
+<meta property="og:url" content="https://alexbunx.github.io/work-hours-calculator/info/">
+<meta property="og:image" content="https://alexbunx.github.io/work-hours-calculator/info/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../icon-64.png">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<meta name="theme-color" content="#000000">
+<style>
+:root{--bg:#000;--card:#1c1c1e;--tx:#fff;--mut:#9a9aa0;--ac:#d8b13c;--acx:#000;--ln:#2c2c2e;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.5 -apple-system,system-ui,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+.w{max-width:960px;margin:0 auto;padding:0 20px}
+a{color:var(--ac)}
+.lang{display:flex;justify-content:flex-end;gap:6px;padding-top:calc(env(safe-area-inset-top,0px) + 14px)}
+.lang button{font:inherit;font-size:13px;border:0;border-radius:10px;padding:6px 10px;background:var(--card);color:var(--tx);cursor:pointer}
+.lang button.on{background:var(--ac);color:var(--acx);font-weight:600}
+.hero{text-align:center;padding:28px 0 8px}
+.hero img{border-radius:22px;box-shadow:0 8px 40px rgba(216,177,60,.25)}
+@media(max-width:480px){h1{font-size:32px!important}}
+h1{font-size:40px;line-height:1.1;letter-spacing:-.8px;margin:18px 0 10px}
+.lead{color:var(--mut);font-size:19px;max-width:560px;margin:0 auto}
+.cta{display:inline-block;margin-top:24px;background:var(--ac);color:var(--acx);font-weight:700;text-decoration:none;padding:16px 30px;border-radius:16px;font-size:18px}
+.cta:active{transform:scale(.97)}
+.tags{color:var(--mut);font-size:14px;margin-top:12px}
+.shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:32px 20px 16px;margin:0 -20px;-webkit-overflow-scrolling:touch}
+.shots img{flex:none;width:240px;height:auto;border-radius:28px;border:1px solid var(--ln);scroll-snap-align:center;background:var(--card)}
+@media(min-width:1000px){.shots{justify-content:center;overflow:visible}}
+h2{font-size:26px;letter-spacing:-.4px;margin:44px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.card{background:var(--card);border-radius:18px;padding:18px}
+.card b{display:block;margin-bottom:4px}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.ic{font-size:24px;margin-bottom:8px;display:block}
+ol{margin:8px 0 0;padding-left:22px;color:var(--mut);font-size:15px}
+ol li{margin:4px 0}
+.note{color:var(--mut);font-size:14px}
+footer{text-align:center;padding:48px 0 calc(env(safe-area-inset-bottom,0px) + 40px);color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="lang" id="lang"><button data-l="pl">PL</button><button data-l="ru">RU</button><button data-l="en">EN</button></div>
+
+  <section class="hero">
+    <img src="../icon-180.png" width="96" height="96" alt="">
+    <h1 data-i="h1"></h1>
+    <p class="lead" data-i="lead"></p>
+    <a class="cta" href="../" data-i="cta"></a>
+    <div class="tags" data-i="tags"></div>
+  </section>
+
+  <div class="shots" id="shots"></div>
+
+  <h2 data-i="who_t"></h2>
+  <div class="grid">
+    <div class="card"><b>Umowa zlecenie</b><p data-i="who_z"></p></div>
+    <div class="card"><b>Umowa o pracę</b><p data-i="who_p"></p></div>
+  </div>
+
+  <h2 data-i="f_t"></h2>
+  <div class="grid">
+    <div class="card"><span class="ic">⚡</span><b data-i="f1"></b><p data-i="f1p"></p></div>
+    <div class="card"><span class="ic">📅</span><b data-i="f2"></b><p data-i="f2p"></p></div>
+    <div class="card"><span class="ic">💰</span><b data-i="f3"></b><p data-i="f3p"></p></div>
+    <div class="card"><span class="ic">📄</span><b data-i="f4"></b><p data-i="f4p"></p></div>
+    <div class="card"><span class="ic">📊</span><b data-i="f5"></b><p data-i="f5p"></p></div>
+    <div class="card"><span class="ic">🔒</span><b data-i="f6"></b><p data-i="f6p"></p></div>
+  </div>
+
+  <h2 data-i="i_t"></h2>
+  <div class="grid">
+    <div class="card"><b>iPhone</b><ol><li data-i="i_i1"></li><li data-i="i_i2"></li><li data-i="i_i3"></li></ol></div>
+    <div class="card"><b>Android</b><ol><li data-i="i_a1"></li><li data-i="i_a2"></li><li data-i="i_a3"></li></ol></div>
+  </div>
+
+  <h2 data-i="p_t"></h2>
+  <div class="card"><p data-i="p_p"></p></div>
+  <p class="note" style="margin-top:14px" data-i="disc"></p>
+
+  <div class="hero" style="padding-top:20px"><a class="cta" href="../" data-i="cta"></a></div>
+
+  <footer><a href="https://docs.google.com/forms/d/e/1FAIpQLSe16nd2fWqV62IXGQYWcY2Y6QzOkCPnpTUR6yst1VxJNny38A/viewform" target="_blank" rel="noopener" data-i="fb"></a></footer>
+</div>
+<script>
+const T={
+pl:{h1:"Godziny i wypłata — policzone za Ciebie",lead:"Zapisuj zmiany jednym dotknięciem, a aplikacja policzy godziny i pieniądze netto za cały miesiąc.",cta:"Otwórz aplikację",tags:"Za darmo · bez rejestracji · bez reklam · PL / RU / EN",
+ who_t:"Dla kogo",who_z:"Wszystkie godziny po jednej stawce. Wpisz stawkę netto i zapisuj zmiany — kwota liczy się sama.",who_p:"Dodatki za nadgodziny, niedziele i święta, płatny urlop i chorobowe. Typowy schemat firm, według Kodeksu pracy albo własny.",
+ f_t:"Co potrafi",f1:"Zmiana jednym dotknięciem",f1p:"Ustaw swoje godziny, np. 6:00–14:00, i przerwę. Dzień zapisujesz jednym przyciskiem.",
+ f2:"Kalendarz z polskimi świętami",f2p:"Dni pracy, chorobowe, urlop i dni wolne w kolorach. Święta zaznaczone, także Wigilia.",
+ f3:"Wypłata od razu",f3p:"Suma netto za miesiąc, porównanie z poprzednim miesiącem i podsumowanie roku.",
+ f4:"Raport PDF",f4p:"Wykaz godzin za miesiąc do wysłania szefowi lub agencji. Bez kwot, po polsku, rosyjsku lub angielsku.",
+ f5:"Ukrywanie kwot",f5p:"Jedno dotknięcie i kwoty się rozmywają, gdy ktoś patrzy Ci przez ramię.",
+ f6:"Twoje dane zostają u Ciebie",f6p:"Bez konta i bez serwera. Wpisy są zapisane tylko w telefonie, a kopię zapisujesz do pliku.",
+ i_t:"Jak zainstalować na telefonie",i_i1:"Otwórz aplikację w Safari.",i_i2:"Naciśnij „Udostępnij” (kwadrat ze strzałką).",i_i3:"Wybierz „Do ekranu początkowego”.",
+ i_a1:"Otwórz aplikację w Chrome.",i_a2:"Naciśnij ⋮ w rogu.",i_a3:"Wybierz „Zainstaluj aplikację”.",
+ p_t:"Prywatność",p_p:"Aplikacja nie ma kont ani serwera i niczego nie wysyła. Wszystko, co wpisujesz, zostaje w przeglądarce na Twoim urządzeniu. Raz w miesiącu zapisz kopię zapasową w ustawieniach, żeby nie stracić danych przy zmianie telefonu.",
+ disc:"Kwoty są orientacyjne. Zasady dodatków różnią się między firmami, a chorobowe i urlop liczone są w uproszczeniu. Porównuj wynik z paskiem wypłaty.",
+ fb:"Masz pomysł albo znalazłeś błąd? Napisz do nas",title:"Godziny — kalkulator czasu pracy i wypłaty"},
+ru:{h1:"Часы и зарплата — посчитаны за вас",lead:"Записывайте смены одним нажатием, а приложение посчитает часы и деньги netto за весь месяц.",cta:"Открыть приложение",tags:"Бесплатно · без регистрации · без рекламы · PL / RU / EN",
+ who_t:"Для кого",who_z:"Все часы по одной ставке. Укажите ставку netto и записывайте смены — сумма считается сама.",who_p:"Надбавки за переработку, воскресенья и праздники, оплачиваемый отпуск и больничный. Типичная схема фирм, по Kodeks pracy или своя.",
+ f_t:"Что умеет",f1:"Смена одним нажатием",f1p:"Настройте свои часы, например 6:00–14:00, и перерыв. День записывается одной кнопкой.",
+ f2:"Календарь с польскими праздниками",f2p:"Рабочие дни, больничные, отпуск и выходные разными цветами. Праздники отмечены, включая Сочельник.",
+ f3:"Зарплата сразу",f3p:"Сумма netto за месяц, сравнение с прошлым месяцем и итоги года.",
+ f4:"PDF-отчёт",f4p:"Список часов за месяц, чтобы отправить начальнику или в агентство. Без сумм, на польском, русском или английском.",
+ f5:"Скрытие сумм",f5p:"Одно нажатие — и цифры размываются, если кто-то смотрит через плечо.",
+ f6:"Данные остаются у вас",f6p:"Без аккаунта и без сервера. Записи хранятся только в телефоне, а копию можно сохранить в файл.",
+ i_t:"Как установить на телефон",i_i1:"Откройте приложение в Safari.",i_i2:"Нажмите «Поделиться» (квадрат со стрелкой).",i_i3:"Выберите «На экран Домой».",
+ i_a1:"Откройте приложение в Chrome.",i_a2:"Нажмите ⋮ в углу.",i_a3:"Выберите «Установить приложение».",
+ p_t:"Приватность",p_p:"У приложения нет аккаунтов и сервера, оно ничего никуда не отправляет. Всё, что вы вводите, остаётся в браузере на вашем устройстве. Раз в месяц сохраняйте резервную копию в настройках, чтобы не потерять данные при смене телефона.",
+ disc:"Суммы ориентировочные. Правила надбавок у фирм разные, а больничный и отпуск считаются упрощённо. Сверяйте с расчётным листком.",
+ fb:"Есть идея или нашли ошибку? Напишите нам",title:"Часы — калькулятор рабочего времени и зарплаты"},
+en:{h1:"Your hours and pay, worked out for you",lead:"Log a shift with one tap and the app works out your hours and net pay for the whole month.",cta:"Open the app",tags:"Free · no sign-up · no ads · PL / RU / EN",
+ who_t:"Who it's for",who_z:"All hours at one rate. Enter your net rate, log your shifts and the total adds itself up.",who_p:"Overtime, Sunday and holiday premiums, paid vacation and sick pay. The typical employer scheme, the Labour Code, or your own.",
+ f_t:"What it does",f1:"One-tap shifts",f1p:"Set your own hours, e.g. 6:00–14:00, and your break. Log a day with one button.",
+ f2:"Calendar with Polish holidays",f2p:"Work days, sick leave, vacation and days off in colour. Public holidays are marked, Christmas Eve included.",
+ f3:"Pay at a glance",f3p:"Net total for the month, comparison with last month and a yearly summary.",
+ f4:"PDF report",f4p:"A monthly list of hours to send to your boss or agency. No amounts, in Polish, Russian or English.",
+ f5:"Hide amounts",f5p:"One tap blurs the numbers when someone is looking over your shoulder.",
+ f6:"Your data stays with you",f6p:"No account and no server. Entries live only on your phone, and you can save a backup to a file.",
+ i_t:"Install it on your phone",i_i1:"Open the app in Safari.",i_i2:"Tap Share (the square with an arrow).",i_i3:"Choose “Add to Home Screen”.",
+ i_a1:"Open the app in Chrome.",i_a2:"Tap ⋮ in the corner.",i_a3:"Choose “Install app”.",
+ p_t:"Privacy",p_p:"The app has no accounts and no server, and sends nothing anywhere. Everything you enter stays in the browser on your device. Save a backup in settings once a month so you don't lose your data when you change phones.",
+ disc:"Amounts are estimates. Premium rules differ between employers, and sick pay and vacation are calculated in a simplified way. Check against your payslip.",
+ fb:"Have an idea or found a bug? Tell us",title:"Hours — work time and pay calculator"}};
+const SHOTS=[1,2,3,4],ALT={pl:"Zrzut ekranu aplikacji",ru:"Скриншот приложения",en:"App screenshot"};
+let L;try{L=localStorage.getItem("info-lang")}catch(e){}
+if(!T[L]){const n=((navigator.languages&&navigator.languages[0])||navigator.language||"pl").toLowerCase();L=/^(ru|be|uk)/.test(n)?"ru":n.startsWith("en")?"en":"pl"}
+function apply(){
+  document.documentElement.lang=L;document.title=T[L].title;
+  document.querySelectorAll("[data-i]").forEach(e=>e.textContent=T[L][e.dataset.i]);
+  document.querySelectorAll("#lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===L));
+  document.getElementById("shots").innerHTML=SHOTS.map(i=>'<img src="s'+i+'-'+L+'.jpg" width="390" height="844" loading="lazy" alt="'+ALT[L]+'">').join("");
+}
+document.querySelectorAll("#lang button").forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem("info-lang",L)}catch(e){}apply()});
+apply();
+</script>
+</body>
+</html>

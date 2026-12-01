@@ -1,62 +1,81 @@
-# Инструкция — README
+# Godziny — kalkulator czasu pracy
 
-## Что это
+Prosta aplikacja do zapisywania przepracowanych godzin. Zaznaczasz, w które dni i ile godzin pracowałeś, a ona liczy podsumowanie miesiąca, kwotę do wypłaty i tworzy raport PDF.
 
-Простое приложение для учёта рабочих часов. Вы отмечаете, в какие дни и сколько часов работали, а оно считает итоги за месяц и сумму к выплате и умеет сделать PDF-отчёт.
+**Otwórz aplikację:** https://alexbunx.github.io/work-hours-calculator
 
-**Открыть приложение:** https://alexbunx.github.io/work-hours-calculator
+**Strona o aplikacji (do udostępniania):** https://alexbunx.github.io/work-hours-calculator/info/
 
-Это тестовая версия. Она пустая: чужих данных в ней нет, ставку и часы каждый вводит сам. Нам важно узнать, насколько всё понятно и удобно, поэтому, пожалуйста, пользуйтесь и пишите, что не так.
+Darmowa, bez rejestracji i bez reklam. Działa po polsku, rosyjsku i angielsku.
 
-## Как открыть на телефоне как обычное приложение
+*Wersja po rosyjsku — niżej. Русская версия — ниже.*
 
-Устанавливать ничего из магазина не нужно. Достаточно один раз добавить значок на главный экран.
+## Dla kogo
 
-**iPhone**
-1. Откройте ссылку выше в браузере Safari (не в Telegram, не в Instagram и не в других приложениях).
-2. Нажмите кнопку «Поделиться» (квадрат со стрелкой вверх).
-3. Выберите «На экран Домой» и нажмите «Добавить».
+Dla osób w Polsce, które pracują za stawkę godzinową:
 
-**Android**
-1. Откройте ссылку выше в браузере Chrome.
-2. Нажмите три точки ⋮ в углу.
-3. Выберите «Установить приложение» (или «Добавить на главный экран»).
+- **umowa zlecenie** — wszystkie godziny po jednej stawce;
+- **umowa o pracę** — z dodatkami za nadgodziny, za niedziele i święta oraz płatnym urlopem.
 
-**Компьютер:** просто откройте ссылку в любом браузере.
+## Jak zainstalować na telefonie
 
-## Как пользоваться: три шага
+Nie trzeba niczego pobierać ze sklepu, wystarczy raz dodać ikonę na ekran główny.
 
-1. Откройте блок **«Настройки»** и укажите свою ставку за час (netto, то есть на руки).
-2. Откройте блок **«Запись дня»** и нажмите «7:00–15:00» или «7:00–17:00», чтобы записать смену одним нажатием. Другое время можно ввести в полях «С» и «До».
-3. Итоги за месяц и сумма видны наверху страницы.
+**iPhone:** otwórz link w Safari, naciśnij „Udostępnij” (kwadrat ze strzałką), wybierz „Do ekranu początkowego”.
 
-Все блоки на странице сворачиваются и раскрываются нажатием на заголовок: «Запись дня», «Настройки», «Календарь», «Записи за месяц», «Отчёт (PDF)».
+**Android:** otwórz link w Chrome, naciśnij ⋮ i wybierz „Zainstaluj aplikację” albo „Dodaj do ekranu głównego”.
 
-## Что полезно проверить
+**Komputer:** wystarczy otworzyć link w przeglądarce.
 
-1. **Календарь.** Нажмите на день в календаре: он выберется, а карточка дня раскроется сама. Цвет дня показывает, что в нём записано: жёлтый — рабочий день, красный — больничный, синий — отпуск, серый — выходной. Месяц листается свайпом по календарю (проведите пальцем вбок) или стрелками. Нажатие на название месяца возвращает к сегодняшнему дню.
-2. **Выходной, больничный и отпуск.** Для этого есть кнопки «Выходной», «Больничный» и «Отпуск». Больничный оплачивается как процент от средней ставки за час (по умолчанию 80%, процент можно изменить). Отпуск не оплачивается при umowa zlecenie и оплачивается по средней ставке при umowa o pracę.
-3. **Скрыть сумму.** Нажмите на значок глаза в карточке с итогами или на саму сумму: цифры размоются, чтобы их не увидели посторонние. Ещё одно нажатие возвращает их. Выбор запоминается.
-4. **Тип договора.** В «Настройках» есть галочка «Umowa o pracę: надбавки и оплата отпуска». Когда она выключена (umowa zlecenie), все часы считаются по одной ставке, а отпуск не оплачивается. Когда включена: 9–10-й час +50%, с 11-го часа +100%, работа в субботу или воскресенье +100% за весь день, отпуск оплачивается по средней ставке.
-5. **PDF-отчёт.** В блоке «Отчёт (PDF)» можно создать отчёт за месяц. В нём только даты, дни недели и часы, без денег. Выходные дни в отчёт не попадают, а больничные и отпуска показаны отдельными цветными строками и в «Всего часов» не входят. Язык отчёта: русский, польский или английский. После нажатия «Сформировать PDF за месяц» откроется меню «Поделиться» или файл скачается.
-6. **Языки.** Кнопки RU / PL / EN в правом верхнем углу переключают язык. Все надписи должны смениться, а суммы и даты остаться прежними. Если заметите непереведённое слово или перевод, который звучит неестественно, напишите, где именно.
+## Jak zacząć
 
-## Важно знать
+Przy pierwszym uruchomieniu aplikacja zada cztery krótkie pytania: język, rodzaj umowy, stawka netto i Twoja zwykła zmiana z przerwą. Potem wszystko jest gotowe.
 
-- **Ваши записи хранятся только на вашем телефоне или компьютере.** Они никуда не отправляются, и другие тестеры их не видят.
-- **Если очистить данные браузера или сайта, записи пропадут.** Резервного копирования в тестовой версии нет, поэтому пока тестируете, не очищайте данные сайта.
-- Приложение, добавленное на главный экран, и сайт в браузере могут показывать разные записи, потому что хранят их отдельно.
-- Это тестовая версия, а не бухгалтерская программа. Суммы ориентировочные: сверяйте их со своим расчётным листком.
+Później w **„Ustawieniach”** możesz zmienić stawkę, dodać kolejne przyciski zmian, ustawić niepłatną przerwę i — przy umowie o pracę — wybrać **schemat dodatków**: typowy (od 9. godziny +50%, od 11. godziny +100%), według Kodeksu pracy albo własny.
 
-## Чего приложение пока не умеет
+## Co potrafi
 
-- Праздничные дни в будни не определяются, надбавка за них не начисляется. Выходными для надбавок считаются только суббота и воскресенье.
-- Средняя ставка (для больничного и отпуска) считается по отработанным дням текущего месяца. За прошлые месяцы она не берётся. Если в месяце ещё нет отработанных дней, используется обычная ставка.
-- Нет синхронизации между устройствами: на телефоне и на компьютере записи будут разными.
-- Языков три: русский, польский и английский. Других пока нет.
+- Kalendarz z kolorami: dzień pracy, chorobowe, urlop, dzień wolny. Polskie święta zaznaczone są na czerwono.
+- Dodatki za nadgodziny, niedziele i święta (dla umowy o pracę).
+- Chorobowe jako procent średniej stawki (domyślnie 80%).
+- Raport PDF za miesiąc — tylko daty i godziny, bez pieniędzy. Po polsku, rosyjsku lub angielsku.
+- Ukrywanie kwot jednym dotknięciem oka.
+- Niepłatna przerwa odejmowana od godzin zmiany.
+- Porównanie z poprzednim miesiącem i podsumowanie roku.
+- Kopia zapasowa do pliku i przywracanie z pliku, z przypomnieniem raz w miesiącu.
 
-## Как оставить отзыв
+## Prywatność
 
-Заполните [форму обратной связи](https://docs.google.com/forms/d/e/1FAIpQLSe16nd2fWqV62IXGQYWcY2Y6QzOkCPnpTUR6yst1VxJNny38A/viewform) или нажмите «Оставить отзыв» внизу страницы приложения. Можно и просто написать тому, кто прислал вам ссылку.
+Twoje wpisy są zapisane **tylko na Twoim urządzeniu**. Aplikacja nigdzie ich nie wysyła i nikt inny ich nie widzi.
 
-Что полезно указать: что вы делали, что ожидали увидеть, что получилось и на каком телефоне (модель и браузер). Скриншоты очень помогают.
+Dlatego warto raz w miesiącu zapisać **kopię zapasową** (Ustawienia → Kopia zapasowa). Jeśli wyczyścisz dane przeglądarki albo zmienisz telefon, bez kopii wpisy znikną.
+
+## Ważne
+
+To kalkulator pomocniczy, a nie program księgowy. Kwoty są orientacyjne: zasady dodatków różnią się między firmami, a chorobowe i urlop liczone są w uproszczeniu (ze średniej bieżącego miesiąca). Zawsze porównuj wynik z paskiem wypłaty.
+
+## Opinie
+
+Znalazłeś błąd albo masz pomysł? Wypełnij [formularz](https://docs.google.com/forms/d/e/1FAIpQLSe16nd2fWqV62IXGQYWcY2Y6QzOkCPnpTUR6yst1VxJNny38A/viewform) albo naciśnij link na dole aplikacji.
+
+---
+
+# Часы — калькулятор рабочего времени (по-русски)
+
+Простое приложение для учёта рабочих часов в Польше. Отмечаете, в какие дни и сколько часов работали, а оно считает итоги за месяц, сумму к выплате и делает PDF-отчёт.
+
+**Открыть:** https://alexbunx.github.io/work-hours-calculator — бесплатно, без регистрации и рекламы.
+
+**Страница о приложении (чтобы делиться):** https://alexbunx.github.io/work-hours-calculator/info/
+
+**Как начать:** при первом запуске приложение задаст четыре вопроса — язык, тип договора, ставку netto и вашу обычную смену с перерывом. Потом в «Настройках» можно добавить другие смены, изменить перерыв и для umowa o pracę выбрать схему надбавок: типичную (с 9-го часа +50%, с 11-го +100%), по Kodeks pracy или свою.
+
+**Что умеет:** смены одной кнопкой, календарь с польскими праздниками, надбавки, больничный и отпуск, сравнение с прошлым месяцем, итоги года, PDF-отчёт без сумм, скрытие сумм, резервная копия в файл с напоминанием раз в месяц.
+
+**На телефон:** iPhone — Safari → «Поделиться» → «На экран Домой». Android — Chrome → ⋮ → «Установить приложение».
+
+**Данные** хранятся только на вашем устройстве и никуда не отправляются. Раз в месяц сохраняйте резервную копию в файл (Настройки → Резервная копия), иначе при очистке браузера или смене телефона записи пропадут.
+
+**Суммы ориентировочные:** правила надбавок у работодателей разные, больничный и отпуск считаются упрощённо. Сверяйте с расчётным листком.
+
+**Отзывы:** [форма обратной связи](https://docs.google.com/forms/d/e/1FAIpQLSe16nd2fWqV62IXGQYWcY2Y6QzOkCPnpTUR6yst1VxJNny38A/viewform) или ссылка внизу приложения.

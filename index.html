@@ -94,6 +94,30 @@ button:active{transform:scale(.97)}
 #sm,#sk,.mny{transition:filter .25s ease}
 .hide #sm,.hide #sk,.hide .mny{filter:blur(10px);user-select:none;-webkit-user-select:none}
 .big{cursor:pointer}
+.cd.hd{color:var(--rd)}
+.shr{display:grid;grid-template-columns:1fr 1fr 44px;gap:8px;margin-bottom:8px;align-items:center}
+.shr input{height:46px;min-width:0;-webkit-appearance:none;appearance:none}
+.chips button{min-width:0}
+#prbox[hidden]{display:none}
+#bkr[hidden],#onb[hidden]{display:none}
+#bkr{display:flex;flex-direction:column;gap:10px;border:1px solid var(--ac)}
+#bkr p{margin:0;font-size:15px}
+.yr{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--ln);cursor:pointer}
+.yr:last-child{border:0;font-weight:600;cursor:default}
+.yr small{color:var(--mut)}
+#onb{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 16px) 20px 32px}
+#onb .in{max-width:460px;margin:0 auto;display:flex;flex-direction:column;gap:14px;min-height:100%}
+#onb h2{font-size:28px;margin:24px 0 0;letter-spacing:-.4px}
+#onb p{margin:0;color:var(--mut)}
+#onb .opt{display:block;width:100%;text-align:left;padding:16px;border:1px solid var(--ln);background:var(--card)}
+#onb .opt b{display:block}#onb .opt small{color:var(--mut)}
+#onb .opt.on{border-color:var(--ac);outline:2px solid var(--ac)}
+#onb .dots{display:flex;gap:6px;justify-content:center;margin-top:auto;padding-top:20px}
+#onb .dots i{width:7px;height:7px;border-radius:50%;background:var(--ln)}#onb .dots i.on{background:var(--ac)}
+#onb .top{display:flex;justify-content:space-between;align-items:center}
+#onb .top button{background:none;color:var(--mut);min-height:36px;padding:6px 0}
+#onb .lng{display:flex;gap:8px}#onb .lng button{flex:1}
+#onb .lng button.on{background:var(--ac);color:var(--acx);font-weight:600}
 </style>
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -104,6 +128,7 @@ button:active{transform:scale(.97)}
 <body>
 <div class="lang" id="lang"><button data-l="ru">RU</button><button data-l="pl">PL</button><button data-l="en">EN</button></div>
 
+<div class="card" id="bkr" hidden><p data-i="bkr_t"></p><div class="acts" style="margin:0"><button class="p" id="bkrs" style="flex:1" data-i="bk_save"></button><button id="bkrl" style="flex:1" data-i="later"></button></div></div>
 <div class="nav"><button id="prev">‹</button><h1 id="mt"></h1><button id="next">›</button></div>
 
 <div class="card sum">
@@ -119,7 +144,7 @@ button:active{transform:scale(.97)}
   <summary><span data-i="ed_t"></span> · <span id="sel"></span></summary>
   <div class="edh"><button class="x" id="clr">✕</button></div>
   <label data-i="shift"></label>
-  <div class="chips"><button id="q8"></button><button id="q10"></button></div>
+  <div class="chips" id="chips"></div>
   <div class="row">
     <div><label data-i="lbl_day"></label><input id="d" type="number" inputmode="numeric" min="1" max="31"></div>
     <div><label data-i="lbl_hours"></label><input id="h" type="number" inputmode="decimal" step="0.25"></div>
@@ -134,13 +159,35 @@ button:active{transform:scale(.97)}
   <summary><span data-i="settings"></span> · <span id="setv"></span></summary>
   <div class="rate" style="margin-top:12px"><label style="margin:0" data-i="rate"></label><input id="rate" type="number" inputmode="decimal" step="0.5"></div>
   <label class="tg"><input id="prem" type="checkbox"><span data-i="prem"></span></label>
+  <div id="prbox" style="margin-top:12px">
+    <label data-i="pr_preset"></label>
+    <select id="prs"><option value="typ" data-i="pr_typ"></option><option value="kp" data-i="pr_kp"></option><option value="own" data-i="pr_own"></option></select>
+    <div class="row" style="margin-top:10px">
+      <div><label data-i="pr_t1"></label><input id="pt1" type="number" inputmode="decimal" step="0.5"></div>
+      <div><label data-i="pr_p1"></label><input id="pp1" type="number" inputmode="decimal" step="5"></div>
+      <div><label data-i="pr_t2"></label><input id="pt2" type="number" inputmode="decimal" step="0.5"></div>
+      <div><label data-i="pr_p2"></label><input id="pp2" type="number" inputmode="decimal" step="5"></div>
+    </div>
+    <div class="rate"><label style="margin:0" data-i="pr_we"></label><input id="pwe" type="number" inputmode="decimal" step="5"></div>
+    <label class="tg"><input id="psat" type="checkbox"><span data-i="pr_sat"></span></label>
+  </div>
   <div class="ph" id="premhint"></div>
   <div class="rate" style="margin-top:12px"><label style="margin:0" data-i="sp"></label><input id="sp" type="number" inputmode="decimal" step="1"></div>
+  <div class="rate" style="margin-top:12px"><label style="margin:0" data-i="brk"></label><input id="brk" type="number" inputmode="numeric" step="5" min="0"></div>
+  <label style="margin-top:16px" data-i="shifts"></label>
+  <div id="shl"></div>
+  <button id="shadd" style="width:100%" data-i="sh_add"></button>
+  <label style="margin-top:16px" data-i="bk_t"></label>
+  <div class="acts" style="margin-top:0"><button id="bks" style="flex:1" data-i="bk_save"></button><button id="bkl" style="flex:1" data-i="bk_load"></button></div>
+  <input id="bkf" type="file" accept=".json,application/json,text/plain" hidden>
+  <div class="ph" id="bkmsg" data-i="bk_hint"></div>
 </details>
 
 <details class="card" id="calcard"><summary data-i="cal_t"></summary><div class="cal" id="cal"></div></details>
 
 <details class="card" id="lw"><summary id="lsum"></summary><div id="list"></div></details>
+
+<details class="card" id="yc"><summary id="ysum"></summary><div id="ylist" style="margin-top:6px"></div></details>
 
 <details class="card" id="rp">
   <summary data-i="rep_title"></summary>
@@ -152,17 +199,31 @@ button:active{transform:scale(.97)}
   <div id="pdfmsg" style="color:var(--mut);font-size:14px;margin-top:8px"></div>
 </details>
 
-<div class="card" style="text-align:center;font-size:15px"><a href="https://docs.google.com/forms/d/e/1FAIpQLSe16nd2fWqV62IXGQYWcY2Y6QzOkCPnpTUR6yst1VxJNny38A/viewform" target="_blank" rel="noopener" style="color:var(--ac)">Оставить отзыв · Send feedback · Prześlij opinię</a></div>
+<div class="card" style="text-align:center;font-size:15px"><a href="https://docs.google.com/forms/d/e/1FAIpQLSe16nd2fWqV62IXGQYWcY2Y6QzOkCPnpTUR6yst1VxJNny38A/viewform" target="_blank" rel="noopener" style="color:var(--ac)">Prześlij opinię · Оставить отзыв · Send feedback</a></div>
+<div id="onb" hidden><div class="in" id="onbin"></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
-const TITLE_SUFFIX=" — demo";
+const TITLE_SUFFIX="";
 const I18N={
 ru:{
  mo:["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"],
  wdn:["вс","пн","вт","ср","чт","пт","сб"],
  title:"Часы",settings:"Настройки",shift:"Смена",cs_off:"вых",cs_sick:"бол",cs_vac:"отп",sd:"дней",sh:"часов",sa:"средн./день",sm:"netto за месяц",
  rate:"Ставка, zł/час (netto)",prem:"Umowa o pracę: надбавки и оплата отпуска",sp:"Больничный, % от ставки",
- premOn:"9–10 ч: +50%, с 11 ч: +100%, работа в сб/вс: +100% за весь день. Отпуск оплачивается по средней ставке. Надбавки за месяц: +{x} zł",
+ premOn:"Праздничные дни считаются как воскресенье. Отпуск оплачивается по средней ставке. Надбавки за месяц: +{x} zł",
+ cmp:"К прошлому месяцу: {h} ч, {p} zł",yr_t:"Итоги {y} года",total:"Всего",brk:"Неоплачиваемый перерыв, мин",
+ bkr_t:"Записи хранятся только на этом телефоне. Сохраните резервную копию, чтобы не потерять их.",later:"Позже",
+ ob_skip:"Пропустить",ob_next:"Далее",ob_back:"‹ Назад",ob_done:"Начать",ob_lang:"Язык",
+ ob1_t:"Учёт рабочих часов",ob1_p:"Записывайте смены, а приложение посчитает часы и деньги за месяц. Данные хранятся только на вашем телефоне.",
+ ob2_t:"Какой у вас договор?",ob2_ad:"Все часы по одной ставке",ob2_bd:"С надбавками за переработку, воскресенья и праздники",
+ ob3_t:"Ставка за час",ob3_p:"Netto, то есть на руки. Её можно изменить позже в настройках.",
+ ob4_t:"Обычная смена",ob4_p:"Она станет кнопкой: день записывается одним нажатием. Другие смены можно добавить в настройках.",ob4_h:"Оплачиваемых часов: {h}",
+ pr_preset:"Схема надбавок",pr_typ:"Типичная (как в большинстве фирм)",pr_kp:"Kodeks pracy",pr_own:"Своя",
+ pr_t1:"Первая надбавка после, ч",pr_p1:"Первая надбавка, %",pr_t2:"Вторая надбавка после, ч",pr_p2:"Вторая надбавка, %",
+ pr_we:"Вс и праздники: % за весь день",pr_sat:"Суббота как воскресенье",
+ shifts:"Кнопки смен",sh_add:"+ Добавить смену",hol:"праздник",
+ bk_t:"Резервная копия",bk_save:"Сохранить в файл",bk_load:"Восстановить",bk_ok:"Данные восстановлены",bk_bad:"Этот файл не похож на копию данных",
+ bk_confirm:"Заменить все текущие записи данными из файла?",bk_hint:"Записи хранятся только на этом устройстве. Сохраняйте копию раз в месяц.",
  premOff:"Выключено: все часы по одной ставке, отпуск не оплачивается (umowa zlecenie).",
  lbl_day:"День",lbl_hours:"Часов",lbl_from:"С",lbl_to:"До",
  vac:"Отпуск",li_vac:"отпуск",p_vac:"отпуск",p_vacd:"Дней отпуска",vac_line:"Дней отпуска: {n} ({h} ч), оплата {p} zł",
@@ -182,7 +243,20 @@ pl:{
  wdn:["nd","pn","wt","śr","cz","pt","sb"],
  title:"Godziny",settings:"Ustawienia",shift:"Zmiana",cs_off:"wol.",cs_sick:"chor.",cs_vac:"urlop",sd:"dni",sh:"godzin",sa:"śr./dzień",sm:"netto za miesiąc",
  rate:"Stawka, zł/godz. (netto)",prem:"Umowa o pracę: dodatki i płatny urlop",sp:"Chorobowe, % stawki",
- premOn:"Godz. 9–10: +50%, od 11 godz.: +100%, praca w sob./niedz.: +100% za cały dzień. Urlop płatny wg średniej stawki. Dodatki w miesiącu: +{x} zł",
+ premOn:"Święta liczone są jak niedziela. Urlop płatny wg średniej stawki. Dodatki w miesiącu: +{x} zł",
+ cmp:"Względem poprzedniego miesiąca: {h} godz., {p} zł",yr_t:"Podsumowanie {y}",total:"Razem",brk:"Przerwa niepłatna, min",
+ bkr_t:"Wpisy są zapisane tylko na tym telefonie. Zapisz kopię zapasową, żeby ich nie stracić.",later:"Później",
+ ob_skip:"Pomiń",ob_next:"Dalej",ob_back:"‹ Wstecz",ob_done:"Zaczynamy",ob_lang:"Język",
+ ob1_t:"Ewidencja godzin pracy",ob1_p:"Zapisuj zmiany, a aplikacja policzy godziny i pieniądze za miesiąc. Dane zostają tylko na Twoim telefonie.",
+ ob2_t:"Jaką masz umowę?",ob2_ad:"Wszystkie godziny po jednej stawce",ob2_bd:"Z dodatkami za nadgodziny, niedziele i święta",
+ ob3_t:"Stawka za godzinę",ob3_p:"Netto, czyli na rękę. Możesz ją zmienić później w ustawieniach.",
+ ob4_t:"Zwykła zmiana",ob4_p:"Stanie się przyciskiem: dzień zapiszesz jednym dotknięciem. Kolejne zmiany dodasz w ustawieniach.",ob4_h:"Płatnych godzin: {h}",
+ pr_preset:"Schemat dodatków",pr_typ:"Typowy (jak w większości firm)",pr_kp:"Kodeks pracy",pr_own:"Własny",
+ pr_t1:"Pierwszy dodatek po, godz.",pr_p1:"Pierwszy dodatek, %",pr_t2:"Drugi dodatek po, godz.",pr_p2:"Drugi dodatek, %",
+ pr_we:"Niedziele i święta: % za cały dzień",pr_sat:"Sobota jak niedziela",
+ shifts:"Przyciski zmian",sh_add:"+ Dodaj zmianę",hol:"święto",
+ bk_t:"Kopia zapasowa",bk_save:"Zapisz do pliku",bk_load:"Przywróć",bk_ok:"Dane przywrócone",bk_bad:"Ten plik nie wygląda na kopię danych",
+ bk_confirm:"Zastąpić wszystkie obecne wpisy danymi z pliku?",bk_hint:"Wpisy są zapisane tylko na tym urządzeniu. Zapisuj kopię raz w miesiącu.",
  premOff:"Wyłączone: wszystkie godziny po jednej stawce, urlop nieopłacany (umowa zlecenie).",
  lbl_day:"Dzień",lbl_hours:"Godziny",lbl_from:"Od",lbl_to:"Do",
  vac:"Urlop",li_vac:"urlop",p_vac:"urlop",p_vacd:"Dni urlopu",vac_line:"Dni urlopu: {n} ({h} godz.), wypłata {p} zł",
@@ -202,7 +276,20 @@ en:{
  wdn:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],
  title:"Hours",settings:"Settings",shift:"Shift",cs_off:"off",cs_sick:"sick",cs_vac:"vac",sd:"days",sh:"hours",sa:"avg/day",sm:"net for the month",
  rate:"Rate, zł/hour (net)",prem:"Umowa o pracę: premiums and paid vacation",sp:"Sick pay, % of rate",
- premOn:"Hours 9–10: +50%, from hour 11: +100%, work on Sat/Sun: +100% for the whole day. Vacation is paid at the average rate. Premiums this month: +{x} zł",
+ premOn:"Public holidays count as Sundays. Vacation is paid at the average rate. Premiums this month: +{x} zł",
+ cmp:"vs last month: {h} h, {p} zł",yr_t:"{y} summary",total:"Total",brk:"Unpaid break, min",
+ bkr_t:"Your entries are stored only on this phone. Save a backup so you don't lose them.",later:"Later",
+ ob_skip:"Skip",ob_next:"Next",ob_back:"‹ Back",ob_done:"Get started",ob_lang:"Language",
+ ob1_t:"Track your work hours",ob1_p:"Log your shifts and the app works out your hours and pay for the month. Your data stays on your phone.",
+ ob2_t:"What's your contract?",ob2_ad:"All hours at one rate",ob2_bd:"With overtime, Sunday and holiday premiums",
+ ob3_t:"Hourly rate",ob3_p:"Net, i.e. take-home. You can change it later in settings.",
+ ob4_t:"Your usual shift",ob4_p:"It becomes a button, so you log a day with one tap. Add more shifts in settings.",ob4_h:"Paid hours: {h}",
+ pr_preset:"Premium scheme",pr_typ:"Typical (most employers)",pr_kp:"Kodeks pracy",pr_own:"Custom",
+ pr_t1:"First premium after, h",pr_p1:"First premium, %",pr_t2:"Second premium after, h",pr_p2:"Second premium, %",
+ pr_we:"Sundays and holidays: % for the whole day",pr_sat:"Treat Saturday like Sunday",
+ shifts:"Shift buttons",sh_add:"+ Add shift",hol:"holiday",
+ bk_t:"Backup",bk_save:"Save to file",bk_load:"Restore",bk_ok:"Data restored",bk_bad:"This file doesn't look like a backup",
+ bk_confirm:"Replace all current entries with the data from the file?",bk_hint:"Entries are stored only on this device. Save a backup once a month.",
  premOff:"Off: all hours at one rate, vacation is unpaid (umowa zlecenie).",
  lbl_day:"Day",lbl_hours:"Hours",lbl_from:"From",lbl_to:"To",
  vac:"Vacation",li_vac:"vacation",p_vac:"vacation",p_vacd:"Vacation days",vac_line:"Vacation days: {n} ({h} h), pay {p} zł",
@@ -220,7 +307,7 @@ en:{
 const K="hours-demo-v1";
 let db={rate:0,months:{}};
 try{const r=localStorage.getItem(K);if(r)db=JSON.parse(r)}catch(e){}
-const detect=()=>{const n=((navigator.languages&&navigator.languages[0])||navigator.language||"en").toLowerCase();return n.startsWith("pl")?"pl":(n.startsWith("ru")||n.startsWith("be")||n.startsWith("uk"))?"ru":"en"};
+const detect=()=>{const n=((navigator.languages&&navigator.languages[0])||navigator.language||"en").toLowerCase();return (n.startsWith("ru")||n.startsWith("be")||n.startsWith("uk"))?"ru":n.startsWith("en")?"en":"pl"};
 let ui=I18N[db.ui]?db.ui:detect();
 const t=(k,p,l)=>{const L=I18N[l||ui];let s=L[k];if(s==null)s=I18N.en[k];if(s==null)return k;if(p)for(const q in p)s=s.split("{"+q+"}").join(p[q]);return s};
 const now=new Date();let y=now.getFullYear(),m=now.getMonth();
@@ -229,27 +316,43 @@ const save=()=>{try{localStorage.setItem(K,JSON.stringify(db))}catch(e){}};
 const key=()=>y+"-"+(m+1);
 const cur=()=>db.months[key()]||(db.months[key()]={});
 const pad=n=>String(n).padStart(2,"0");
-const dl=d=>d+" "+I18N[ui].mo[m].slice(0,3).toLowerCase()+", "+I18N[ui].wdn[new Date(y,m,d).getDay()];
+const dl=d=>d+" "+I18N[ui].mo[m].slice(0,3).toLowerCase()+", "+I18N[ui].wdn[new Date(y,m,d).getDay()]+(isHol(d)?" · "+t("hol"):"");
 const t2m=x=>{const[a,b]=x.split(":").map(Number);return a*60+b};
-const fmt=(n,l)=>{const s=(Math.round(n*100)/100).toString();return (l||ui)==="en"?s:s.replace(".",",")};
+const fmt=(n,l)=>{const en=(l||ui)==="en",[i,f]=(Math.round(n*100)/100).toString().split(".");return i.replace(/\B(?=(\d{3})+(?!\d))/g,en?",":"\u00a0")+(f?(en?".":",")+f:"")};
 function avgRate(){
   const c=cur();let p=0,h=0;
   for(const k in c){const e=c[k];if(e.off||e.sick||e.vac||!(e.h>0))continue;p+=pay(+k,e);h+=e.h}
   return h>0?p/h:db.rate;
 }
+const PRESETS={typ:{t1:8,p1:50,t2:10,p2:100,we:100,sat:1},kp:{t1:8,p1:50,t2:24,p2:100,we:100,sat:0}};
+const PR=()=>Object.assign({},PRESETS.typ,db.pr||{});
+function easter(Y){const a=Y%19,b=Math.floor(Y/100),c=Y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,q=Math.floor((a+11*h+22*l)/451),n=h+l-7*q+114;return new Date(Y,Math.floor(n/31)-1,n%31+1)}
+const HC={};
+function hols(Y){
+  if(HC[Y])return HC[Y];
+  const S=new Set(["1-1","1-6","5-1","5-3","8-15","11-1","11-11","12-25","12-26"]);
+  if(Y>=2025)S.add("12-24");
+  const E=easter(Y);[0,1,49,60].forEach(o=>{const D=new Date(E.getFullYear(),E.getMonth(),E.getDate()+o);S.add((D.getMonth()+1)+"-"+D.getDate())});
+  return HC[Y]=S;
+}
+const isHol=d=>hols(y).has((m+1)+"-"+d);
 function pay(d,e){
   const h=e.h;if(e.off||!(h>0))return 0;
   const r=db.rate;if(e.sick)return h*avgRate()*(db.sp==null?80:db.sp)/100;if(e.vac)return db.prem?h*avgRate():0;if(!db.prem)return h*r;
-  const w=new Date(y,m,d).getDay();
-  if(w===0||w===6)return h*r*2;
-  return Math.min(h,8)*r+Math.min(Math.max(h-8,0),2)*r*1.5+Math.max(h-10,0)*r*2;
+  const P=PR(),w=new Date(y,m,d).getDay();
+  if(w===0||isHol(d)||(P.sat&&w===6))return h*r*(1+P.we/100);
+  const t1=Math.max(0,P.t1),t2=Math.max(t1,P.t2);
+  return Math.min(h,t1)*r+Math.min(Math.max(h-t1,0),t2-t1)*r*(1+P.p1/100)+Math.max(h-t2,0)*r*(1+P.p2/100);
 }
-function calc(){const s=$("s").value,e=$("e").value;if(s&&e){let d=t2m(e)-t2m(s);if(d<0)d+=1440;$("h").value=d/60}}
+const BRK=()=>Math.max(0,+db.brk||0);
+const durH=(s,e)=>{let d=t2m(e)-t2m(s);if(d<=0)d+=1440;if(d>BRK())d-=BRK();return d/60};
+function calc(){const s=$("s").value,e=$("e").value;if(s&&e)$("h").value=durH(s,e)}
 function render(){
   applyHide();
   $("mt").textContent=I18N[ui].mo[m]+" "+y;
   $("rate").value=db.rate;
   $("prem").checked=!!db.prem;
+  renderPrem();
   if(document.activeElement!==$("sp"))$("sp").value=db.sp==null?80:db.sp;  const c=cur(),days=Object.keys(c).map(Number).sort((a,b)=>a-b),u=t("u");
   let th=0,sh=0,sn=0,spay=0,vh=0,vn=0,vpay=0;
   days.forEach(d=>{const e=c[d];if(e.sick){sn++;sh+=e.h;spay+=pay(d,e)}else if(e.vac){vn++;vh+=e.h;vpay+=pay(d,e)}else th+=e.h});
@@ -258,7 +361,12 @@ function render(){
   $("sa").textContent=wd?fmt(th/wd):0;
   let tp=0;days.forEach(d=>tp+=pay(d,c[d]));
   $("sm").textContent=fmt(tp)+" zł";
-  $("sk").textContent=[sn?t("sick_line",{n:sn,h:fmt(sh),p:fmt(spay)}):"",vn?t("vac_line",{n:vn,h:fmt(vh),p:fmt(vpay)}):""].filter(Boolean).join("\n");
+  const pm=m?m-1:11,py=m?y:y-1,P=stats(py,pm),ch=th;
+  const sg=v=>(v>0?"+":v<0?"−":"±")+fmt(Math.abs(v));
+  const cmp=(P.n&&days.length)?t("cmp",{mo:I18N[ui].mo[pm].toLowerCase(),h:sg(ch-P.h),p:sg(tp-P.p)}):"";
+  $("sk").textContent=[sn?t("sick_line",{n:sn,h:fmt(sh),p:fmt(spay)}):"",vn?t("vac_line",{n:vn,h:fmt(vh),p:fmt(vpay)}):"",cmp].filter(Boolean).join("\n");
+  if(document.activeElement!==$("brk"))$("brk").value=BRK();
+  renderYear();renderBkr();
   $("premhint").textContent=db.prem?t("premOn",{x:fmt(tp-spay-vpay-th*db.rate)}):t("premOff");
   drawCal(c);
   const L=$("list");$("lsum").textContent=t("list_t")+" ("+days.length+")";
@@ -291,7 +399,7 @@ const nextDay=d=>Math.min(d+1,dim());
 function selectDay(d,load){$("ed").open=true;$("d").value=d;const x=cur()[d];if(load&&x&&!x.off){$("s").value=x.s||"";$("e").value=x.e||"";$("h").value=x.h}render()}
 function commit(o){const d=parseInt($("d").value);if(!(d>=1&&d<=dim()))return;cur()[d]=o;save();selectDay(nextDay(d))}
 function quick(s,e,h){$("s").value=s;$("e").value=e;$("h").value=h;commit({h:h,s:s,e:e})}
-$("q8").onclick=()=>quick("07:00","15:00",8);$("q10").onclick=()=>quick("07:00","17:00",10);
+
 $("clr").onclick=()=>{const d=parseInt($("d").value);if(cur()[d]){delete cur()[d];save();render()}};
 $("d").oninput=()=>render();
 function drawCal(c){
@@ -305,13 +413,14 @@ function drawCal(c){
     let cls="cd",sm="";
     if(x){if(x.off){cls+=" o";sm=t("cs_off")}else if(x.sick){cls+=" k";sm=t("cs_sick")}else if(x.vac){cls+=" v";sm=t("cs_vac")}else{cls+=" w";sm=fmt(x.h)}}
     else if(w===0||w===6)cls+=" we";
+    if(isHol(d))cls+=" hd";
     if(d===td)cls+=" td";if(d===sel)cls+=" sel";
     b.className=cls;b.innerHTML=d+(sm?"<small>"+sm+"</small>":"");
     b.onclick=()=>selectDay(d,true);el.append(b);
   }
   $("sel").textContent=sel>=1&&sel<=n?dl(sel):"";
   $("clr").style.visibility=c[sel]?"visible":"hidden";
-  $("q8").innerHTML="7:00–15:00<br><small>8 "+u+"</small>";$("q10").innerHTML="7:00–17:00<br><small>10 "+u+"</small>";
+  renderChips();
   $("setv").textContent=fmt(db.rate)+" zł/"+u+" · "+(db.prem?"umowa o pracę":"umowa zlecenie");
 }
 let tx=null;const cc=$("calcard");
@@ -331,6 +440,113 @@ $("mt").onclick=()=>{const n=new Date();y=n.getFullYear();m=n.getMonth();$("d").
 $("prev").onclick=()=>{m--;if(m<0){m=11;y--}$("d").value=Math.min(parseInt($("d").value)||1,dim());render()};
 $("next").onclick=()=>{m++;if(m>11){m=0;y++}$("d").value=Math.min(parseInt($("d").value)||1,dim());render()};
 
+
+const DEF_SH=[{s:"07:00",e:"15:00"},{s:"07:00",e:"17:00"}];
+const SH=()=>Array.isArray(db.shifts)?db.shifts:DEF_SH;
+const shH=x=>(!x.s||!x.e)?0:durH(x.s,x.e);
+const shTxt=v=>v.replace(/^0(\d)/,"$1");
+function renderChips(){
+  const el=$("chips"),u=t("u");el.innerHTML="";
+  SH().filter(x=>shH(x)>0).forEach(x=>{const b=document.createElement("button"),h=shH(x);
+    b.innerHTML=shTxt(x.s)+"–"+shTxt(x.e)+"<br><small>"+fmt(h)+" "+u+"</small>";
+    b.onclick=()=>quick(x.s,x.e,h);el.append(b)});
+  el.style.display=el.children.length?"":"none";
+}
+function renderShifts(){
+  const L=$("shl");if(L.contains(document.activeElement))return;L.innerHTML="";
+  SH().forEach((x,i)=>{const r=document.createElement("div");r.className="shr";
+    const a=document.createElement("input"),b=document.createElement("input"),x2=document.createElement("button");
+    a.type=b.type="time";a.value=x.s;b.value=x.e;x2.className="x";x2.textContent="✕";
+    const upd=()=>{const S=SH().slice();S[i]={s:a.value,e:b.value};db.shifts=S;save();renderChips()};
+    a.onchange=upd;b.onchange=upd;
+    x2.onclick=()=>{const S=SH().slice();S.splice(i,1);db.shifts=S;save();renderShifts();renderChips()};
+    r.append(a,b,x2);L.append(r)});
+  $("shadd").style.display=SH().length>=4?"none":"";
+}
+$("shadd").onclick=()=>{const S=SH().slice();if(S.length>=4)return;S.push({s:"08:00",e:"16:00"});db.shifts=S;save();renderShifts();renderChips()};
+const PF=["t1","p1","t2","p2","we"];
+function renderPrem(){
+  $("prbox").hidden=!db.prem;const P=PR();
+  $("prs").value=db.prp||"typ";
+  PF.forEach(k=>{const el=$("p"+k);if(document.activeElement!==el)el.value=(k==="t2"&&P.t2>=24)?"":P[k]});
+  $("psat").checked=!!P.sat;
+}
+$("prs").onchange=()=>{const v=$("prs").value;db.prp=v;if(PRESETS[v])db.pr=Object.assign({},PRESETS[v]);save();render()};
+PF.forEach(k=>{$("p"+k).oninput=()=>{const raw=$("p"+k).value,v=parseFloat(raw);if(!(v>=0)&&!(k==="t2"&&raw===""))return;
+  db.pr=Object.assign(PR(),{[k]:(k==="t2"&&raw==="")?24:v});db.prp="own";save();render()}});
+$("psat").onchange=()=>{db.pr=Object.assign(PR(),{sat:$("psat").checked?1:0});db.prp="own";save();render()};
+async function saveFile(blob,fn){
+  try{const dls=window.claude&&window.claude.use?await window.claude.use("downloads"):null;
+    if(dls){await dls.save({filename:fn,data:blob});return true}}
+  catch(e){if(e&&e.code==="declined")return true}
+  const file=new File([blob],fn,{type:blob.type});
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:fn});return true}}
+  catch(e){if(e&&e.name==="AbortError")return true}
+  const u=URL.createObjectURL(blob),an=document.createElement("a");an.href=u;an.download=fn;document.body.append(an);an.click();an.remove();
+  return u;
+}
+$("bks").onclick=async()=>{const d=new Date();db.bkAt=Date.now();save();renderBkr();
+  await saveFile(new Blob([JSON.stringify(db)],{type:"application/json"}),"godziny-kopia-"+d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+".json")};
+$("bkl").onclick=()=>$("bkf").click();
+$("bkf").onchange=async()=>{const f=$("bkf").files[0];$("bkf").value="";if(!f)return;
+  let o=null;try{o=JSON.parse(await f.text())}catch(e){}
+  if(!o||typeof o!=="object"||!o.months||typeof o.months!=="object"){flash("bkmsg","bk_bad");return}
+  if(!confirm(t("bk_confirm")))return;
+  db=o;if(!(db.rate>=0))db.rate=0;save();if(I18N[db.ui])ui=db.ui;
+  $("rn").value=db.name||"";$("rl").value=db.lang||ui;renderShifts();applyLang();flash("bkmsg","bk_ok")};
+
+function stats(Y,M){
+  const c=db.months[Y+"-"+(M+1)];let h=0,p=0,n=0;
+  if(!c||!Object.keys(c).length)return{h,p,n};
+  const oy=y,om=m;y=Y;m=M;
+  try{for(const k in c){const e=c[k];if(e.off)continue;n++;if(!e.sick&&!e.vac)h+=e.h||0;p+=pay(+k,e)}}finally{y=oy;m=om}
+  return{h,p,n};
+}
+function renderYear(){
+  const L=$("ylist");L.innerHTML="";let H=0,P=0,any=0;const u=t("u");
+  for(let M=0;M<12;M++){const S=stats(y,M);if(!S.n)continue;any++;H+=S.h;P+=S.p;
+    const r=document.createElement("div");r.className="yr";
+    r.innerHTML="<span>"+I18N[ui].mo[M]+"</span><span>"+fmt(S.h)+" "+u+" · <span class=\"mny\">"+fmt(S.p)+" zł</span></span>";
+    r.onclick=()=>{m=M;$("d").value=Math.min(parseInt($("d").value)||1,dim());render();window.scrollTo({top:0,behavior:"smooth"})};L.append(r)}
+  $("ysum").textContent=t("yr_t",{y:y});
+  if(!any){L.innerHTML='<div class="empty">'+t("empty")+'</div>';return}
+  const r=document.createElement("div");r.className="yr";
+  r.innerHTML="<span>"+t("total")+"</span><span>"+fmt(H)+" "+u+" · <span class=\"mny\">"+fmt(P)+" zł</span></span>";L.append(r);
+}
+const DAY=864e5;
+function entryCount(){let n=0;for(const k in db.months)n+=Object.keys(db.months[k]).length;return n}
+function renderBkr(){
+  const T=Date.now(),need=entryCount()>=8&&(!db.bkAt||T-db.bkAt>30*DAY)&&!(db.bkSn>T);
+  $("bkr").hidden=!need;
+}
+$("bkrs").onclick=()=>$("bks").click();
+$("bkrl").onclick=()=>{db.bkSn=Date.now()+7*DAY;save();renderBkr()};
+$("brk").oninput=()=>{const v=parseFloat($("brk").value);if(v>=0&&v<600){db.brk=v;save();calc();renderChips()}};
+
+let ob=0;
+function onbDraw(){
+  const I=$("onbin"),N=4,dots='<div class="dots">'+Array.from({length:N},(_,i)=>'<i class="'+(i===ob?"on":"")+'"></i>').join("")+'</div>';
+  const top='<div class="top"><button id="obb"'+(ob?"":' style="visibility:hidden"')+'>'+t("ob_back")+'</button><button id="obs">'+t("ob_skip")+'</button></div>';
+  let h="";
+  if(ob===0)h='<img src="icon-180.png" alt="" width="72" height="72" style="border-radius:16px;margin-top:16px"><h2 style="margin-top:4px">'+t("ob1_t")+'</h2><p>'+t("ob1_p")+'</p><label style="margin-top:10px">'+t("ob_lang")+'</label><div class="lng">'+["pl","ru","en"].map(l=>'<button data-l="'+l+'" class="'+(l===ui?"on":"")+'">'+({pl:"Polski",ru:"Русский",en:"English"})[l]+'</button>').join("")+'</div><button class="p" id="obn">'+t("ob_next")+'</button>';
+  if(ob===1)h='<h2>'+t("ob2_t")+'</h2><button class="opt'+(db.prem?"":" on")+'" data-p="0"><b>Umowa zlecenie</b><small>'+t("ob2_ad")+'</small></button><button class="opt'+(db.prem?" on":"")+'" data-p="1"><b>Umowa o pracę</b><small>'+t("ob2_bd")+'</small></button>';
+  if(ob===2)h='<h2>'+t("ob3_t")+'</h2><p>'+t("ob3_p")+'</p><div class="rate"><input id="obr" type="number" inputmode="decimal" step="0.5" placeholder="31" style="width:100%;font-size:24px;height:56px" value="'+(db.rate>0?db.rate:"")+'"><span style="font-size:20px">zł</span></div><button class="p" id="obn">'+t("ob_next")+'</button>';
+  if(ob===3){const x=SH()[0]||DEF_SH[0];
+    h='<h2>'+t("ob4_t")+'</h2><p>'+t("ob4_p")+'</p><div class="row" style="margin:0"><div><label>'+t("lbl_from")+'</label><input id="obf" type="time" value="'+x.s+'"></div><div><label>'+t("lbl_to")+'</label><input id="obt" type="time" value="'+x.e+'"></div></div><div class="rate"><label style="margin:0">'+t("brk")+'</label><input id="obk" type="number" inputmode="numeric" step="5" min="0" value="'+BRK()+'"></div><p id="obh"></p><button class="p" id="obn">'+t("ob_done")+'</button>'}
+  I.innerHTML=top+h+dots;
+  $("obs").onclick=onbEnd;
+  if(ob)$("obb").onclick=()=>{ob--;onbDraw()};
+  I.querySelectorAll(".lng button").forEach(b=>b.onclick=()=>{ui=b.dataset.l;db.ui=ui;save();onbDraw()});
+  I.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{db.prem=b.dataset.p==="1"?1:0;if(db.prem&&!db.pr){db.prp="typ";db.pr=Object.assign({},PRESETS.typ)}save();ob++;onbDraw()});
+  if(ob===2){const r=$("obr");setTimeout(()=>r.focus(),50);r.oninput=()=>{const v=parseFloat(r.value);if(v>=0){db.rate=v;save()}}}
+  if(ob===3){const f=$("obf"),e=$("obt"),k=$("obk");
+    const upd=()=>{const v=parseFloat(k.value);db.brk=v>=0&&v<600?v:0;if(f.value&&e.value)db.shifts=[{s:f.value,e:e.value}];save();
+      $("obh").textContent=f.value&&e.value?t("ob4_h",{h:fmt(durH(f.value,e.value))}):""};
+    f.onchange=e.onchange=upd;k.oninput=upd;upd()}
+  const n=$("obn");if(n)n.onclick=()=>{if(ob<N-1){ob++;onbDraw()}else onbEnd()};
+}
+function onbEnd(){db.onb=1;save();$("onb").hidden=true;document.body.style.overflow="";renderShifts();applyLang()}
+function onbStart(){ob=0;$("onb").hidden=false;document.body.style.overflow="hidden";onbDraw()}
 $("rn").value=db.name||"";$("rl").value=db.lang||ui;
 $("rn").oninput=()=>{db.name=$("rn").value;save()};
 $("rl").onchange=()=>{db.lang=$("rl").value;save()};
@@ -381,7 +597,8 @@ $("pdf").onclick=async()=>{
   const u=URL.createObjectURL(blob),an=document.createElement("a");an.href=u;an.download=fn;document.body.append(an);an.click();an.remove();
   msg.textContent="";const l=document.createElement("a");l.href=u;l.target="_blank";l.textContent=t("open_pdf");l.style.color="var(--ac)";msg.append(l);
 };
-$("d").value=now.getDate();calc();applyLang();
+$("d").value=now.getDate();calc();renderShifts();applyLang();
+if(!db.onb){if(entryCount()||db.rate>0){db.onb=1;save()}else onbStart()}
 </script>
 </body>
 </html>
