@@ -45,6 +45,17 @@ h2{font-size:26px;letter-spacing:-.4px;margin:44px 0 14px}
 ol{margin:8px 0 0;padding-left:22px;color:var(--mut);font-size:15px}
 ol li{margin:4px 0}
 .note{color:var(--mut);font-size:14px}
+.ct{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:800px){.ct{grid-template-columns:1fr 260px;align-items:start}}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.lk{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:16px;padding:14px 16px;text-decoration:none;color:var(--tx)}
+.lk:active{transform:scale(.98)}
+.lk .ico{flex:none;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;background:color-mix(in srgb,var(--ac) 18%,var(--card))}
+.lk b{display:block;font-size:16px}.lk small{color:var(--mut);font-size:13px}
+.lk.main{grid-column:1/-1;border:1px solid var(--ac)}
+.qr{display:none;text-align:center;color:var(--mut);font-size:13px}
+.qr img{width:100%;height:auto;max-width:240px;display:block;margin:0 auto 8px}
+@media(min-width:800px){.qr{display:block}}
 footer{text-align:center;padding:48px 0 calc(env(safe-area-inset-bottom,0px) + 40px);color:var(--mut);font-size:14px}
 </style>
 </head>
@@ -90,6 +101,19 @@ footer{text-align:center;padding:48px 0 calc(env(safe-area-inset-bottom,0px) + 4
 
   <div class="hero" style="padding-top:20px"><a class="cta" href="../" data-i="cta"></a></div>
 
+  <h2 data-i="c_t" id="contact"></h2>
+  <p class="note" style="margin:-4px 0 14px" data-i="c_p"></p>
+  <div class="ct">
+    <div class="links">
+      <a class="lk main" href="https://t.me/APKA_LAB" target="_blank" rel="noopener"><span class="ico">📣</span><span><b data-i="c_ch"></b><small>@APKA_LAB · <span data-i="c_chp"></span></small></span></a>
+      <a class="lk" href="https://t.me/alx_bnx" target="_blank" rel="noopener"><span class="ico">✈️</span><span><b>Telegram</b><small>@alx_bnx</small></span></a>
+      <a class="lk" href="https://www.instagram.com/alexbunx/" target="_blank" rel="noopener"><span class="ico">📷</span><span><b>Instagram</b><small>@alexbunx</small></span></a>
+      <a class="lk" href="https://www.facebook.com/alexbunx" target="_blank" rel="noopener"><span class="ico">👤</span><span><b>Facebook</b><small>alexbunx</small></span></a>
+      <a class="lk" id="mail" href="#"><span class="ico">✉️</span><span><b data-i="c_mail"></b><small id="mailt"></small></span></a>
+    </div>
+    <div class="qr"><img src="tg-qr.png" width="486" height="520" alt="QR @APKA_LAB"><span data-i="c_qr"></span></div>
+  </div>
+
   <footer><a href="https://docs.google.com/forms/d/e/1FAIpQLSe16nd2fWqV62IXGQYWcY2Y6QzOkCPnpTUR6yst1VxJNny38A/viewform" target="_blank" rel="noopener" data-i="fb"></a></footer>
 </div>
 <script>
@@ -106,6 +130,7 @@ pl:{h1:"Godziny i wypłata — policzone za Ciebie",lead:"Zapisuj zmiany jednym 
  i_a1:"Otwórz aplikację w Chrome.",i_a2:"Naciśnij ⋮ w rogu.",i_a3:"Wybierz „Zainstaluj aplikację”.",
  p_t:"Prywatność",p_p:"Aplikacja nie ma kont ani serwera i niczego nie wysyła. Wszystko, co wpisujesz, zostaje w przeglądarce na Twoim urządzeniu. Raz w miesiącu zapisz kopię zapasową w ustawieniach, żeby nie stracić danych przy zmianie telefonu.",
  disc:"Kwoty są orientacyjne. Zasady dodatków różnią się między firmami, a chorobowe i urlop liczone są w uproszczeniu. Porównuj wynik z paskiem wypłaty.",
+ c_mail:"E-mail",c_t:"Kontakt",c_p:"Aplikację robi jedna osoba. Napisz, jeśli masz pytanie albo pomysł.",c_ch:"Kanał na Telegramie",c_chp:"nowe aplikacje i aktualizacje",c_qr:"Zeskanuj aparatem telefonu",
  fb:"Masz pomysł albo znalazłeś błąd? Napisz do nas",title:"Godziny — kalkulator czasu pracy i wypłaty"},
 ru:{h1:"Часы и зарплата — посчитаны за вас",lead:"Записывайте смены одним нажатием, а приложение посчитает часы и деньги netto за весь месяц.",cta:"Открыть приложение",tags:"Бесплатно · без регистрации · без рекламы · 6 языков",
  who_t:"Для кого",who_z:"Все часы по одной ставке. Укажите ставку netto и записывайте смены — сумма считается сама.",who_p:"Надбавки за переработку, воскресенья и праздники, оплачиваемый отпуск и больничный. Типичная схема фирм, по Kodeks pracy или своя.",
@@ -119,6 +144,7 @@ ru:{h1:"Часы и зарплата — посчитаны за вас",lead:"�
  i_a1:"Откройте приложение в Chrome.",i_a2:"Нажмите ⋮ в углу.",i_a3:"Выберите «Установить приложение».",
  p_t:"Приватность",p_p:"У приложения нет аккаунтов и сервера, оно ничего никуда не отправляет. Всё, что вы вводите, остаётся в браузере на вашем устройстве. Раз в месяц сохраняйте резервную копию в настройках, чтобы не потерять данные при смене телефона.",
  disc:"Суммы ориентировочные. Правила надбавок у фирм разные, а больничный и отпуск считаются упрощённо. Сверяйте с расчётным листком.",
+ c_mail:"Почта",c_t:"Контакты",c_p:"Приложение делает один человек. Пишите, если есть вопрос или идея.",c_ch:"Канал в Telegram",c_chp:"новые приложения и обновления",c_qr:"Наведите камеру телефона",
  fb:"Есть идея или нашли ошибку? Напишите нам",title:"Часы — калькулятор рабочего времени и зарплаты"},
 en:{h1:"Your hours and pay, worked out for you",lead:"Log a shift with one tap and the app works out your hours and net pay for the whole month.",cta:"Open the app",tags:"Free · no sign-up · no ads · 6 languages",
  who_t:"Who it's for",who_z:"All hours at one rate. Enter your net rate, log your shifts and the total adds itself up.",who_p:"Overtime, Sunday and holiday premiums, paid vacation and sick pay. The typical employer scheme, the Labour Code, or your own.",
@@ -132,6 +158,7 @@ en:{h1:"Your hours and pay, worked out for you",lead:"Log a shift with one tap a
  i_a1:"Open the app in Chrome.",i_a2:"Tap ⋮ in the corner.",i_a3:"Choose “Install app”.",
  p_t:"Privacy",p_p:"The app has no accounts and no server, and sends nothing anywhere. Everything you enter stays in the browser on your device. Save a backup in settings once a month so you don't lose your data when you change phones.",
  disc:"Amounts are estimates. Premium rules differ between employers, and sick pay and vacation are calculated in a simplified way. Check against your payslip.",
+ c_mail:"Email",c_t:"Contact",c_p:"The app is made by one person. Get in touch if you have a question or an idea.",c_ch:"Telegram channel",c_chp:"new apps and updates",c_qr:"Scan with your phone camera",
  fb:"Have an idea or found a bug? Tell us",title:"Hours — work time and pay calculator"},
 uk:{h1:"Години й зарплата — пораховані за вас",lead:"Записуйте зміни одним натисканням, а застосунок порахує години й гроші netto за весь місяць.",cta:"Відкрити застосунок",tags:"Безкоштовно · без реєстрації · без реклами · 6 мов",
  who_t:"Для кого",who_z:"Усі години за однією ставкою. Вкажіть ставку netto й записуйте зміни — сума рахується сама.",who_p:"Надбавки за понаднормові, неділі та свята, оплачувана відпустка й лікарняний. Типова схема фірм, за Kodeks pracy або своя.",
@@ -145,6 +172,7 @@ uk:{h1:"Години й зарплата — пораховані за вас",l
  i_a1:"Відкрийте застосунок у Chrome.",i_a2:"Натисніть ⋮ у куті.",i_a3:"Виберіть «Установити застосунок».",
  p_t:"Приватність",p_p:"У застосунку немає акаунтів і сервера, він нічого нікуди не надсилає. Усе, що ви вводите, залишається в браузері на вашому пристрої. Раз на місяць зберігайте резервну копію в налаштуваннях, щоб не втратити дані під час зміни телефону.",
  disc:"Суми орієнтовні. Правила надбавок у фірм різні, а лікарняний і відпустка рахуються спрощено. Звіряйте з розрахунковим листком.",
+ c_mail:"Пошта",c_t:"Контакти",c_p:"Застосунок робить одна людина. Пишіть, якщо маєте питання чи ідею.",c_ch:"Канал у Telegram",c_chp:"нові застосунки й оновлення",c_qr:"Наведіть камеру телефона",
  fb:"Маєте ідею чи знайшли помилку? Напишіть нам",title:"Години — калькулятор робочого часу й зарплати"},
 be:{h1:"Гадзіны і заробак — падлічаныя за вас",lead:"Запісвайце змены адным націскам, а праграма палічыць гадзіны і грошы netto за ўвесь месяц.",cta:"Адкрыць праграму",tags:"Бясплатна · без рэгістрацыі · без рэкламы · 6 моў",
  who_t:"Для каго",who_z:"Усе гадзіны па адной стаўцы. Пазначце стаўку netto і запісвайце змены — сума лічыцца сама.",who_p:"Надбаўкі за звышурочную працу, нядзелі і святы, аплатны адпачынак і бальнічны. Тыповая схема фірмаў, па Kodeks pracy або свая.",
@@ -158,6 +186,7 @@ be:{h1:"Гадзіны і заробак — падлічаныя за вас",l
  i_a1:"Адкрыйце праграму ў Chrome.",i_a2:"Націсніце ⋮ у куце.",i_a3:"Выберыце «Усталяваць праграму».",
  p_t:"Прыватнасць",p_p:"У праграмы няма акаўнтаў і сервера, яна нічога нікуды не адпраўляе. Усё, што вы ўводзіце, застаецца ў браўзеры на вашай прыладзе. Раз на месяц захоўвайце рэзервовую копію ў наладах, каб не страціць даныя пры змене тэлефона.",
  disc:"Сумы арыентыровачныя. Правілы надбавак у фірмаў розныя, а бальнічны і адпачынак лічацца спрошчана. Звярайце з разліковым лістком.",
+ c_mail:"Пошта",c_t:"Кантакты",c_p:"Праграму робіць адзін чалавек. Пішыце, калі ёсць пытанне ці ідэя.",c_ch:"Канал у Telegram",c_chp:"новыя праграмы і абнаўленні",c_qr:"Навядзіце камеру тэлефона",
  fb:"Ёсць ідэя ці знайшлі памылку? Напішыце нам",title:"Гадзіны — калькулятар працоўнага часу і заробку"},
 es:{h1:"Tus horas y tu sueldo, calculados por ti",lead:"Apunta un turno con un toque y la app calcula tus horas y tu sueldo neto de todo el mes.",cta:"Abrir la app",tags:"Gratis · sin registro · sin anuncios · 6 idiomas",
  who_t:"Para quién",who_z:"Todas las horas a la misma tarifa. Pon tu tarifa neta, apunta tus turnos y el total se suma solo.",who_p:"Pluses por horas extra, domingos y festivos, vacaciones pagadas y baja. El esquema típico de las empresas, el Código laboral polaco o el tuyo.",
@@ -171,6 +200,7 @@ es:{h1:"Tus horas y tu sueldo, calculados por ti",lead:"Apunta un turno con un t
  i_a1:"Abre la app en Chrome.",i_a2:"Pulsa ⋮ en la esquina.",i_a3:"Elige «Instalar aplicación».",
  p_t:"Privacidad",p_p:"La app no tiene cuentas ni servidor y no envía nada a ningún sitio. Todo lo que introduces se queda en el navegador de tu dispositivo. Guarda una copia de seguridad en los ajustes una vez al mes para no perder tus datos si cambias de teléfono.",
  disc:"Los importes son orientativos. Las reglas de pluses cambian entre empresas, y la baja y las vacaciones se calculan de forma simplificada. Compáralo con tu nómina.",
+ c_mail:"Correo",c_t:"Contacto",c_p:"La app la hace una sola persona. Escríbeme si tienes una pregunta o una idea.",c_ch:"Canal de Telegram",c_chp:"nuevas apps y novedades",c_qr:"Escanéalo con la cámara del móvil",
  fb:"¿Tienes una idea o encontraste un error? Escríbenos",title:"Horas — calculadora de horas de trabajo y sueldo"}};
 const SHOTS=[1,2,3,4],ALT={pl:"Zrzut ekranu aplikacji",ru:"Скриншот приложения",uk:"Знімок екрана застосунку",be:"Здымак экрана праграмы",en:"App screenshot",es:"Captura de la app"};
 let L;try{L=localStorage.getItem("info-lang")}catch(e){}
@@ -183,6 +213,7 @@ function apply(){
 }
 document.querySelectorAll("#lang button").forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem("info-lang",L)}catch(e){}apply()});
 apply();
+(()=>{const u="alexbunx",d="gmail"+"."+"com",a=u+"@"+d,e=document.getElementById("mail");e.href="mai"+"lto:"+a;document.getElementById("mailt").textContent=a})();
 </script>
 </body>
 </html>
