@@ -6,7 +6,7 @@ Prosta aplikacja do zapisywania przepracowanych godzin. Zaznaczasz, w które dni
 
 **Strona o aplikacji (do udostępniania):** https://alexbunx.github.io/work-hours-calculator/info/
 
-Darmowa, bez rejestracji i bez reklam. Działa po polsku, rosyjsku i angielsku.
+Darmowa, bez rejestracji i bez reklam. Języki: polski, rosyjski, ukraiński, białoruski, angielski i hiszpański.
 
 *Wersja po rosyjsku — niżej. Русская версия — ниже.*
 
@@ -38,7 +38,7 @@ Później w **„Ustawieniach”** możesz zmienić stawkę, dodać kolejne przy
 - Kalendarz z kolorami: dzień pracy, chorobowe, urlop, dzień wolny. Polskie święta zaznaczone są na czerwono.
 - Dodatki za nadgodziny, niedziele i święta (dla umowy o pracę).
 - Chorobowe jako procent średniej stawki (domyślnie 80%).
-- Raport PDF za miesiąc — tylko daty i godziny, bez pieniędzy. Po polsku, rosyjsku lub angielsku.
+- Raport PDF za miesiąc — tylko daty i godziny, bez pieniędzy. W sześciu językach.
 - Ukrywanie kwot jednym dotknięciem oka.
 - Niepłatna przerwa odejmowana od godzin zmiany.
 - Porównanie z poprzednim miesiącem i podsumowanie roku.
@@ -64,7 +64,7 @@ Znalazłeś błąd albo masz pomysł? Wypełnij [formularz](https://docs.google.
 
 Простое приложение для учёта рабочих часов в Польше. Отмечаете, в какие дни и сколько часов работали, а оно считает итоги за месяц, сумму к выплате и делает PDF-отчёт.
 
-**Открыть:** https://alexbunx.github.io/work-hours-calculator — бесплатно, без регистрации и рекламы.
+**Открыть:** https://alexbunx.github.io/work-hours-calculator — бесплатно, без регистрации и рекламы. Языки: польский, русский, украинский, белорусский, английский и испанский.
 
 **Страница о приложении (чтобы делиться):** https://alexbunx.github.io/work-hours-calculator/info/
 

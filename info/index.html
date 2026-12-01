@@ -22,7 +22,7 @@
 body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.5 -apple-system,system-ui,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
 .w{max-width:960px;margin:0 auto;padding:0 20px}
 a{color:var(--ac)}
-.lang{display:flex;justify-content:flex-end;gap:6px;padding-top:calc(env(safe-area-inset-top,0px) + 14px)}
+.lang{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:5px;padding-top:calc(env(safe-area-inset-top,0px) + 14px)}
 .lang button{font:inherit;font-size:13px;border:0;border-radius:10px;padding:6px 10px;background:var(--card);color:var(--tx);cursor:pointer}
 .lang button.on{background:var(--ac);color:var(--acx);font-weight:600}
 .hero{text-align:center;padding:28px 0 8px}
@@ -50,7 +50,7 @@ footer{text-align:center;padding:48px 0 calc(env(safe-area-inset-bottom,0px) + 4
 </head>
 <body>
 <div class="w">
-  <div class="lang" id="lang"><button data-l="pl">PL</button><button data-l="ru">RU</button><button data-l="en">EN</button></div>
+  <div class="lang" id="lang"><button data-l="pl">PL</button><button data-l="ru">RU</button><button data-l="uk">UA</button><button data-l="be">BY</button><button data-l="en">EN</button><button data-l="es">ES</button></div>
 
   <section class="hero">
     <img src="../icon-180.png" width="96" height="96" alt="">
@@ -94,12 +94,12 @@ footer{text-align:center;padding:48px 0 calc(env(safe-area-inset-bottom,0px) + 4
 </div>
 <script>
 const T={
-pl:{h1:"Godziny i wypłata — policzone za Ciebie",lead:"Zapisuj zmiany jednym dotknięciem, a aplikacja policzy godziny i pieniądze netto za cały miesiąc.",cta:"Otwórz aplikację",tags:"Za darmo · bez rejestracji · bez reklam · PL / RU / EN",
+pl:{h1:"Godziny i wypłata — policzone za Ciebie",lead:"Zapisuj zmiany jednym dotknięciem, a aplikacja policzy godziny i pieniądze netto za cały miesiąc.",cta:"Otwórz aplikację",tags:"Za darmo · bez rejestracji · bez reklam · 6 języków",
  who_t:"Dla kogo",who_z:"Wszystkie godziny po jednej stawce. Wpisz stawkę netto i zapisuj zmiany — kwota liczy się sama.",who_p:"Dodatki za nadgodziny, niedziele i święta, płatny urlop i chorobowe. Typowy schemat firm, według Kodeksu pracy albo własny.",
  f_t:"Co potrafi",f1:"Zmiana jednym dotknięciem",f1p:"Ustaw swoje godziny, np. 6:00–14:00, i przerwę. Dzień zapisujesz jednym przyciskiem.",
  f2:"Kalendarz z polskimi świętami",f2p:"Dni pracy, chorobowe, urlop i dni wolne w kolorach. Święta zaznaczone, także Wigilia.",
  f3:"Wypłata od razu",f3p:"Suma netto za miesiąc, porównanie z poprzednim miesiącem i podsumowanie roku.",
- f4:"Raport PDF",f4p:"Wykaz godzin za miesiąc do wysłania szefowi lub agencji. Bez kwot, po polsku, rosyjsku lub angielsku.",
+ f4:"Raport PDF",f4p:"Wykaz godzin za miesiąc do wysłania szefowi lub agencji. Bez kwot, w sześciu językach.",
  f5:"Ukrywanie kwot",f5p:"Jedno dotknięcie i kwoty się rozmywają, gdy ktoś patrzy Ci przez ramię.",
  f6:"Twoje dane zostają u Ciebie",f6p:"Bez konta i bez serwera. Wpisy są zapisane tylko w telefonie, a kopię zapisujesz do pliku.",
  i_t:"Jak zainstalować na telefonie",i_i1:"Otwórz aplikację w Safari.",i_i2:"Naciśnij „Udostępnij” (kwadrat ze strzałką).",i_i3:"Wybierz „Do ekranu początkowego”.",
@@ -107,12 +107,12 @@ pl:{h1:"Godziny i wypłata — policzone za Ciebie",lead:"Zapisuj zmiany jednym 
  p_t:"Prywatność",p_p:"Aplikacja nie ma kont ani serwera i niczego nie wysyła. Wszystko, co wpisujesz, zostaje w przeglądarce na Twoim urządzeniu. Raz w miesiącu zapisz kopię zapasową w ustawieniach, żeby nie stracić danych przy zmianie telefonu.",
  disc:"Kwoty są orientacyjne. Zasady dodatków różnią się między firmami, a chorobowe i urlop liczone są w uproszczeniu. Porównuj wynik z paskiem wypłaty.",
  fb:"Masz pomysł albo znalazłeś błąd? Napisz do nas",title:"Godziny — kalkulator czasu pracy i wypłaty"},
-ru:{h1:"Часы и зарплата — посчитаны за вас",lead:"Записывайте смены одним нажатием, а приложение посчитает часы и деньги netto за весь месяц.",cta:"Открыть приложение",tags:"Бесплатно · без регистрации · без рекламы · PL / RU / EN",
+ru:{h1:"Часы и зарплата — посчитаны за вас",lead:"Записывайте смены одним нажатием, а приложение посчитает часы и деньги netto за весь месяц.",cta:"Открыть приложение",tags:"Бесплатно · без регистрации · без рекламы · 6 языков",
  who_t:"Для кого",who_z:"Все часы по одной ставке. Укажите ставку netto и записывайте смены — сумма считается сама.",who_p:"Надбавки за переработку, воскресенья и праздники, оплачиваемый отпуск и больничный. Типичная схема фирм, по Kodeks pracy или своя.",
  f_t:"Что умеет",f1:"Смена одним нажатием",f1p:"Настройте свои часы, например 6:00–14:00, и перерыв. День записывается одной кнопкой.",
  f2:"Календарь с польскими праздниками",f2p:"Рабочие дни, больничные, отпуск и выходные разными цветами. Праздники отмечены, включая Сочельник.",
  f3:"Зарплата сразу",f3p:"Сумма netto за месяц, сравнение с прошлым месяцем и итоги года.",
- f4:"PDF-отчёт",f4p:"Список часов за месяц, чтобы отправить начальнику или в агентство. Без сумм, на польском, русском или английском.",
+ f4:"PDF-отчёт",f4p:"Список часов за месяц, чтобы отправить начальнику или в агентство. Без сумм, на шести языках.",
  f5:"Скрытие сумм",f5p:"Одно нажатие — и цифры размываются, если кто-то смотрит через плечо.",
  f6:"Данные остаются у вас",f6p:"Без аккаунта и без сервера. Записи хранятся только в телефоне, а копию можно сохранить в файл.",
  i_t:"Как установить на телефон",i_i1:"Откройте приложение в Safari.",i_i2:"Нажмите «Поделиться» (квадрат со стрелкой).",i_i3:"Выберите «На экран Домой».",
@@ -120,22 +120,61 @@ ru:{h1:"Часы и зарплата — посчитаны за вас",lead:"�
  p_t:"Приватность",p_p:"У приложения нет аккаунтов и сервера, оно ничего никуда не отправляет. Всё, что вы вводите, остаётся в браузере на вашем устройстве. Раз в месяц сохраняйте резервную копию в настройках, чтобы не потерять данные при смене телефона.",
  disc:"Суммы ориентировочные. Правила надбавок у фирм разные, а больничный и отпуск считаются упрощённо. Сверяйте с расчётным листком.",
  fb:"Есть идея или нашли ошибку? Напишите нам",title:"Часы — калькулятор рабочего времени и зарплаты"},
-en:{h1:"Your hours and pay, worked out for you",lead:"Log a shift with one tap and the app works out your hours and net pay for the whole month.",cta:"Open the app",tags:"Free · no sign-up · no ads · PL / RU / EN",
+en:{h1:"Your hours and pay, worked out for you",lead:"Log a shift with one tap and the app works out your hours and net pay for the whole month.",cta:"Open the app",tags:"Free · no sign-up · no ads · 6 languages",
  who_t:"Who it's for",who_z:"All hours at one rate. Enter your net rate, log your shifts and the total adds itself up.",who_p:"Overtime, Sunday and holiday premiums, paid vacation and sick pay. The typical employer scheme, the Labour Code, or your own.",
  f_t:"What it does",f1:"One-tap shifts",f1p:"Set your own hours, e.g. 6:00–14:00, and your break. Log a day with one button.",
  f2:"Calendar with Polish holidays",f2p:"Work days, sick leave, vacation and days off in colour. Public holidays are marked, Christmas Eve included.",
  f3:"Pay at a glance",f3p:"Net total for the month, comparison with last month and a yearly summary.",
- f4:"PDF report",f4p:"A monthly list of hours to send to your boss or agency. No amounts, in Polish, Russian or English.",
+ f4:"PDF report",f4p:"A monthly list of hours to send to your boss or agency. No amounts, in six languages.",
  f5:"Hide amounts",f5p:"One tap blurs the numbers when someone is looking over your shoulder.",
  f6:"Your data stays with you",f6p:"No account and no server. Entries live only on your phone, and you can save a backup to a file.",
  i_t:"Install it on your phone",i_i1:"Open the app in Safari.",i_i2:"Tap Share (the square with an arrow).",i_i3:"Choose “Add to Home Screen”.",
  i_a1:"Open the app in Chrome.",i_a2:"Tap ⋮ in the corner.",i_a3:"Choose “Install app”.",
  p_t:"Privacy",p_p:"The app has no accounts and no server, and sends nothing anywhere. Everything you enter stays in the browser on your device. Save a backup in settings once a month so you don't lose your data when you change phones.",
  disc:"Amounts are estimates. Premium rules differ between employers, and sick pay and vacation are calculated in a simplified way. Check against your payslip.",
- fb:"Have an idea or found a bug? Tell us",title:"Hours — work time and pay calculator"}};
-const SHOTS=[1,2,3,4],ALT={pl:"Zrzut ekranu aplikacji",ru:"Скриншот приложения",en:"App screenshot"};
+ fb:"Have an idea or found a bug? Tell us",title:"Hours — work time and pay calculator"},
+uk:{h1:"Години й зарплата — пораховані за вас",lead:"Записуйте зміни одним натисканням, а застосунок порахує години й гроші netto за весь місяць.",cta:"Відкрити застосунок",tags:"Безкоштовно · без реєстрації · без реклами · 6 мов",
+ who_t:"Для кого",who_z:"Усі години за однією ставкою. Вкажіть ставку netto й записуйте зміни — сума рахується сама.",who_p:"Надбавки за понаднормові, неділі та свята, оплачувана відпустка й лікарняний. Типова схема фірм, за Kodeks pracy або своя.",
+ f_t:"Що вміє",f1:"Зміна одним натисканням",f1p:"Налаштуйте свої години, наприклад 6:00–14:00, і перерву. День записується однією кнопкою.",
+ f2:"Календар із польськими святами",f2p:"Робочі дні, лікарняні, відпустка й вихідні різними кольорами. Свята позначені, зокрема Святвечір.",
+ f3:"Зарплата одразу",f3p:"Сума netto за місяць, порівняння з минулим місяцем і підсумки року.",
+ f4:"PDF-звіт",f4p:"Список годин за місяць, щоб надіслати керівнику чи в агенцію. Без сум, шістьма мовами.",
+ f5:"Приховування сум",f5p:"Одне натискання — і цифри розмиваються, якщо хтось дивиться через плече.",
+ f6:"Дані залишаються у вас",f6p:"Без акаунта й без сервера. Записи зберігаються лише в телефоні, а копію можна зберегти у файл.",
+ i_t:"Як встановити на телефон",i_i1:"Відкрийте застосунок у Safari.",i_i2:"Натисніть «Поділитися» (квадрат зі стрілкою).",i_i3:"Виберіть «На екран „Додому“».",
+ i_a1:"Відкрийте застосунок у Chrome.",i_a2:"Натисніть ⋮ у куті.",i_a3:"Виберіть «Установити застосунок».",
+ p_t:"Приватність",p_p:"У застосунку немає акаунтів і сервера, він нічого нікуди не надсилає. Усе, що ви вводите, залишається в браузері на вашому пристрої. Раз на місяць зберігайте резервну копію в налаштуваннях, щоб не втратити дані під час зміни телефону.",
+ disc:"Суми орієнтовні. Правила надбавок у фірм різні, а лікарняний і відпустка рахуються спрощено. Звіряйте з розрахунковим листком.",
+ fb:"Маєте ідею чи знайшли помилку? Напишіть нам",title:"Години — калькулятор робочого часу й зарплати"},
+be:{h1:"Гадзіны і заробак — падлічаныя за вас",lead:"Запісвайце змены адным націскам, а праграма палічыць гадзіны і грошы netto за ўвесь месяц.",cta:"Адкрыць праграму",tags:"Бясплатна · без рэгістрацыі · без рэкламы · 6 моў",
+ who_t:"Для каго",who_z:"Усе гадзіны па адной стаўцы. Пазначце стаўку netto і запісвайце змены — сума лічыцца сама.",who_p:"Надбаўкі за звышурочную працу, нядзелі і святы, аплатны адпачынак і бальнічны. Тыповая схема фірмаў, па Kodeks pracy або свая.",
+ f_t:"Што ўмее",f1:"Змена адным націскам",f1p:"Наладзьце свае гадзіны, напрыклад 6:00–14:00, і перапынак. Дзень запісваецца адной кнопкай.",
+ f2:"Каляндар з польскімі святамі",f2p:"Працоўныя дні, бальнічныя, адпачынак і выхадныя рознымі колерамі. Святы пазначаны, у тым ліку Куцця.",
+ f3:"Заробак адразу",f3p:"Сума netto за месяц, параўнанне з мінулым месяцам і вынікі года.",
+ f4:"PDF-справаздача",f4p:"Спіс гадзін за месяц, каб адправіць кіраўніку ці ў агенцыю. Без сум, на шасці мовах.",
+ f5:"Схаванне сум",f5p:"Адзін націск — і лічбы размываюцца, калі хтосьці глядзіць праз плячо.",
+ f6:"Даныя застаюцца ў вас",f6p:"Без акаўнта і без сервера. Запісы захоўваюцца толькі ў тэлефоне, а копію можна захаваць у файл.",
+ i_t:"Як усталяваць на тэлефон",i_i1:"Адкрыйце праграму ў Safari.",i_i2:"Націсніце «Абагуліць» (квадрат са стрэлкай).",i_i3:"Выберыце «На экран „Дадому“».",
+ i_a1:"Адкрыйце праграму ў Chrome.",i_a2:"Націсніце ⋮ у куце.",i_a3:"Выберыце «Усталяваць праграму».",
+ p_t:"Прыватнасць",p_p:"У праграмы няма акаўнтаў і сервера, яна нічога нікуды не адпраўляе. Усё, што вы ўводзіце, застаецца ў браўзеры на вашай прыладзе. Раз на месяц захоўвайце рэзервовую копію ў наладах, каб не страціць даныя пры змене тэлефона.",
+ disc:"Сумы арыентыровачныя. Правілы надбавак у фірмаў розныя, а бальнічны і адпачынак лічацца спрошчана. Звярайце з разліковым лістком.",
+ fb:"Ёсць ідэя ці знайшлі памылку? Напішыце нам",title:"Гадзіны — калькулятар працоўнага часу і заробку"},
+es:{h1:"Tus horas y tu sueldo, calculados por ti",lead:"Apunta un turno con un toque y la app calcula tus horas y tu sueldo neto de todo el mes.",cta:"Abrir la app",tags:"Gratis · sin registro · sin anuncios · 6 idiomas",
+ who_t:"Para quién",who_z:"Todas las horas a la misma tarifa. Pon tu tarifa neta, apunta tus turnos y el total se suma solo.",who_p:"Pluses por horas extra, domingos y festivos, vacaciones pagadas y baja. El esquema típico de las empresas, el Código laboral polaco o el tuyo.",
+ f_t:"Qué hace",f1:"Turnos con un toque",f1p:"Configura tus horas, p. ej. 6:00–14:00, y tu pausa. Apuntas el día con un botón.",
+ f2:"Calendario con festivos polacos",f2p:"Días trabajados, bajas, vacaciones y días libres en colores. Los festivos están marcados, Nochebuena incluida.",
+ f3:"Tu sueldo al instante",f3p:"Total neto del mes, comparación con el mes anterior y resumen del año.",
+ f4:"Informe PDF",f4p:"La lista de horas del mes para enviar a tu jefe o a la agencia. Sin importes, en seis idiomas.",
+ f5:"Ocultar importes",f5p:"Un toque y las cifras se difuminan si alguien mira por encima de tu hombro.",
+ f6:"Tus datos se quedan contigo",f6p:"Sin cuenta y sin servidor. Los registros se guardan solo en tu teléfono y puedes guardar una copia en un archivo.",
+ i_t:"Cómo instalarla en el móvil",i_i1:"Abre la app en Safari.",i_i2:"Pulsa Compartir (el cuadrado con una flecha).",i_i3:"Elige «Añadir a pantalla de inicio».",
+ i_a1:"Abre la app en Chrome.",i_a2:"Pulsa ⋮ en la esquina.",i_a3:"Elige «Instalar aplicación».",
+ p_t:"Privacidad",p_p:"La app no tiene cuentas ni servidor y no envía nada a ningún sitio. Todo lo que introduces se queda en el navegador de tu dispositivo. Guarda una copia de seguridad en los ajustes una vez al mes para no perder tus datos si cambias de teléfono.",
+ disc:"Los importes son orientativos. Las reglas de pluses cambian entre empresas, y la baja y las vacaciones se calculan de forma simplificada. Compáralo con tu nómina.",
+ fb:"¿Tienes una idea o encontraste un error? Escríbenos",title:"Horas — calculadora de horas de trabajo y sueldo"}};
+const SHOTS=[1,2,3,4],ALT={pl:"Zrzut ekranu aplikacji",ru:"Скриншот приложения",uk:"Знімок екрана застосунку",be:"Здымак экрана праграмы",en:"App screenshot",es:"Captura de la app"};
 let L;try{L=localStorage.getItem("info-lang")}catch(e){}
-if(!T[L]){const n=((navigator.languages&&navigator.languages[0])||navigator.language||"pl").toLowerCase();L=/^(ru|be|uk)/.test(n)?"ru":n.startsWith("en")?"en":"pl"}
+if(!T[L]){const n=((navigator.languages&&navigator.languages[0])||navigator.language||"pl").toLowerCase();const c=n.slice(0,2);L=T[c]?c:"pl"}
 function apply(){
   document.documentElement.lang=L;document.title=T[L].title;
   document.querySelectorAll("[data-i]").forEach(e=>e.textContent=T[L][e.dataset.i]);

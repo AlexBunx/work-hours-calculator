@@ -10,7 +10,7 @@
 :root[data-theme="dark"]{--bg:#000;--card:#1c1c1e;--tx:#fff;--mut:#8e8e93;--ac:#d8b13c;--acx:#000;--ln:#2c2c2e}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.4 -apple-system,system-ui,"Segoe UI",sans-serif;padding:12px 16px 40px;max-width:520px;margin-inline:auto}
-.lang{display:flex;justify-content:flex-end;gap:6px;margin-top:4px}
+.lang{display:flex;justify-content:flex-end;gap:5px;margin-top:4px;flex-wrap:wrap}
 .lang button{padding:6px 10px;min-height:32px;font-size:13px;border-radius:10px}
 .lang button.on{background:var(--ac);color:var(--acx);font-weight:600}
 .nav{display:flex;align-items:center;justify-content:space-between;margin:8px 0 14px}
@@ -116,7 +116,7 @@ button:active{transform:scale(.97)}
 #onb .dots i{width:7px;height:7px;border-radius:50%;background:var(--ln)}#onb .dots i.on{background:var(--ac)}
 #onb .top{display:flex;justify-content:space-between;align-items:center}
 #onb .top button{background:none;color:var(--mut);min-height:36px;padding:6px 0}
-#onb .lng{display:flex;gap:8px}#onb .lng button{flex:1}
+#onb .lng{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}#onb .lng button{padding:10px 4px}
 #onb .lng button.on{background:var(--ac);color:var(--acx);font-weight:600}
 </style>
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -126,7 +126,7 @@ button:active{transform:scale(.97)}
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
 </head>
 <body>
-<div class="lang" id="lang"><button data-l="ru">RU</button><button data-l="pl">PL</button><button data-l="en">EN</button></div>
+<div class="lang" id="lang"><button data-l="pl">PL</button><button data-l="ru">RU</button><button data-l="uk">UA</button><button data-l="be">BY</button><button data-l="en">EN</button><button data-l="es">ES</button></div>
 
 <div class="card" id="bkr" hidden><p data-i="bkr_t"></p><div class="acts" style="margin:0"><button class="p" id="bkrs" style="flex:1" data-i="bk_save"></button><button id="bkrl" style="flex:1" data-i="later"></button></div></div>
 <div class="nav"><button id="prev">‹</button><h1 id="mt"></h1><button id="next">›</button></div>
@@ -193,13 +193,13 @@ button:active{transform:scale(.97)}
   <summary data-i="rep_title"></summary>
   <div class="row" style="margin-top:10px">
     <div><label data-i="rep_name"></label><input id="rn" type="text" data-ph="rep_name_ph"></div>
-    <div><label data-i="rep_lang"></label><select id="rl"><option value="ru">Русский</option><option value="pl">Polski</option><option value="en">English</option></select></div>
+    <div><label data-i="rep_lang"></label><select id="rl"><option value="pl">Polski</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="be">Беларуская</option><option value="en">English</option><option value="es">Español</option></select></div>
   </div>
   <button class="p" id="pdf" style="width:100%" data-i="rep_btn"></button>
   <div id="pdfmsg" style="color:var(--mut);font-size:14px;margin-top:8px"></div>
 </details>
 
-<div class="card" style="text-align:center;font-size:15px"><a href="https://docs.google.com/forms/d/e/1FAIpQLSe16nd2fWqV62IXGQYWcY2Y6QzOkCPnpTUR6yst1VxJNny38A/viewform" target="_blank" rel="noopener" style="color:var(--ac)">Prześlij opinię · Оставить отзыв · Send feedback</a></div>
+<div class="card" style="text-align:center;font-size:15px"><a href="https://docs.google.com/forms/d/e/1FAIpQLSe16nd2fWqV62IXGQYWcY2Y6QzOkCPnpTUR6yst1VxJNny38A/viewform" target="_blank" rel="noopener" style="color:var(--ac)" data-i="fb"></a></div>
 <div id="onb" hidden><div class="in" id="onbin"></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
@@ -236,7 +236,7 @@ ru:{
  pdf_fail:"Не удалось сохранить PDF",pdf_nodl:"Сохранение файла недоступно в этом окне. Открой страницу в приложении Claude.",open_pdf:"Открыть PDF",
  sick_line:"Больничных дней: {n} ({h} ч), оплата {p} zł",u:"ч",li_off:"выходной",li_sick:"больничный",exp_head:"Час = {r} zl. Netto",
  p_title:"Отчёт об отработанных часах",p_per:"Период",p_nm:"Сотрудник",p_date:"Дата",p_day:"День",p_from:"С",p_to:"До",p_hours:"Часы",
- p_off:"выходной",p_sick:"больничный",p_skd:"Больничных дней",p_wd:"Отработано дней",p_th:"Всего часов"
+ p_off:"выходной",p_sick:"больничный",p_skd:"Больничных дней",p_wd:"Отработано дней",p_th:"Всего часов",fb:"Оставить отзыв"
 },
 pl:{
  mo:["Styczeń","Luty","Marzec","Kwiecień","Maj","Czerwiec","Lipiec","Sierpień","Wrzesień","Październik","Listopad","Grudzień"],
@@ -269,7 +269,7 @@ pl:{
  pdf_fail:"Nie udało się zapisać PDF",pdf_nodl:"Zapis pliku jest niedostępny w tym oknie. Otwórz stronę w aplikacji Claude.",open_pdf:"Otwórz PDF",
  sick_line:"Dni chorobowego: {n} ({h} godz.), wypłata {p} zł",u:"godz.",li_off:"dzień wolny",li_sick:"chorobowe",exp_head:"Godzina = {r} zł netto",
  p_title:"Wykaz przepracowanych godzin",p_per:"Okres",p_nm:"Pracownik",p_date:"Data",p_day:"Dzień",p_from:"Od",p_to:"Do",p_hours:"Godziny",
- p_off:"dzień wolny",p_sick:"zwolnienie lekarskie",p_skd:"Dni zwolnienia",p_wd:"Przepracowane dni",p_th:"Razem godzin"
+ p_off:"dzień wolny",p_sick:"zwolnienie lekarskie",p_skd:"Dni zwolnienia",p_wd:"Przepracowane dni",p_th:"Razem godzin",fb:"Prześlij opinię"
 },
 en:{
  mo:["January","February","March","April","May","June","July","August","September","October","November","December"],
@@ -302,12 +302,99 @@ en:{
  pdf_fail:"Couldn't save the PDF",pdf_nodl:"Saving files isn't available in this window. Open the page in the Claude app.",open_pdf:"Open PDF",
  sick_line:"Sick days: {n} ({h} h), pay {p} zł",u:"h",li_off:"day off",li_sick:"sick leave",exp_head:"Hour = {r} zł net",
  p_title:"Hours worked report",p_per:"Period",p_nm:"Employee",p_date:"Date",p_day:"Day",p_from:"From",p_to:"To",p_hours:"Hours",
- p_off:"day off",p_sick:"sick leave",p_skd:"Sick days",p_wd:"Days worked",p_th:"Total hours"
+ p_off:"day off",p_sick:"sick leave",p_skd:"Sick days",p_wd:"Days worked",p_th:"Total hours",fb:"Send feedback"
+},
+uk:{
+ mo:["Січень","Лютий","Березень","Квітень","Травень","Червень","Липень","Серпень","Вересень","Жовтень","Листопад","Грудень"],
+ wdn:["нд","пн","вт","ср","чт","пт","сб"],
+ title:"Години",settings:"Налаштування",shift:"Зміна",cs_off:"вих",cs_sick:"лік",cs_vac:"відп",sd:"днів",sh:"годин",sa:"сер./день",sm:"netto за місяць",
+ rate:"Ставка, zł/год (netto)",prem:"Umowa o pracę: надбавки та оплачувана відпустка",sp:"Лікарняний, % від ставки",
+ premOn:"Святкові дні рахуються як неділя. Відпустка оплачується за середньою ставкою. Надбавки за місяць: +{x} zł",
+ cmp:"До минулого місяця: {h} год, {p} zł",yr_t:"Підсумки {y} року",total:"Усього",brk:"Неоплачувана перерва, хв",
+ bkr_t:"Записи зберігаються лише на цьому телефоні. Збережіть резервну копію, щоб їх не втратити.",later:"Пізніше",
+ ob_skip:"Пропустити",ob_next:"Далі",ob_back:"‹ Назад",ob_done:"Почати",ob_lang:"Мова",
+ ob1_t:"Облік робочих годин",ob1_p:"Записуйте зміни, а застосунок порахує години й гроші за місяць. Дані зберігаються лише на вашому телефоні.",
+ ob2_t:"Який у вас договір?",ob2_ad:"Усі години за однією ставкою",ob2_bd:"З надбавками за понаднормові, неділі та свята",
+ ob3_t:"Ставка за годину",ob3_p:"Netto, тобто на руки. Її можна змінити пізніше в налаштуваннях.",
+ ob4_t:"Звичайна зміна",ob4_p:"Вона стане кнопкою: день записується одним натисканням. Інші зміни можна додати в налаштуваннях.",ob4_h:"Оплачуваних годин: {h}",
+ pr_preset:"Схема надбавок",pr_typ:"Типова (як у більшості фірм)",pr_kp:"Kodeks pracy",pr_own:"Своя",
+ pr_t1:"Перша надбавка після, год",pr_p1:"Перша надбавка, %",pr_t2:"Друга надбавка після, год",pr_p2:"Друга надбавка, %",
+ pr_we:"Неділі та свята: % за весь день",pr_sat:"Субота як неділя",
+ shifts:"Кнопки змін",sh_add:"+ Додати зміну",hol:"свято",
+ bk_t:"Резервна копія",bk_save:"Зберегти у файл",bk_load:"Відновити",bk_ok:"Дані відновлено",bk_bad:"Цей файл не схожий на копію даних",
+ bk_confirm:"Замінити всі поточні записи даними з файлу?",bk_hint:"Записи зберігаються лише на цьому пристрої. Зберігайте копію раз на місяць.",
+ premOff:"Вимкнено: усі години за однією ставкою, відпустка не оплачується (umowa zlecenie).",
+ lbl_day:"День",lbl_hours:"Годин",lbl_from:"З",lbl_to:"До",
+ vac:"Відпустка",li_vac:"відпустка",p_vac:"відпустка",p_vacd:"Днів відпустки",vac_line:"Днів відпустки: {n} ({h} год), оплата {p} zł",
+ add:"Додати / оновити",off:"Вихідний",sick:"Лікарняний",empty:"Поки немає записів",list_t:"Записи за місяць",ed_t:"Запис дня",cal_t:"Календар",
+ rep_title:"Звіт (PDF)",rep_name:"Ім'я у звіті",rep_name_ph:"Ім'я Прізвище",rep_lang:"Мова звіту",rep_btn:"Створити PDF за місяць",
+ pdf_empty:"У цьому місяці немає записів",pdf_nolib:"Не завантажилася бібліотека PDF, перевірте інтернет",pdf_busy:"Створюю…",open_pdf:"Відкрити PDF",
+ sick_line:"Лікарняних днів: {n} ({h} год), оплата {p} zł",u:"год",li_off:"вихідний",li_sick:"лікарняний",
+ p_title:"Звіт про відпрацьовані години",p_per:"Період",p_nm:"Працівник",p_date:"Дата",p_day:"День",p_from:"З",p_to:"До",p_hours:"Години",
+ p_off:"вихідний",p_sick:"лікарняний",p_skd:"Днів лікарняного",p_wd:"Відпрацьовано днів",p_th:"Усього годин",fb:"Залишити відгук"
+},
+be:{
+ mo:["Студзень","Люты","Сакавік","Красавік","Травень","Чэрвень","Ліпень","Жнівень","Верасень","Кастрычнік","Лістапад","Снежань"],
+ wdn:["нд","пн","аў","ср","чц","пт","сб"],
+ title:"Гадзіны",settings:"Налады",shift:"Змена",cs_off:"вых",cs_sick:"хв",cs_vac:"адп",sd:"дзён",sh:"гадзін",sa:"сяр./дзень",sm:"netto за месяц",
+ rate:"Стаўка, zł/гадз (netto)",prem:"Umowa o pracę: надбаўкі і аплатны адпачынак",sp:"Бальнічны, % ад стаўкі",
+ premOn:"Святочныя дні лічацца як нядзеля. Адпачынак аплачваецца па сярэдняй стаўцы. Надбаўкі за месяц: +{x} zł",
+ cmp:"Да мінулага месяца: {h} гадз, {p} zł",yr_t:"Вынікі {y} года",total:"Усяго",brk:"Неаплатны перапынак, хв",
+ bkr_t:"Запісы захоўваюцца толькі на гэтым тэлефоне. Захавайце рэзервовую копію, каб іх не страціць.",later:"Пазней",
+ ob_skip:"Прапусціць",ob_next:"Далей",ob_back:"‹ Назад",ob_done:"Пачаць",ob_lang:"Мова",
+ ob1_t:"Улік працоўных гадзін",ob1_p:"Запісвайце змены, а праграма палічыць гадзіны і грошы за месяц. Даныя захоўваюцца толькі на вашым тэлефоне.",
+ ob2_t:"Які ў вас дагавор?",ob2_ad:"Усе гадзіны па адной стаўцы",ob2_bd:"З надбаўкамі за звышурочную працу, нядзелі і святы",
+ ob3_t:"Стаўка за гадзіну",ob3_p:"Netto, гэта значыць на рукі. Яе можна змяніць пазней у наладах.",
+ ob4_t:"Звычайная змена",ob4_p:"Яна стане кнопкай: дзень запісваецца адным націскам. Іншыя змены можна дадаць у наладах.",ob4_h:"Аплатных гадзін: {h}",
+ pr_preset:"Схема надбавак",pr_typ:"Тыповая (як у большасці фірмаў)",pr_kp:"Kodeks pracy",pr_own:"Свая",
+ pr_t1:"Першая надбаўка пасля, гадз",pr_p1:"Першая надбаўка, %",pr_t2:"Другая надбаўка пасля, гадз",pr_p2:"Другая надбаўка, %",
+ pr_we:"Нядзелі і святы: % за ўвесь дзень",pr_sat:"Субота як нядзеля",
+ shifts:"Кнопкі зменаў",sh_add:"+ Дадаць змену",hol:"свята",
+ bk_t:"Рэзервовая копія",bk_save:"Захаваць у файл",bk_load:"Аднавіць",bk_ok:"Даныя адноўлены",bk_bad:"Гэты файл не падобны на копію даных",
+ bk_confirm:"Замяніць усе бягучыя запісы данымі з файла?",bk_hint:"Запісы захоўваюцца толькі на гэтай прыладзе. Захоўвайце копію раз на месяц.",
+ premOff:"Выключана: усе гадзіны па адной стаўцы, адпачынак не аплачваецца (umowa zlecenie).",
+ lbl_day:"Дзень",lbl_hours:"Гадзін",lbl_from:"З",lbl_to:"Да",
+ vac:"Адпачынак",li_vac:"адпачынак",p_vac:"адпачынак",p_vacd:"Дзён адпачынку",vac_line:"Дзён адпачынку: {n} ({h} гадз), аплата {p} zł",
+ add:"Дадаць / абнавіць",off:"Выхадны",sick:"Бальнічны",empty:"Пакуль няма запісаў",list_t:"Запісы за месяц",ed_t:"Запіс дня",cal_t:"Каляндар",
+ rep_title:"Справаздача (PDF)",rep_name:"Імя ў справаздачы",rep_name_ph:"Імя Прозвішча",rep_lang:"Мова справаздачы",rep_btn:"Стварыць PDF за месяц",
+ pdf_empty:"У гэтым месяцы няма запісаў",pdf_nolib:"Не загрузілася бібліятэка PDF, праверце інтэрнэт",pdf_busy:"Ствараю…",open_pdf:"Адкрыць PDF",
+ sick_line:"Бальнічных дзён: {n} ({h} гадз), аплата {p} zł",u:"гадз",li_off:"выхадны",li_sick:"бальнічны",
+ p_title:"Справаздача пра адпрацаваныя гадзіны",p_per:"Перыяд",p_nm:"Супрацоўнік",p_date:"Дата",p_day:"Дзень",p_from:"З",p_to:"Да",p_hours:"Гадзіны",
+ p_off:"выхадны",p_sick:"бальнічны",p_skd:"Дзён бальнічнага",p_wd:"Адпрацавана дзён",p_th:"Усяго гадзін",fb:"Пакінуць водгук"
+},
+es:{
+ mo:["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"],
+ wdn:["dom","lun","mar","mié","jue","vie","sáb"],
+ title:"Horas",settings:"Ajustes",shift:"Turno",cs_off:"libre",cs_sick:"baja",cs_vac:"vac",sd:"días",sh:"horas",sa:"media/día",sm:"netos del mes",
+ rate:"Tarifa, zł/hora (neto)",prem:"Umowa o pracę: pluses y vacaciones pagadas",sp:"Baja por enfermedad, % de la tarifa",
+ premOn:"Los festivos cuentan como domingo. Las vacaciones se pagan a la tarifa media. Pluses del mes: +{x} zł",
+ cmp:"Respecto al mes anterior: {h} h, {p} zł",yr_t:"Resumen de {y}",total:"Total",brk:"Pausa no pagada, min",
+ bkr_t:"Tus registros se guardan solo en este teléfono. Guarda una copia de seguridad para no perderlos.",later:"Más tarde",
+ ob_skip:"Omitir",ob_next:"Siguiente",ob_back:"‹ Atrás",ob_done:"Empezar",ob_lang:"Idioma",
+ ob1_t:"Control de horas de trabajo",ob1_p:"Apunta tus turnos y la app calcula las horas y el dinero del mes. Tus datos se quedan en tu teléfono.",
+ ob2_t:"¿Qué contrato tienes?",ob2_ad:"Todas las horas a la misma tarifa",ob2_bd:"Con pluses por horas extra, domingos y festivos",
+ ob3_t:"Tarifa por hora",ob3_p:"Neta, es decir, lo que cobras. Puedes cambiarla después en los ajustes.",
+ ob4_t:"Tu turno habitual",ob4_p:"Se convierte en un botón: apuntas el día con un toque. Puedes añadir más turnos en los ajustes.",ob4_h:"Horas pagadas: {h}",
+ pr_preset:"Esquema de pluses",pr_typ:"Típico (la mayoría de empresas)",pr_kp:"Kodeks pracy",pr_own:"Personalizado",
+ pr_t1:"Primer plus a partir de, h",pr_p1:"Primer plus, %",pr_t2:"Segundo plus a partir de, h",pr_p2:"Segundo plus, %",
+ pr_we:"Domingos y festivos: % por todo el día",pr_sat:"Contar el sábado como domingo",
+ shifts:"Botones de turno",sh_add:"+ Añadir turno",hol:"festivo",
+ bk_t:"Copia de seguridad",bk_save:"Guardar en archivo",bk_load:"Restaurar",bk_ok:"Datos restaurados",bk_bad:"Este archivo no parece una copia de seguridad",
+ bk_confirm:"¿Sustituir todos los registros actuales por los datos del archivo?",bk_hint:"Los registros se guardan solo en este dispositivo. Guarda una copia una vez al mes.",
+ premOff:"Desactivado: todas las horas a la misma tarifa, vacaciones sin pagar (umowa zlecenie).",
+ lbl_day:"Día",lbl_hours:"Horas",lbl_from:"Desde",lbl_to:"Hasta",
+ vac:"Vacaciones",li_vac:"vacaciones",p_vac:"vacaciones",p_vacd:"Días de vacaciones",vac_line:"Días de vacaciones: {n} ({h} h), pago {p} zł",
+ add:"Añadir / actualizar",off:"Día libre",sick:"Baja",empty:"Aún no hay registros",list_t:"Registros del mes",ed_t:"Registro del día",cal_t:"Calendario",
+ rep_title:"Informe (PDF)",rep_name:"Nombre en el informe",rep_name_ph:"Nombre Apellido",rep_lang:"Idioma del informe",rep_btn:"Crear PDF del mes",
+ pdf_empty:"No hay registros este mes",pdf_nolib:"No se cargó la librería PDF, revisa tu conexión",pdf_busy:"Creando…",open_pdf:"Abrir PDF",
+ sick_line:"Días de baja: {n} ({h} h), pago {p} zł",u:"h",li_off:"día libre",li_sick:"baja",
+ p_title:"Registro de horas trabajadas",p_per:"Periodo",p_nm:"Trabajador",p_date:"Fecha",p_day:"Día",p_from:"Desde",p_to:"Hasta",p_hours:"Horas",
+ p_off:"día libre",p_sick:"baja médica",p_skd:"Días de baja",p_wd:"Días trabajados",p_th:"Total de horas",fb:"Enviar opinión"
 }};
 const K="hours-demo-v1";
 let db={rate:0,months:{}};
 try{const r=localStorage.getItem(K);if(r)db=JSON.parse(r)}catch(e){}
-const detect=()=>{const n=((navigator.languages&&navigator.languages[0])||navigator.language||"en").toLowerCase();return (n.startsWith("ru")||n.startsWith("be")||n.startsWith("uk"))?"ru":n.startsWith("en")?"en":"pl"};
+const detect=()=>{const n=((navigator.languages&&navigator.languages[0])||navigator.language||"en").toLowerCase();const c=n.slice(0,2);return ["ru","uk","be","en","es"].includes(c)?c:"pl"};
 let ui=I18N[db.ui]?db.ui:detect();
 const t=(k,p,l)=>{const L=I18N[l||ui];let s=L[k];if(s==null)s=I18N.en[k];if(s==null)return k;if(p)for(const q in p)s=s.split("{"+q+"}").join(p[q]);return s};
 const now=new Date();let y=now.getFullYear(),m=now.getMonth();
@@ -318,7 +405,7 @@ const cur=()=>db.months[key()]||(db.months[key()]={});
 const pad=n=>String(n).padStart(2,"0");
 const dl=d=>d+" "+I18N[ui].mo[m].slice(0,3).toLowerCase()+", "+I18N[ui].wdn[new Date(y,m,d).getDay()]+(isHol(d)?" · "+t("hol"):"");
 const t2m=x=>{const[a,b]=x.split(":").map(Number);return a*60+b};
-const fmt=(n,l)=>{const en=(l||ui)==="en",[i,f]=(Math.round(n*100)/100).toString().split(".");return i.replace(/\B(?=(\d{3})+(?!\d))/g,en?",":"\u00a0")+(f?(en?".":",")+f:"")};
+const fmt=(n,l)=>{const en=(l||ui)==="en",[i,f]=(Math.round(n*100)/100).toString().split(".");return i.replace(/\B(?=(\d{3})+(?!\d))/g,en?",":(l||ui)==="es"?".":"\u00a0")+(f?(en?".":",")+f:"")};
 function avgRate(){
   const c=cur();let p=0,h=0;
   for(const k in c){const e=c[k];if(e.off||e.sick||e.vac||!(e.h>0))continue;p+=pay(+k,e);h+=e.h}
@@ -528,7 +615,7 @@ function onbDraw(){
   const I=$("onbin"),N=4,dots='<div class="dots">'+Array.from({length:N},(_,i)=>'<i class="'+(i===ob?"on":"")+'"></i>').join("")+'</div>';
   const top='<div class="top"><button id="obb"'+(ob?"":' style="visibility:hidden"')+'>'+t("ob_back")+'</button><button id="obs">'+t("ob_skip")+'</button></div>';
   let h="";
-  if(ob===0)h='<img src="icon-180.png" alt="" width="72" height="72" style="border-radius:16px;margin-top:16px"><h2 style="margin-top:4px">'+t("ob1_t")+'</h2><p>'+t("ob1_p")+'</p><label style="margin-top:10px">'+t("ob_lang")+'</label><div class="lng">'+["pl","ru","en"].map(l=>'<button data-l="'+l+'" class="'+(l===ui?"on":"")+'">'+({pl:"Polski",ru:"Русский",en:"English"})[l]+'</button>').join("")+'</div><button class="p" id="obn">'+t("ob_next")+'</button>';
+  if(ob===0)h='<img src="icon-180.png" alt="" width="72" height="72" style="border-radius:16px;margin-top:16px"><h2 style="margin-top:4px">'+t("ob1_t")+'</h2><p>'+t("ob1_p")+'</p><label style="margin-top:10px">'+t("ob_lang")+'</label><div class="lng">'+["pl","ru","uk","be","en","es"].map(l=>'<button data-l="'+l+'" class="'+(l===ui?"on":"")+'">'+({pl:"Polski",ru:"Русский",uk:"Українська",be:"Беларуская",en:"English",es:"Español"})[l]+'</button>').join("")+'</div><button class="p" id="obn">'+t("ob_next")+'</button>';
   if(ob===1)h='<h2>'+t("ob2_t")+'</h2><button class="opt'+(db.prem?"":" on")+'" data-p="0"><b>Umowa zlecenie</b><small>'+t("ob2_ad")+'</small></button><button class="opt'+(db.prem?" on":"")+'" data-p="1"><b>Umowa o pracę</b><small>'+t("ob2_bd")+'</small></button>';
   if(ob===2)h='<h2>'+t("ob3_t")+'</h2><p>'+t("ob3_p")+'</p><div class="rate"><input id="obr" type="number" inputmode="decimal" step="0.5" placeholder="31" style="width:100%;font-size:24px;height:56px" value="'+(db.rate>0?db.rate:"")+'"><span style="font-size:20px">zł</span></div><button class="p" id="obn">'+t("ob_next")+'</button>';
   if(ob===3){const x=SH()[0]||DEF_SH[0];
