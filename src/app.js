@@ -1,6 +1,8 @@
+try{if(top!==self){document.documentElement.style.display="none";top.location=self.location}}catch(e){}
 const t=(k,p,l)=>{const L=I18N[l||ui];let s=L[k];if(s==null)s=I18N.en[k];if(s==null)return k;if(p)for(const q in p)s=s.split("{"+q+"}").join(p[q]);return s};
 const now=new Date();let y=now.getFullYear(),m=now.getMonth();
 const $=i=>document.getElementById(i);
+const IOSTAB=(/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))&&!(navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches));
 const nsv=v=>{const b=document.getElementById("nosave");if(b)b.hidden=!v};
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(db));nsv(false);return true}catch(e){nsv(true);return false}};
 const key=()=>y+"-"+(m+1);
@@ -117,13 +119,14 @@ function drawCal(c){
 let tx=null;const cc=$("calcard");
 cc.addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
 cc.addEventListener("touchend",e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>70)(dx<0?$("next"):$("prev")).click()},{passive:true});
+const hv=()=>{const v=parseFloat($("h").value);return v>0&&v<=24?v:8};
 $("add").onclick=()=>{const h=parseFloat($("h").value);if(!(h>0&&h<=24)){err("err_hours");$("h").setAttribute("aria-invalid","true");return}$("h").removeAttribute("aria-invalid");commit({h:h,s:$("s").value,e:$("e").value})};
 $("off").onclick=()=>commit({h:0,s:"",e:"",off:1});
 $("prem").onchange=()=>{db.prem=$("prem").checked;save();render()};
 $("ot").onchange=()=>{db.ot=$("ot").checked?1:0;if(db.ot&&!db.pr){db.prp="typ";db.pr=Object.assign({},PRESETS.typ)}save();render()};
-$("sick").onclick=()=>commit({h:parseFloat($("h").value)||8,s:"",e:"",sick:1});
-$("sp").oninput=()=>{const v=parseFloat($("sp").value);if(v>=0){db.sp=v;save();render()}};
-$("vac").onclick=()=>commit({h:parseFloat($("h").value)||8,s:"",e:"",vac:1});$("rate").oninput=()=>{const v=parseFloat($("rate").value);if(v>=0){db.rate=v;save();render();}};
+$("sick").onclick=()=>commit({h:hv(),s:"",e:"",sick:1});
+$("sp").oninput=()=>{const v=parseFloat($("sp").value);if(v>=0&&v<=100){db.sp=v;save();render()}};
+$("vac").onclick=()=>commit({h:hv(),s:"",e:"",vac:1});$("rate").oninput=()=>{const v=parseFloat($("rate").value);if(v>=0&&v<=100000){db.rate=v;save();render();}};
 const EYE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3.2"/></svg>',EYE_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5a9.6 9.6 0 0 1 1.4-.1c6.5 0 10.5 7.1 10.5 7.1a17 17 0 0 1-3.2 3.9M6.6 6.7A17 17 0 0 0 1.5 12S5.5 19.5 12 19.5c1.7 0 3.2-.5 4.5-1.2"/><path d="M9.9 9.9a3.2 3.2 0 0 0 4.2 4.2"/></svg>';
 function applyHide(){document.body.classList.toggle("hide",!!db.hide);$("eye").innerHTML=db.hide?EYE_OFF:EYE}
 function toggleHide(){db.hide=db.hide?0:1;save();applyHide()}
@@ -165,27 +168,28 @@ function renderPrem(){
   $("psat").checked=!!P.sat;
 }
 $("prs").onchange=()=>{const v=$("prs").value;db.prp=v;if(PRESETS[v])db.pr=Object.assign({},PRESETS[v]);save();render()};
-PF.forEach(k=>{$("p"+k).oninput=()=>{const raw=$("p"+k).value,v=parseFloat(raw);if(!(v>=0)&&!(k==="t2"&&raw===""))return;
+PF.forEach(k=>{$("p"+k).oninput=()=>{const raw=$("p"+k).value,v=parseFloat(raw);if((!(v>=0)||v>100000)&&!(k==="t2"&&raw===""))return;
   db.pr=Object.assign(PR(),{[k]:(k==="t2"&&raw==="")?24:v});db.prp="own";save();render()}});
 $("psat").onchange=()=>{db.pr=Object.assign(PR(),{sat:$("psat").checked?1:0});db.prp="own";save();render()};
 async function saveFile(blob,fn){
-  try{const dls=window.claude&&window.claude.use?await window.claude.use("downloads"):null;
-    if(dls){await dls.save({filename:fn,data:blob});return true}}
-  catch(e){if(e&&e.code==="declined")return true}
   const file=new File([blob],fn,{type:blob.type});
   try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:fn});return true}}
-  catch(e){if(e&&e.name==="AbortError")return true}
+  catch(e){if(e&&e.name==="AbortError")return false}
   const u=URL.createObjectURL(blob),an=document.createElement("a");an.href=u;an.download=fn;document.body.append(an);an.click();an.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
   return true;
 }
-$("bks").onclick=async()=>{const d=new Date();db.bkAt=Date.now();save();renderBkr();
-  await saveFile(new Blob([JSON.stringify(db)],{type:"application/json"}),"godziny-kopia-"+d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+".json")};
+$("bks").onclick=async()=>{const d=new Date();
+  const ok=await saveFile(new Blob([JSON.stringify(db)],{type:"application/json"}),"godziny-kopia-"+d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+".json");
+  if(ok){db.bkAt=Date.now();save();renderBkr()}};
 $("bkl").onclick=()=>$("bkf").click();
 $("bkf").onchange=async()=>{const f=$("bkf").files[0];$("bkf").value="";if(!f)return;
   if(f.size>5*1024*1024){flash("bkmsg","bk_bad");return}
-  let o=null;try{o=sanitize(JSON.parse(await f.text()))}catch(e){}
+  let o=null,raw=null;try{raw=JSON.parse(await f.text());o=sanitize(raw)}catch(e){}
   if(!o){flash("bkmsg","bk_bad");return}
-  if(!confirm(t("bk_confirm")))return;
+  const cnt=x=>{let n=0;for(const k in x.months)if(x.months[k]&&typeof x.months[k]==="object")n+=Object.keys(x.months[k]).length;return n};
+  const a=cnt(db),b=cnt(o),drop=Math.max(0,cnt(raw)-b);
+  if(!confirm(t("bk_confirm")+"\n\n"+t("bk_cnt",{a:a,b:b})+(b===0&&a>0?"\n"+t("bk_empty"):"")+(drop?"\n"+t("bk_drop",{x:drop}):"")))return;
+  try{localStorage.setItem(K+"-prev",JSON.stringify(db))}catch(e){}
   const prev=db;db=o;if(!save()){db=prev;flash("bkmsg","bk_quota");return}if(Object.hasOwn(I18N,db.ui))ui=db.ui;
   $("rn").value=db.name||"";$("rl").value=db.lang||ui;renderShifts();applyLang();flash("bkmsg","bk_ok")};
 
@@ -210,12 +214,12 @@ function renderYear(){
 const DAY=864e5;
 function entryCount(){let n=0;for(const k in db.months)n+=Object.keys(db.months[k]).length;return n}
 function renderBkr(){
-  const T=Date.now(),need=entryCount()>=8&&(!db.bkAt||T-db.bkAt>30*DAY)&&!(db.bkSn>T);
+  const T=Date.now(),need=entryCount()>=(IOSTAB?1:8)&&(!db.bkAt||T-db.bkAt>30*DAY)&&!(db.bkSn>T);
   $("bkr").hidden=!need;
 }
 $("bkrs").onclick=()=>$("bks").click();
 $("bkrl").onclick=()=>{db.bkSn=Date.now()+7*DAY;save();renderBkr()};
-$("brk").oninput=()=>{const v=parseFloat($("brk").value);if(v>=0&&v<600){db.brk=v;save();calc();renderChips()}};
+$("brk").oninput=()=>{const v=parseFloat($("brk").value);if(v>=0&&v<=600){db.brk=v;save();calc();renderChips()}};
 
 let ob=0;
 function onbDraw(){
@@ -289,9 +293,6 @@ $("pdf").onclick=async()=>{
   const pdf=new window.jspdf.jsPDF({unit:"pt",format:"a4"});
   pages.forEach((p,n)=>{if(n)pdf.addPage();pdf.addImage(p.toDataURL("image/jpeg",0.92),"JPEG",0,0,595.28,841.89)});
   const blob=pdf.output("blob"),fn="hours-"+y+"-"+pad(m+1)+".pdf";
-  try{const dls=window.claude&&window.claude.use?await window.claude.use("downloads"):null;
-    if(dls){await dls.save({filename:fn,data:blob});msg.textContent="";return}}
-  catch(e){if(e&&e.code==="declined"){msg.textContent="";return}}
   const file=new File([blob],fn,{type:"application/pdf"});
   try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:fn});msg.textContent="";return}}
   catch(e){if(e&&e.name==="AbortError"){msg.textContent="";return}}
@@ -299,6 +300,7 @@ $("pdf").onclick=async()=>{
   msg.textContent="";const l=document.createElement("a");l.href=u;l.target="_blank";l.rel="noopener";l.textContent=t("open_pdf");l.style.color="var(--ac)";msg.append(l);
 };
 $("d").value=now.getDate();syncShift();calc();renderShifts();applyLang();
+$("iosw").hidden=!IOSTAB;
 try{localStorage.setItem(K+"-probe","1");localStorage.removeItem(K+"-probe")}catch(e){nsv(true)}
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
 if(!db.onb){if(entryCount()||db.rate>0){db.onb=1;save()}else onbStart()}
@@ -307,3 +309,6 @@ $("ratehint").onclick=()=>{$("set").open=true;$("rate").focus()};
 $("ratehint").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("ratehint").click()}};
 try{if(localStorage.getItem(K+"-ed")==="1")$("ed").open=true}catch(e){}
 $("ed").addEventListener("toggle",()=>{try{localStorage.setItem(K+"-ed",$("ed").open?"1":"0")}catch(e){}});
+
+addEventListener("storage",e=>{if(e.key!==K||e.storageArea!==localStorage||!e.newValue)return;
+  try{const c=sanitize(JSON.parse(e.newValue));if(!c)return;db=c;if(Object.hasOwn(I18N,db.ui))ui=db.ui;$("rn").value=db.name||"";$("rl").value=db.lang||ui;renderShifts();applyLang()}catch(x){}});

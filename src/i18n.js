@@ -4,7 +4,7 @@ ru:{
  rate_hint:"Укажите ставку, чтобы увидеть сумму", disc:"Вы вводите ставку netto: приложение не считает ZUS и налоги. Суммы ориентировочные, сверяйте с paskiem wypłaty.", nosave:"Данные не сохраняются (приватный режим или нет места). Сделайте копию в файл, иначе записи пропадут.", inst:"Совет: сначала добавьте иконку на главный экран, потом вводите данные. В браузере и в иконке данные хранятся раздельно.",
  err_day:"Введите день месяца",
  err_hours:"Введите часы от 0,25 до 24",
- night_hint:"Если «до» раньше «от», смена закончится на следующий день",
+ night_hint:"Если «до» раньше «от», смена закончится на следующий день Смена целиком относится ко дню начала. В ночь перехода на летнее/зимнее время поправьте часы вручную.",
  aria_prev:"Предыдущий месяц",
  aria_next:"Следующий месяц",
  aria_del:"Удалить",
@@ -27,7 +27,7 @@ ru:{
  pr_we:"Вс и праздники: надбавка, % за весь день",pr_sat:"Суббота как воскресенье",
  shifts:"Кнопки смен",sh_add:"+ Добавить смену",hol:"праздник",
  bk_t:"Резервная копия",bk_save:"Сохранить в файл",bk_load:"Восстановить",bk_ok:"Данные восстановлены",bk_bad:"Этот файл не похож на копию данных",
- bk_confirm:"Заменить все текущие записи данными из файла?",bk_hint:"Записи хранятся только на этом устройстве. В режиме инкогнито и после очистки данных браузера они пропадут. Сохраняйте копию раз в месяц.",
+ bk_cnt:"Сейчас записей: {a}, в файле: {b}.",bk_empty:"Файл пуст: все ваши записи будут удалены.",bk_drop:"Повреждённых записей в файле пропущено: {x}.",ios:"Вы в браузере. Safari может стереть данные сайта. Добавьте приложение на экран «Домой» и регулярно сохраняйте копию.",bk_confirm:"Заменить все текущие записи данными из файла?",bk_hint:"Записи хранятся только на этом устройстве. В режиме инкогнито и после очистки данных браузера они пропадут. Сохраняйте копию раз в месяц.",
  premOff:"Выключено: все часы по одной ставке, отпуск не оплачивается (umowa zlecenie).",
  ot:"Umowa zlecenie: надбавки за переработку",otOn:"Надбавки за сверхурочные (без воскресных и отпуска). За месяц: +{x} zł",
  lbl_day:"День",lbl_hours:"Часов",lbl_from:"С",lbl_to:"До",
@@ -41,13 +41,13 @@ ru:{
  open_pdf:"Открыть PDF",
  sick_line:"Больничных дней: {n} ({h} ч), оплата {p} zł",u:"ч",li_off:"выходной",li_sick:"больничный",
  p_title:"Отчёт об отработанных часах",p_per:"Период",p_nm:"Имя",p_date:"Дата",p_day:"День",p_from:"С",p_to:"До",p_hours:"Часы",
- p_off:"выходной",p_sick:"больничный",p_skd:"Больничных дней",p_wd:"Отработано дней",p_th:"Всего часов",fb:"Оставить отзыв"
+ p_off:"выходной",p_sick:"больничный",p_skd:"Больничных дней",p_wd:"Отработано дней",p_th:"Всего часов",fb:"Оставить отзыв · Google Forms"
 },
 pl:{
  rate_hint:"Ustaw stawkę, aby zobaczyć kwotę", disc:"Wpisujesz stawkę netto: aplikacja nie liczy ZUS ani podatków. Kwoty są orientacyjne, porównuj je z paskiem wypłaty.", nosave:"Dane nie są zapisywane (tryb prywatny lub brak miejsca). Zrób kopię do pliku, inaczej wpisy znikną.", inst:"Wskazówka: najpierw dodaj ikonę do ekranu głównego, potem wpisuj dane. W przeglądarce i w ikonie dane są przechowywane osobno.",
  err_day:"Podaj dzień miesiąca",
  err_hours:"Podaj godziny od 0,25 do 24",
- night_hint:"Jeśli „do” jest wcześniej niż „od”, zmiana kończy się następnego dnia",
+ night_hint:"Jeśli „do” jest wcześniej niż „od”, zmiana kończy się następnego dnia Zmiana liczy się w całości do dnia rozpoczęcia. W nocy zmiany czasu popraw godziny ręcznie.",
  aria_prev:"Poprzedni miesiąc",
  aria_next:"Następny miesiąc",
  aria_del:"Usuń",
@@ -70,7 +70,7 @@ pl:{
  pr_we:"Niedziele i święta: dodatek, % za cały dzień",pr_sat:"Sobota jak niedziela",
  shifts:"Przyciski zmian",sh_add:"+ Dodaj zmianę",hol:"święto",
  bk_t:"Kopia zapasowa",bk_save:"Zapisz do pliku",bk_load:"Przywróć",bk_ok:"Dane przywrócone",bk_bad:"Ten plik nie wygląda na kopię danych",
- bk_confirm:"Zastąpić wszystkie obecne wpisy danymi z pliku?",bk_hint:"Wpisy są zapisane tylko na tym urządzeniu. W trybie incognito i po wyczyszczeniu danych przeglądarki znikną. Zapisuj kopię raz w miesiącu.",
+ bk_cnt:"Teraz wpisów: {a}, w pliku: {b}.",bk_empty:"Plik jest pusty: wszystkie Twoje wpisy zostaną usunięte.",bk_drop:"Pominięte uszkodzone wpisy z pliku: {x}.",ios:"Jesteś w przeglądarce. Safari może usunąć dane strony. Dodaj aplikację do ekranu początkowego i regularnie zapisuj kopię.",bk_confirm:"Zastąpić wszystkie obecne wpisy danymi z pliku?",bk_hint:"Wpisy są zapisane tylko na tym urządzeniu. W trybie incognito i po wyczyszczeniu danych przeglądarki znikną. Zapisuj kopię raz w miesiącu.",
  premOff:"Wyłączone: wszystkie godziny po jednej stawce, urlop nieopłacany (umowa zlecenie).",
  ot:"Umowa zlecenie: dodatki za nadgodziny",otOn:"Dodatki za nadgodziny (bez niedziel i urlopu). W miesiącu: +{x} zł",
  lbl_day:"Dzień",lbl_hours:"Godziny",lbl_from:"Od",lbl_to:"Do",
@@ -84,13 +84,13 @@ pl:{
  open_pdf:"Otwórz PDF",
  sick_line:"Dni chorobowe: {n} ({h} godz.), wypłata {p} zł",u:"godz.",li_off:"dzień wolny",li_sick:"chorobowe",
  p_title:"Wykaz przepracowanych godzin",p_per:"Okres",p_nm:"Imię i nazwisko",p_date:"Data",p_day:"Dzień",p_from:"Od",p_to:"Do",p_hours:"Godziny",
- p_off:"dzień wolny",p_sick:"zwolnienie lekarskie",p_skd:"Dni zwolnienia",p_wd:"Przepracowane dni",p_th:"Razem godzin",fb:"Prześlij opinię"
+ p_off:"dzień wolny",p_sick:"zwolnienie lekarskie",p_skd:"Dni zwolnienia",p_wd:"Przepracowane dni",p_th:"Razem godzin",fb:"Prześlij opinię · Google Forms"
 },
 en:{
  rate_hint:"Set your rate to see the amount", disc:"You enter a net rate: the app does not calculate ZUS or taxes. Amounts are approximate, compare them with your payslip.", nosave:"Data is not being saved (private mode or no space). Save a backup file or entries will be lost.", inst:"Tip: add the icon to your home screen first, then enter data. The browser and the icon keep separate data.",
  err_day:"Enter a day of the month",
  err_hours:"Enter hours from 0.25 to 24",
- night_hint:"If “to” is earlier than “from”, the shift ends the next day",
+ night_hint:"If “to” is earlier than “from”, the shift ends the next day The shift counts fully toward its start day. On the night of a clock change, adjust the hours manually.",
  aria_prev:"Previous month",
  aria_next:"Next month",
  aria_del:"Delete",
@@ -113,7 +113,7 @@ en:{
  pr_we:"Sundays and holidays: premium, % for the whole day",pr_sat:"Treat Saturday like Sunday",
  shifts:"Shift buttons",sh_add:"+ Add shift",hol:"holiday",
  bk_t:"Backup",bk_save:"Save to file",bk_load:"Restore",bk_ok:"Data restored",bk_bad:"This file doesn't look like a backup",
- bk_confirm:"Replace all current entries with the data from the file?",bk_hint:"Entries are stored only on this device. In incognito mode or after clearing browser data they are lost. Save a backup once a month.",
+ bk_cnt:"Entries now: {a}, in the file: {b}.",bk_empty:"The file is empty: all your entries will be deleted.",bk_drop:"Damaged entries skipped from the file: {x}.",ios:"You are in a browser. Safari may erase site data. Add the app to your Home Screen and save a backup regularly.",bk_confirm:"Replace all current entries with the data from the file?",bk_hint:"Entries are stored only on this device. In incognito mode or after clearing browser data they are lost. Save a backup once a month.",
  premOff:"Off: all hours at one rate, vacation is unpaid (umowa zlecenie).",
  ot:"Umowa zlecenie: overtime premiums",otOn:"Overtime premiums only (no Sunday/holiday pay or paid vacation). This month: +{x} zł",
  lbl_day:"Day",lbl_hours:"Hours",lbl_from:"From",lbl_to:"To",
@@ -127,13 +127,13 @@ en:{
  open_pdf:"Open PDF",
  sick_line:"Sick days: {n} ({h} h), pay {p} zł",u:"h",li_off:"day off",li_sick:"sick leave",
  p_title:"Hours worked report",p_per:"Period",p_nm:"Name",p_date:"Date",p_day:"Day",p_from:"From",p_to:"To",p_hours:"Hours",
- p_off:"day off",p_sick:"sick leave",p_skd:"Sick days",p_wd:"Days worked",p_th:"Total hours",fb:"Send feedback"
+ p_off:"day off",p_sick:"sick leave",p_skd:"Sick days",p_wd:"Days worked",p_th:"Total hours",fb:"Send feedback · Google Forms"
 },
 uk:{
  rate_hint:"Вкажіть ставку, щоб побачити суму", disc:"Ви вводите ставку netto: застосунок не рахує ZUS і податки. Суми орієнтовні, звіряйте з paskiem wypłaty.", nosave:"Дані не зберігаються (приватний режим або немає місця). Зробіть копію у файл, інакше записи зникнуть.", inst:"Порада: спершу додайте іконку на головний екран, потім вводьте дані. У браузері й в іконці дані зберігаються окремо.",
  err_day:"Введіть день місяця",
  err_hours:"Введіть години від 0,25 до 24",
- night_hint:"Якщо «до» раніше за «від», зміна закінчується наступного дня",
+ night_hint:"Якщо «до» раніше за «від», зміна закінчується наступного дня Зміна повністю належить до дня початку. У ніч переходу на літній/зимовий час виправте години вручну.",
  aria_prev:"Попередній місяць",
  aria_next:"Наступний місяць",
  aria_del:"Видалити",
@@ -156,7 +156,7 @@ uk:{
  pr_we:"Неділі та свята: надбавка, % за весь день",pr_sat:"Субота як неділя",
  shifts:"Кнопки змін",sh_add:"+ Додати зміну",hol:"свято",
  bk_t:"Резервна копія",bk_save:"Зберегти у файл",bk_load:"Відновити",bk_ok:"Дані відновлено",bk_bad:"Цей файл не схожий на копію даних",
- bk_confirm:"Замінити всі поточні записи даними з файлу?",bk_hint:"Записи зберігаються лише на цьому пристрої. У режимі інкогніто та після очищення даних браузера вони зникнуть. Зберігайте копію раз на місяць.",
+ bk_cnt:"Зараз записів: {a}, у файлі: {b}.",bk_empty:"Файл порожній: усі ваші записи буде видалено.",bk_drop:"Пошкоджених записів у файлі пропущено: {x}.",ios:"Ви в браузері. Safari може стерти дані сайту. Додайте застосунок на екран «Додому» і регулярно зберігайте копію.",bk_confirm:"Замінити всі поточні записи даними з файлу?",bk_hint:"Записи зберігаються лише на цьому пристрої. У режимі інкогніто та після очищення даних браузера вони зникнуть. Зберігайте копію раз на місяць.",
  premOff:"Вимкнено: усі години за однією ставкою, відпустка не оплачується (umowa zlecenie).",
  ot:"Umowa zlecenie: надбавки за понаднормові",otOn:"Надбавки за понаднормові (без недільних і відпустки). За місяць: +{x} zł",
  lbl_day:"День",lbl_hours:"Годин",lbl_from:"З",lbl_to:"До",
@@ -166,13 +166,13 @@ uk:{
  pdf_empty:"У цьому місяці немає записів",pdf_nolib:"Не завантажилась бібліотека PDF. Перезавантажте сторінку",pdf_busy:"Створюю…",open_pdf:"Відкрити PDF",
  sick_line:"Лікарняних днів: {n} ({h} год), оплата {p} zł",u:"год",li_off:"вихідний",li_sick:"лікарняний",
  p_title:"Звіт про відпрацьовані години",p_per:"Період",p_nm:"Ім'я",p_date:"Дата",p_day:"День",p_from:"З",p_to:"До",p_hours:"Години",
- p_off:"вихідний",p_sick:"лікарняний",p_skd:"Днів лікарняного",p_wd:"Відпрацьовано днів",p_th:"Усього годин",fb:"Залишити відгук"
+ p_off:"вихідний",p_sick:"лікарняний",p_skd:"Днів лікарняного",p_wd:"Відпрацьовано днів",p_th:"Усього годин",fb:"Залишити відгук · Google Forms"
 },
 be:{
  rate_hint:"Укажыце стаўку, каб убачыць суму", disc:"Вы ўводзіце стаўку netto: праграма не лічыць ZUS і падаткі. Сумы арыентыровачныя, звяраеце з paskiem wypłaty.", nosave:"Даныя не захоўваюцца (прыватны рэжым або няма месца). Зрабіце копію ў файл, інакш запісы знікнуць.", inst:"Парада: спачатку дадайце іконку на галоўны экран, потым уводзьце даныя. У браўзеры і ў іконцы даныя захоўваюцца асобна.",
  err_day:"Увядзіце дзень месяца",
  err_hours:"Увядзіце гадзіны ад 0,25 да 24",
- night_hint:"Калі «да» раней за «ад», змена заканчваецца наступнага дня",
+ night_hint:"Калі «да» раней за «ад», змена заканчваецца наступнага дня Змена цалкам адносіцца да дня пачатку. У ноч пераходу на летні/зімовы час выправіце гадзіны ўручную.",
  aria_prev:"Папярэдні месяц",
  aria_next:"Наступны месяц",
  aria_del:"Выдаліць",
@@ -195,7 +195,7 @@ be:{
  pr_we:"Нядзелі і святы: надбаўка, % за ўвесь дзень",pr_sat:"Субота як нядзеля",
  shifts:"Кнопкі зменаў",sh_add:"+ Дадаць змену",hol:"свята",
  bk_t:"Рэзервовая копія",bk_save:"Захаваць у файл",bk_load:"Аднавіць",bk_ok:"Даныя адноўлены",bk_bad:"Гэты файл не падобны на копію даных",
- bk_confirm:"Замяніць усе бягучыя запісы данымі з файла?",bk_hint:"Запісы захоўваюцца толькі на гэтай прыладзе. У рэжыме інкогніта і пасля ачысткі даных браўзера яны знікнуць. Захоўвайце копію раз на месяц.",
+ bk_cnt:"Зараз запісаў: {a}, у файле: {b}.",bk_empty:"Файл пусты: усе вашы запісы будуць выдалены.",bk_drop:"Пашкоджаных запісаў у файле прапушчана: {x}.",ios:"Вы ў браўзеры. Safari можа сцерці даныя сайта. Дадайце праграму на экран «Дадому» і рэгулярна захоўвайце копію.",bk_confirm:"Замяніць усе бягучыя запісы данымі з файла?",bk_hint:"Запісы захоўваюцца толькі на гэтай прыладзе. У рэжыме інкогніта і пасля ачысткі даных браўзера яны знікнуць. Захоўвайце копію раз на месяц.",
  premOff:"Выключана: усе гадзіны па адной стаўцы, адпачынак не аплачваецца (umowa zlecenie).",
  ot:"Umowa zlecenie: надбаўкі за звышурочныя",otOn:"Надбаўкі за звышурочныя (без нядзельных і адпачынку). За месяц: +{x} zł",
  lbl_day:"Дзень",lbl_hours:"Гадзін",lbl_from:"З",lbl_to:"Да",
@@ -205,13 +205,13 @@ be:{
  pdf_empty:"У гэтым месяцы няма запісаў",pdf_nolib:"Не загрузілася бібліятэка PDF. Перазагрузіце старонку",pdf_busy:"Ствараю…",open_pdf:"Адкрыць PDF",
  sick_line:"Бальнічных дзён: {n} ({h} гадз), аплата {p} zł",u:"гадз",li_off:"выхадны",li_sick:"бальнічны",
  p_title:"Справаздача пра адпрацаваныя гадзіны",p_per:"Перыяд",p_nm:"Імя",p_date:"Дата",p_day:"Дзень",p_from:"З",p_to:"Да",p_hours:"Гадзіны",
- p_off:"выхадны",p_sick:"бальнічны",p_skd:"Дзён бальнічнага",p_wd:"Адпрацавана дзён",p_th:"Усяго гадзін",fb:"Пакінуць водгук"
+ p_off:"выхадны",p_sick:"бальнічны",p_skd:"Дзён бальнічнага",p_wd:"Адпрацавана дзён",p_th:"Усяго гадзін",fb:"Пакінуць водгук · Google Forms"
 },
 es:{
  rate_hint:"Indica la tarifa para ver el importe", disc:"Introduces la tarifa neta: la app no calcula ZUS ni impuestos. Los importes son orientativos, compáralos con tu nómina.", nosave:"Los datos no se guardan (modo privado o sin espacio). Haz una copia en un archivo o se perderán.", inst:"Consejo: añade primero el icono a la pantalla de inicio y luego introduce los datos. El navegador y el icono guardan datos por separado.",
  err_day:"Introduce un día del mes",
  err_hours:"Introduce horas de 0,25 a 24",
- night_hint:"Si «hasta» es anterior a «desde», el turno termina al día siguiente",
+ night_hint:"Si «hasta» es anterior a «desde», el turno termina al día siguiente El turno cuenta entero en su día de inicio. En la noche del cambio de hora, corrige las horas a mano.",
  aria_prev:"Mes anterior",
  aria_next:"Mes siguiente",
  aria_del:"Eliminar",
@@ -234,7 +234,7 @@ es:{
  pr_we:"Domingos y festivos: plus, % por todo el día",pr_sat:"Contar el sábado como domingo",
  shifts:"Botones de turno",sh_add:"+ Añadir turno",hol:"festivo",
  bk_t:"Copia de seguridad",bk_save:"Guardar en archivo",bk_load:"Restaurar",bk_ok:"Datos restaurados",bk_bad:"Este archivo no parece una copia de seguridad",
- bk_confirm:"¿Sustituir todos los registros actuales por los datos del archivo?",bk_hint:"Los registros se guardan solo en este dispositivo. En modo incógnito o al borrar los datos del navegador se pierden. Guarda una copia una vez al mes.",
+ bk_cnt:"Entradas ahora: {a}, en el archivo: {b}.",bk_empty:"El archivo está vacío: se borrarán todas tus entradas.",bk_drop:"Entradas dañadas omitidas del archivo: {x}.",ios:"Estás en el navegador. Safari puede borrar los datos del sitio. Añade la app a la pantalla de inicio y guarda una copia con regularidad.",bk_confirm:"¿Sustituir todos los registros actuales por los datos del archivo?",bk_hint:"Los registros se guardan solo en este dispositivo. En modo incógnito o al borrar los datos del navegador se pierden. Guarda una copia una vez al mes.",
  premOff:"Desactivado: todas las horas a la misma tarifa, vacaciones sin pagar (umowa zlecenie).",
  ot:"Umowa zlecenie: pluses por horas extra",otOn:"Pluses solo por horas extra (sin domingos ni vacaciones). Pluses del mes: +{x} zł",
  lbl_day:"Día",lbl_hours:"Horas",lbl_from:"Desde",lbl_to:"Hasta",
@@ -244,5 +244,5 @@ es:{
  pdf_empty:"No hay registros este mes",pdf_nolib:"No se cargó la librería PDF. Recarga la página",pdf_busy:"Creando…",open_pdf:"Abrir PDF",
  sick_line:"Días de baja: {n} ({h} h), pago {p} zł",u:"h",li_off:"día libre",li_sick:"baja",
  p_title:"Registro de horas trabajadas",p_per:"Periodo",p_nm:"Nombre",p_date:"Fecha",p_day:"Día",p_from:"Desde",p_to:"Hasta",p_hours:"Horas",
- p_off:"día libre",p_sick:"baja médica",p_skd:"Días de baja",p_wd:"Días trabajados",p_th:"Total de horas",fb:"Enviar opinión"
+ p_off:"día libre",p_sick:"baja médica",p_skd:"Días de baja",p_wd:"Días trabajados",p_th:"Total de horas",fb:"Enviar opinión · Google Forms"
 }};

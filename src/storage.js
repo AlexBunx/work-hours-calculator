@@ -60,6 +60,8 @@ try{
   const r=localStorage.getItem(K);
   if(r){const c=sanitize(JSON.parse(r));if(c)db=c;else loadFailed=true}
 }catch(e){loadFailed=true}
-if(loadFailed){try{const r=localStorage.getItem(K);if(r&&!localStorage.getItem(K+"-broken"))localStorage.setItem(K+"-broken",r)}catch(e){}}
+if(loadFailed){try{const r=localStorage.getItem(K);
+  if(r){const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(K+"-broken"))ks.push(k)}
+    if(!ks.some(k=>localStorage.getItem(k)===r)){if(ks.length>=3)localStorage.removeItem(ks.sort()[0]);localStorage.setItem(K+"-broken-"+Date.now(),r)}}}catch(e){}}
 const detect=()=>{const n=((navigator.languages&&navigator.languages[0])||navigator.language||"en").toLowerCase();const c=n.slice(0,2);return ["ru","uk","be","en","es"].includes(c)?c:"pl"};
 let ui=Object.hasOwn(I18N,db.ui)?db.ui:detect();

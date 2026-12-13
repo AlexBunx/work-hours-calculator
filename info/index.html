@@ -2,7 +2,8 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-XBYotlNs7CMgb1kKkgpxpAb5icEtON8v+EsqNRsKuV8='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ilVJgpzGRY6Ne12C6uw5+CKnEZvChtanYSA2sBTh69U='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Godziny — kalkulator czasu pracy i wypłaty</title>
 <meta name="description" content="Darmowa aplikacja do liczenia godzin pracy i orientacyjnej wypłaty (wg Twojej stawki netto) w Polsce. Umowa zlecenie i umowa o pracę, polskie święta, raport PDF. Bez rejestracji i reklam.">
@@ -106,18 +107,19 @@ footer{text-align:center;padding:48px 0 calc(env(safe-area-inset-bottom,0px) + 4
   <p class="note" style="margin:-4px 0 14px" data-i="c_p"></p>
   <div class="ct">
     <div class="links">
-      <a class="lk main" href="https://t.me/APKA_LAB" target="_blank" rel="noopener"><span class="ico">📣</span><span><b data-i="c_ch"></b><small>@APKA_LAB · <span data-i="c_chp"></span></small></span></a>
-      <a class="lk" href="https://t.me/alx_bnx" target="_blank" rel="noopener"><span class="ico">✈️</span><span><b>Telegram</b><small>@alx_bnx</small></span></a>
-      <a class="lk" href="https://www.instagram.com/alexbunx/" target="_blank" rel="noopener"><span class="ico">📷</span><span><b>Instagram</b><small>@alexbunx</small></span></a>
-      <a class="lk" href="https://www.facebook.com/alexbunx" target="_blank" rel="noopener"><span class="ico">👤</span><span><b>Facebook</b><small>alexbunx</small></span></a>
+      <a class="lk main" href="https://t.me/APKA_LAB" target="_blank" rel="noopener noreferrer"><span class="ico">📣</span><span><b data-i="c_ch"></b><small>@APKA_LAB · <span data-i="c_chp"></span></small></span></a>
+      <a class="lk" href="https://t.me/alx_bnx" target="_blank" rel="noopener noreferrer"><span class="ico">✈️</span><span><b>Telegram</b><small>@alx_bnx</small></span></a>
+      <a class="lk" href="https://www.instagram.com/alexbunx/" target="_blank" rel="noopener noreferrer"><span class="ico">📷</span><span><b>Instagram</b><small>@alexbunx</small></span></a>
+      <a class="lk" href="https://www.facebook.com/alexbunx" target="_blank" rel="noopener noreferrer"><span class="ico">👤</span><span><b>Facebook</b><small>alexbunx</small></span></a>
       <a class="lk" id="mail" href="#"><span class="ico">✉️</span><span><b data-i="c_mail"></b><small id="mailt"></small></span></a>
     </div>
     <div class="qr"><img src="tg-qr.png" width="486" height="520" alt="QR @APKA_LAB"><span data-i="c_qr"></span></div>
   </div>
 
-  <footer><a href="https://docs.google.com/forms/d/e/1FAIpQLSe16nd2fWqV62IXGQYWcY2Y6QzOkCPnpTUR6yst1VxJNny38A/viewform" target="_blank" rel="noopener" data-i="fb"></a></footer>
+  <footer><a href="https://docs.google.com/forms/d/e/1FAIpQLSe16nd2fWqV62IXGQYWcY2Y6QzOkCPnpTUR6yst1VxJNny38A/viewform" target="_blank" rel="noopener noreferrer" data-i="fb"></a></footer>
 </div>
 <script>
+try{if(top!==self){document.documentElement.style.display="none";top.location=self.location}}catch(e){}
 const T={
 pl:{h1:"Godziny i wypłata — policzone za Ciebie",lead:"Zapisuj zmiany jednym dotknięciem, a aplikacja policzy godziny i orientacyjną kwotę wg Twojej stawki netto za cały miesiąc.",cta:"Otwórz aplikację",tags:"Za darmo · bez rejestracji · bez reklam · 6 języków",
  who_t:"Dla kogo",who_z:"Wszystkie godziny po jednej stawce, opcjonalnie z dodatkami za nadgodziny. Wpisz stawkę netto i zapisuj zmiany — kwota liczy się sama.",who_p:"Dodatki za nadgodziny, niedziele i święta, płatny urlop i chorobowe. Przykładowy schemat, według Kodeksu pracy albo własny.",

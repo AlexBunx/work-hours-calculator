@@ -2,9 +2,10 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Часы</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-+cOmjpCW9ZQpJO5FrrbpLoEJiwRpLGNdOTENrOQkR0Q='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-+UNT/VE/HR69GcBeaHoMQ1keX0OxfZRcwQ0p9QvMqF8='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <style>
 :root{--bg:#000;--card:#1c1c1e;--tx:#fff;--mut:#8e8e93;--ac:#d8b13c;--acx:#000;--ln:#2c2c2e;--rd:#ff453a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
 @media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f2f2f7;--card:#fff;--tx:#000;--mut:#6c6c70;--ac:#8a6a0a;--acx:#fff;--ln:#e5e5ea;color-scheme:light}}
@@ -132,6 +133,7 @@ button:active{transform:scale(.97)}
 <div class="lang" id="lang"><button data-l="pl">PL</button><button data-l="ru">RU</button><button data-l="uk">UA</button><button data-l="be">BY</button><button data-l="en">EN</button><button data-l="es">ES</button></div>
 
 <div class="card" id="nosave" role="alert" hidden style="border-color:#ff453a"><p data-i="nosave" style="margin:0"></p></div>
+<div class="card" id="iosw" hidden style="font-size:14px;color:var(--mut)" data-i="ios"></div>
 <div class="card" id="bkr" hidden><p data-i="bkr_t"></p><div class="acts" style="margin:0"><button class="p" id="bkrs" style="flex:1" data-i="bk_save"></button><button id="bkrl" style="flex:1" data-i="later"></button></div></div>
 <div class="nav"><button id="prev">‹</button><h1 id="mt"></h1><button id="next">›</button></div>
 
@@ -166,7 +168,7 @@ button:active{transform:scale(.97)}
 
 <details class="card" id="set">
   <summary><span data-i="settings"></span> · <span id="setv"></span></summary>
-  <div class="rate" style="margin-top:12px"><label style="margin:0" data-i="rate" for="rate"></label><input id="rate" type="number" inputmode="decimal" step="0.5"></div>
+  <div class="rate" style="margin-top:12px"><label style="margin:0" data-i="rate" for="rate"></label><input id="rate" type="number" inputmode="decimal" step="0.5" min="0" max="100000"></div>
   <label class="tg"><input id="prem" type="checkbox"><span data-i="prem"></span></label>
   <label class="tg" id="otbox"><input id="ot" type="checkbox"><span data-i="ot"></span></label>
   <div id="prbox" style="margin-top:12px">
@@ -182,8 +184,8 @@ button:active{transform:scale(.97)}
     <label class="tg"><input id="psat" type="checkbox"><span data-i="pr_sat"></span></label></div>
   </div>
   <div class="ph" id="premhint"></div>
-  <div class="rate" style="margin-top:12px"><label style="margin:0" data-i="sp" for="sp"></label><input id="sp" type="number" inputmode="decimal" step="1"></div>
-  <div class="rate" style="margin-top:12px"><label style="margin:0" data-i="brk" for="brk"></label><input id="brk" type="number" inputmode="numeric" step="5" min="0"></div>
+  <div class="rate" style="margin-top:12px"><label style="margin:0" data-i="sp" for="sp"></label><input id="sp" type="number" inputmode="decimal" step="1" min="0" max="100"></div>
+  <div class="rate" style="margin-top:12px"><label style="margin:0" data-i="brk" for="brk"></label><input id="brk" type="number" inputmode="numeric" step="5" min="0" max="600"></div>
   <label style="margin-top:16px" data-i="shifts"></label>
   <div id="shl"></div>
   <button id="shadd" style="width:100%" data-i="sh_add"></button>
@@ -209,7 +211,7 @@ button:active{transform:scale(.97)}
   <div id="pdfmsg" style="color:var(--mut);font-size:14px;margin-top:8px"></div>
 </details>
 
-<div class="card" style="text-align:center;font-size:15px"><a href="https://docs.google.com/forms/d/e/1FAIpQLSe16nd2fWqV62IXGQYWcY2Y6QzOkCPnpTUR6yst1VxJNny38A/viewform" target="_blank" rel="noopener" style="color:var(--ac)" data-i="fb"></a></div>
+<div class="card" style="text-align:center;font-size:15px"><a href="https://docs.google.com/forms/d/e/1FAIpQLSe16nd2fWqV62IXGQYWcY2Y6QzOkCPnpTUR6yst1VxJNny38A/viewform" target="_blank" rel="noopener noreferrer" style="color:var(--ac)" data-i="fb"></a></div>
 <div id="onb" hidden><div class="in" id="onbin"></div></div>
 <script src="vendor/jspdf.umd.min.js"></script>
 <script>
@@ -219,7 +221,7 @@ ru:{
  rate_hint:"Укажите ставку, чтобы увидеть сумму", disc:"Вы вводите ставку netto: приложение не считает ZUS и налоги. Суммы ориентировочные, сверяйте с paskiem wypłaty.", nosave:"Данные не сохраняются (приватный режим или нет места). Сделайте копию в файл, иначе записи пропадут.", inst:"Совет: сначала добавьте иконку на главный экран, потом вводите данные. В браузере и в иконке данные хранятся раздельно.",
  err_day:"Введите день месяца",
  err_hours:"Введите часы от 0,25 до 24",
- night_hint:"Если «до» раньше «от», смена закончится на следующий день",
+ night_hint:"Если «до» раньше «от», смена закончится на следующий день Смена целиком относится ко дню начала. В ночь перехода на летнее/зимнее время поправьте часы вручную.",
  aria_prev:"Предыдущий месяц",
  aria_next:"Следующий месяц",
  aria_del:"Удалить",
@@ -242,7 +244,7 @@ ru:{
  pr_we:"Вс и праздники: надбавка, % за весь день",pr_sat:"Суббота как воскресенье",
  shifts:"Кнопки смен",sh_add:"+ Добавить смену",hol:"праздник",
  bk_t:"Резервная копия",bk_save:"Сохранить в файл",bk_load:"Восстановить",bk_ok:"Данные восстановлены",bk_bad:"Этот файл не похож на копию данных",
- bk_confirm:"Заменить все текущие записи данными из файла?",bk_hint:"Записи хранятся только на этом устройстве. В режиме инкогнито и после очистки данных браузера они пропадут. Сохраняйте копию раз в месяц.",
+ bk_cnt:"Сейчас записей: {a}, в файле: {b}.",bk_empty:"Файл пуст: все ваши записи будут удалены.",bk_drop:"Повреждённых записей в файле пропущено: {x}.",ios:"Вы в браузере. Safari может стереть данные сайта. Добавьте приложение на экран «Домой» и регулярно сохраняйте копию.",bk_confirm:"Заменить все текущие записи данными из файла?",bk_hint:"Записи хранятся только на этом устройстве. В режиме инкогнито и после очистки данных браузера они пропадут. Сохраняйте копию раз в месяц.",
  premOff:"Выключено: все часы по одной ставке, отпуск не оплачивается (umowa zlecenie).",
  ot:"Umowa zlecenie: надбавки за переработку",otOn:"Надбавки за сверхурочные (без воскресных и отпуска). За месяц: +{x} zł",
  lbl_day:"День",lbl_hours:"Часов",lbl_from:"С",lbl_to:"До",
@@ -256,13 +258,13 @@ ru:{
  open_pdf:"Открыть PDF",
  sick_line:"Больничных дней: {n} ({h} ч), оплата {p} zł",u:"ч",li_off:"выходной",li_sick:"больничный",
  p_title:"Отчёт об отработанных часах",p_per:"Период",p_nm:"Имя",p_date:"Дата",p_day:"День",p_from:"С",p_to:"До",p_hours:"Часы",
- p_off:"выходной",p_sick:"больничный",p_skd:"Больничных дней",p_wd:"Отработано дней",p_th:"Всего часов",fb:"Оставить отзыв"
+ p_off:"выходной",p_sick:"больничный",p_skd:"Больничных дней",p_wd:"Отработано дней",p_th:"Всего часов",fb:"Оставить отзыв · Google Forms"
 },
 pl:{
  rate_hint:"Ustaw stawkę, aby zobaczyć kwotę", disc:"Wpisujesz stawkę netto: aplikacja nie liczy ZUS ani podatków. Kwoty są orientacyjne, porównuj je z paskiem wypłaty.", nosave:"Dane nie są zapisywane (tryb prywatny lub brak miejsca). Zrób kopię do pliku, inaczej wpisy znikną.", inst:"Wskazówka: najpierw dodaj ikonę do ekranu głównego, potem wpisuj dane. W przeglądarce i w ikonie dane są przechowywane osobno.",
  err_day:"Podaj dzień miesiąca",
  err_hours:"Podaj godziny od 0,25 do 24",
- night_hint:"Jeśli „do” jest wcześniej niż „od”, zmiana kończy się następnego dnia",
+ night_hint:"Jeśli „do” jest wcześniej niż „od”, zmiana kończy się następnego dnia Zmiana liczy się w całości do dnia rozpoczęcia. W nocy zmiany czasu popraw godziny ręcznie.",
  aria_prev:"Poprzedni miesiąc",
  aria_next:"Następny miesiąc",
  aria_del:"Usuń",
@@ -285,7 +287,7 @@ pl:{
  pr_we:"Niedziele i święta: dodatek, % za cały dzień",pr_sat:"Sobota jak niedziela",
  shifts:"Przyciski zmian",sh_add:"+ Dodaj zmianę",hol:"święto",
  bk_t:"Kopia zapasowa",bk_save:"Zapisz do pliku",bk_load:"Przywróć",bk_ok:"Dane przywrócone",bk_bad:"Ten plik nie wygląda na kopię danych",
- bk_confirm:"Zastąpić wszystkie obecne wpisy danymi z pliku?",bk_hint:"Wpisy są zapisane tylko na tym urządzeniu. W trybie incognito i po wyczyszczeniu danych przeglądarki znikną. Zapisuj kopię raz w miesiącu.",
+ bk_cnt:"Teraz wpisów: {a}, w pliku: {b}.",bk_empty:"Plik jest pusty: wszystkie Twoje wpisy zostaną usunięte.",bk_drop:"Pominięte uszkodzone wpisy z pliku: {x}.",ios:"Jesteś w przeglądarce. Safari może usunąć dane strony. Dodaj aplikację do ekranu początkowego i regularnie zapisuj kopię.",bk_confirm:"Zastąpić wszystkie obecne wpisy danymi z pliku?",bk_hint:"Wpisy są zapisane tylko na tym urządzeniu. W trybie incognito i po wyczyszczeniu danych przeglądarki znikną. Zapisuj kopię raz w miesiącu.",
  premOff:"Wyłączone: wszystkie godziny po jednej stawce, urlop nieopłacany (umowa zlecenie).",
  ot:"Umowa zlecenie: dodatki za nadgodziny",otOn:"Dodatki za nadgodziny (bez niedziel i urlopu). W miesiącu: +{x} zł",
  lbl_day:"Dzień",lbl_hours:"Godziny",lbl_from:"Od",lbl_to:"Do",
@@ -299,13 +301,13 @@ pl:{
  open_pdf:"Otwórz PDF",
  sick_line:"Dni chorobowe: {n} ({h} godz.), wypłata {p} zł",u:"godz.",li_off:"dzień wolny",li_sick:"chorobowe",
  p_title:"Wykaz przepracowanych godzin",p_per:"Okres",p_nm:"Imię i nazwisko",p_date:"Data",p_day:"Dzień",p_from:"Od",p_to:"Do",p_hours:"Godziny",
- p_off:"dzień wolny",p_sick:"zwolnienie lekarskie",p_skd:"Dni zwolnienia",p_wd:"Przepracowane dni",p_th:"Razem godzin",fb:"Prześlij opinię"
+ p_off:"dzień wolny",p_sick:"zwolnienie lekarskie",p_skd:"Dni zwolnienia",p_wd:"Przepracowane dni",p_th:"Razem godzin",fb:"Prześlij opinię · Google Forms"
 },
 en:{
  rate_hint:"Set your rate to see the amount", disc:"You enter a net rate: the app does not calculate ZUS or taxes. Amounts are approximate, compare them with your payslip.", nosave:"Data is not being saved (private mode or no space). Save a backup file or entries will be lost.", inst:"Tip: add the icon to your home screen first, then enter data. The browser and the icon keep separate data.",
  err_day:"Enter a day of the month",
  err_hours:"Enter hours from 0.25 to 24",
- night_hint:"If “to” is earlier than “from”, the shift ends the next day",
+ night_hint:"If “to” is earlier than “from”, the shift ends the next day The shift counts fully toward its start day. On the night of a clock change, adjust the hours manually.",
  aria_prev:"Previous month",
  aria_next:"Next month",
  aria_del:"Delete",
@@ -328,7 +330,7 @@ en:{
  pr_we:"Sundays and holidays: premium, % for the whole day",pr_sat:"Treat Saturday like Sunday",
  shifts:"Shift buttons",sh_add:"+ Add shift",hol:"holiday",
  bk_t:"Backup",bk_save:"Save to file",bk_load:"Restore",bk_ok:"Data restored",bk_bad:"This file doesn't look like a backup",
- bk_confirm:"Replace all current entries with the data from the file?",bk_hint:"Entries are stored only on this device. In incognito mode or after clearing browser data they are lost. Save a backup once a month.",
+ bk_cnt:"Entries now: {a}, in the file: {b}.",bk_empty:"The file is empty: all your entries will be deleted.",bk_drop:"Damaged entries skipped from the file: {x}.",ios:"You are in a browser. Safari may erase site data. Add the app to your Home Screen and save a backup regularly.",bk_confirm:"Replace all current entries with the data from the file?",bk_hint:"Entries are stored only on this device. In incognito mode or after clearing browser data they are lost. Save a backup once a month.",
  premOff:"Off: all hours at one rate, vacation is unpaid (umowa zlecenie).",
  ot:"Umowa zlecenie: overtime premiums",otOn:"Overtime premiums only (no Sunday/holiday pay or paid vacation). This month: +{x} zł",
  lbl_day:"Day",lbl_hours:"Hours",lbl_from:"From",lbl_to:"To",
@@ -342,13 +344,13 @@ en:{
  open_pdf:"Open PDF",
  sick_line:"Sick days: {n} ({h} h), pay {p} zł",u:"h",li_off:"day off",li_sick:"sick leave",
  p_title:"Hours worked report",p_per:"Period",p_nm:"Name",p_date:"Date",p_day:"Day",p_from:"From",p_to:"To",p_hours:"Hours",
- p_off:"day off",p_sick:"sick leave",p_skd:"Sick days",p_wd:"Days worked",p_th:"Total hours",fb:"Send feedback"
+ p_off:"day off",p_sick:"sick leave",p_skd:"Sick days",p_wd:"Days worked",p_th:"Total hours",fb:"Send feedback · Google Forms"
 },
 uk:{
  rate_hint:"Вкажіть ставку, щоб побачити суму", disc:"Ви вводите ставку netto: застосунок не рахує ZUS і податки. Суми орієнтовні, звіряйте з paskiem wypłaty.", nosave:"Дані не зберігаються (приватний режим або немає місця). Зробіть копію у файл, інакше записи зникнуть.", inst:"Порада: спершу додайте іконку на головний екран, потім вводьте дані. У браузері й в іконці дані зберігаються окремо.",
  err_day:"Введіть день місяця",
  err_hours:"Введіть години від 0,25 до 24",
- night_hint:"Якщо «до» раніше за «від», зміна закінчується наступного дня",
+ night_hint:"Якщо «до» раніше за «від», зміна закінчується наступного дня Зміна повністю належить до дня початку. У ніч переходу на літній/зимовий час виправте години вручну.",
  aria_prev:"Попередній місяць",
  aria_next:"Наступний місяць",
  aria_del:"Видалити",
@@ -371,7 +373,7 @@ uk:{
  pr_we:"Неділі та свята: надбавка, % за весь день",pr_sat:"Субота як неділя",
  shifts:"Кнопки змін",sh_add:"+ Додати зміну",hol:"свято",
  bk_t:"Резервна копія",bk_save:"Зберегти у файл",bk_load:"Відновити",bk_ok:"Дані відновлено",bk_bad:"Цей файл не схожий на копію даних",
- bk_confirm:"Замінити всі поточні записи даними з файлу?",bk_hint:"Записи зберігаються лише на цьому пристрої. У режимі інкогніто та після очищення даних браузера вони зникнуть. Зберігайте копію раз на місяць.",
+ bk_cnt:"Зараз записів: {a}, у файлі: {b}.",bk_empty:"Файл порожній: усі ваші записи буде видалено.",bk_drop:"Пошкоджених записів у файлі пропущено: {x}.",ios:"Ви в браузері. Safari може стерти дані сайту. Додайте застосунок на екран «Додому» і регулярно зберігайте копію.",bk_confirm:"Замінити всі поточні записи даними з файлу?",bk_hint:"Записи зберігаються лише на цьому пристрої. У режимі інкогніто та після очищення даних браузера вони зникнуть. Зберігайте копію раз на місяць.",
  premOff:"Вимкнено: усі години за однією ставкою, відпустка не оплачується (umowa zlecenie).",
  ot:"Umowa zlecenie: надбавки за понаднормові",otOn:"Надбавки за понаднормові (без недільних і відпустки). За місяць: +{x} zł",
  lbl_day:"День",lbl_hours:"Годин",lbl_from:"З",lbl_to:"До",
@@ -381,13 +383,13 @@ uk:{
  pdf_empty:"У цьому місяці немає записів",pdf_nolib:"Не завантажилась бібліотека PDF. Перезавантажте сторінку",pdf_busy:"Створюю…",open_pdf:"Відкрити PDF",
  sick_line:"Лікарняних днів: {n} ({h} год), оплата {p} zł",u:"год",li_off:"вихідний",li_sick:"лікарняний",
  p_title:"Звіт про відпрацьовані години",p_per:"Період",p_nm:"Ім'я",p_date:"Дата",p_day:"День",p_from:"З",p_to:"До",p_hours:"Години",
- p_off:"вихідний",p_sick:"лікарняний",p_skd:"Днів лікарняного",p_wd:"Відпрацьовано днів",p_th:"Усього годин",fb:"Залишити відгук"
+ p_off:"вихідний",p_sick:"лікарняний",p_skd:"Днів лікарняного",p_wd:"Відпрацьовано днів",p_th:"Усього годин",fb:"Залишити відгук · Google Forms"
 },
 be:{
  rate_hint:"Укажыце стаўку, каб убачыць суму", disc:"Вы ўводзіце стаўку netto: праграма не лічыць ZUS і падаткі. Сумы арыентыровачныя, звяраеце з paskiem wypłaty.", nosave:"Даныя не захоўваюцца (прыватны рэжым або няма месца). Зрабіце копію ў файл, інакш запісы знікнуць.", inst:"Парада: спачатку дадайце іконку на галоўны экран, потым уводзьце даныя. У браўзеры і ў іконцы даныя захоўваюцца асобна.",
  err_day:"Увядзіце дзень месяца",
  err_hours:"Увядзіце гадзіны ад 0,25 да 24",
- night_hint:"Калі «да» раней за «ад», змена заканчваецца наступнага дня",
+ night_hint:"Калі «да» раней за «ад», змена заканчваецца наступнага дня Змена цалкам адносіцца да дня пачатку. У ноч пераходу на летні/зімовы час выправіце гадзіны ўручную.",
  aria_prev:"Папярэдні месяц",
  aria_next:"Наступны месяц",
  aria_del:"Выдаліць",
@@ -410,7 +412,7 @@ be:{
  pr_we:"Нядзелі і святы: надбаўка, % за ўвесь дзень",pr_sat:"Субота як нядзеля",
  shifts:"Кнопкі зменаў",sh_add:"+ Дадаць змену",hol:"свята",
  bk_t:"Рэзервовая копія",bk_save:"Захаваць у файл",bk_load:"Аднавіць",bk_ok:"Даныя адноўлены",bk_bad:"Гэты файл не падобны на копію даных",
- bk_confirm:"Замяніць усе бягучыя запісы данымі з файла?",bk_hint:"Запісы захоўваюцца толькі на гэтай прыладзе. У рэжыме інкогніта і пасля ачысткі даных браўзера яны знікнуць. Захоўвайце копію раз на месяц.",
+ bk_cnt:"Зараз запісаў: {a}, у файле: {b}.",bk_empty:"Файл пусты: усе вашы запісы будуць выдалены.",bk_drop:"Пашкоджаных запісаў у файле прапушчана: {x}.",ios:"Вы ў браўзеры. Safari можа сцерці даныя сайта. Дадайце праграму на экран «Дадому» і рэгулярна захоўвайце копію.",bk_confirm:"Замяніць усе бягучыя запісы данымі з файла?",bk_hint:"Запісы захоўваюцца толькі на гэтай прыладзе. У рэжыме інкогніта і пасля ачысткі даных браўзера яны знікнуць. Захоўвайце копію раз на месяц.",
  premOff:"Выключана: усе гадзіны па адной стаўцы, адпачынак не аплачваецца (umowa zlecenie).",
  ot:"Umowa zlecenie: надбаўкі за звышурочныя",otOn:"Надбаўкі за звышурочныя (без нядзельных і адпачынку). За месяц: +{x} zł",
  lbl_day:"Дзень",lbl_hours:"Гадзін",lbl_from:"З",lbl_to:"Да",
@@ -420,13 +422,13 @@ be:{
  pdf_empty:"У гэтым месяцы няма запісаў",pdf_nolib:"Не загрузілася бібліятэка PDF. Перазагрузіце старонку",pdf_busy:"Ствараю…",open_pdf:"Адкрыць PDF",
  sick_line:"Бальнічных дзён: {n} ({h} гадз), аплата {p} zł",u:"гадз",li_off:"выхадны",li_sick:"бальнічны",
  p_title:"Справаздача пра адпрацаваныя гадзіны",p_per:"Перыяд",p_nm:"Імя",p_date:"Дата",p_day:"Дзень",p_from:"З",p_to:"Да",p_hours:"Гадзіны",
- p_off:"выхадны",p_sick:"бальнічны",p_skd:"Дзён бальнічнага",p_wd:"Адпрацавана дзён",p_th:"Усяго гадзін",fb:"Пакінуць водгук"
+ p_off:"выхадны",p_sick:"бальнічны",p_skd:"Дзён бальнічнага",p_wd:"Адпрацавана дзён",p_th:"Усяго гадзін",fb:"Пакінуць водгук · Google Forms"
 },
 es:{
  rate_hint:"Indica la tarifa para ver el importe", disc:"Introduces la tarifa neta: la app no calcula ZUS ni impuestos. Los importes son orientativos, compáralos con tu nómina.", nosave:"Los datos no se guardan (modo privado o sin espacio). Haz una copia en un archivo o se perderán.", inst:"Consejo: añade primero el icono a la pantalla de inicio y luego introduce los datos. El navegador y el icono guardan datos por separado.",
  err_day:"Introduce un día del mes",
  err_hours:"Introduce horas de 0,25 a 24",
- night_hint:"Si «hasta» es anterior a «desde», el turno termina al día siguiente",
+ night_hint:"Si «hasta» es anterior a «desde», el turno termina al día siguiente El turno cuenta entero en su día de inicio. En la noche del cambio de hora, corrige las horas a mano.",
  aria_prev:"Mes anterior",
  aria_next:"Mes siguiente",
  aria_del:"Eliminar",
@@ -449,7 +451,7 @@ es:{
  pr_we:"Domingos y festivos: plus, % por todo el día",pr_sat:"Contar el sábado como domingo",
  shifts:"Botones de turno",sh_add:"+ Añadir turno",hol:"festivo",
  bk_t:"Copia de seguridad",bk_save:"Guardar en archivo",bk_load:"Restaurar",bk_ok:"Datos restaurados",bk_bad:"Este archivo no parece una copia de seguridad",
- bk_confirm:"¿Sustituir todos los registros actuales por los datos del archivo?",bk_hint:"Los registros se guardan solo en este dispositivo. En modo incógnito o al borrar los datos del navegador se pierden. Guarda una copia una vez al mes.",
+ bk_cnt:"Entradas ahora: {a}, en el archivo: {b}.",bk_empty:"El archivo está vacío: se borrarán todas tus entradas.",bk_drop:"Entradas dañadas omitidas del archivo: {x}.",ios:"Estás en el navegador. Safari puede borrar los datos del sitio. Añade la app a la pantalla de inicio y guarda una copia con regularidad.",bk_confirm:"¿Sustituir todos los registros actuales por los datos del archivo?",bk_hint:"Los registros se guardan solo en este dispositivo. En modo incógnito o al borrar los datos del navegador se pierden. Guarda una copia una vez al mes.",
  premOff:"Desactivado: todas las horas a la misma tarifa, vacaciones sin pagar (umowa zlecenie).",
  ot:"Umowa zlecenie: pluses por horas extra",otOn:"Pluses solo por horas extra (sin domingos ni vacaciones). Pluses del mes: +{x} zł",
  lbl_day:"Día",lbl_hours:"Horas",lbl_from:"Desde",lbl_to:"Hasta",
@@ -459,7 +461,7 @@ es:{
  pdf_empty:"No hay registros este mes",pdf_nolib:"No se cargó la librería PDF. Recarga la página",pdf_busy:"Creando…",open_pdf:"Abrir PDF",
  sick_line:"Días de baja: {n} ({h} h), pago {p} zł",u:"h",li_off:"día libre",li_sick:"baja",
  p_title:"Registro de horas trabajadas",p_per:"Periodo",p_nm:"Nombre",p_date:"Fecha",p_day:"Día",p_from:"Desde",p_to:"Hasta",p_hours:"Horas",
- p_off:"día libre",p_sick:"baja médica",p_skd:"Días de baja",p_wd:"Días trabajados",p_th:"Total de horas",fb:"Enviar opinión"
+ p_off:"día libre",p_sick:"baja médica",p_skd:"Días de baja",p_wd:"Días trabajados",p_th:"Total de horas",fb:"Enviar opinión · Google Forms"
 }};
 
 // Чистые функции без доступа к DOM и состоянию: можно тестировать в Node.
@@ -537,13 +539,17 @@ try{
   const r=localStorage.getItem(K);
   if(r){const c=sanitize(JSON.parse(r));if(c)db=c;else loadFailed=true}
 }catch(e){loadFailed=true}
-if(loadFailed){try{const r=localStorage.getItem(K);if(r&&!localStorage.getItem(K+"-broken"))localStorage.setItem(K+"-broken",r)}catch(e){}}
+if(loadFailed){try{const r=localStorage.getItem(K);
+  if(r){const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(K+"-broken"))ks.push(k)}
+    if(!ks.some(k=>localStorage.getItem(k)===r)){if(ks.length>=3)localStorage.removeItem(ks.sort()[0]);localStorage.setItem(K+"-broken-"+Date.now(),r)}}}catch(e){}}
 const detect=()=>{const n=((navigator.languages&&navigator.languages[0])||navigator.language||"en").toLowerCase();const c=n.slice(0,2);return ["ru","uk","be","en","es"].includes(c)?c:"pl"};
 let ui=Object.hasOwn(I18N,db.ui)?db.ui:detect();
 
+try{if(top!==self){document.documentElement.style.display="none";top.location=self.location}}catch(e){}
 const t=(k,p,l)=>{const L=I18N[l||ui];let s=L[k];if(s==null)s=I18N.en[k];if(s==null)return k;if(p)for(const q in p)s=s.split("{"+q+"}").join(p[q]);return s};
 const now=new Date();let y=now.getFullYear(),m=now.getMonth();
 const $=i=>document.getElementById(i);
+const IOSTAB=(/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))&&!(navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches));
 const nsv=v=>{const b=document.getElementById("nosave");if(b)b.hidden=!v};
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(db));nsv(false);return true}catch(e){nsv(true);return false}};
 const key=()=>y+"-"+(m+1);
@@ -660,13 +666,14 @@ function drawCal(c){
 let tx=null;const cc=$("calcard");
 cc.addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
 cc.addEventListener("touchend",e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>70)(dx<0?$("next"):$("prev")).click()},{passive:true});
+const hv=()=>{const v=parseFloat($("h").value);return v>0&&v<=24?v:8};
 $("add").onclick=()=>{const h=parseFloat($("h").value);if(!(h>0&&h<=24)){err("err_hours");$("h").setAttribute("aria-invalid","true");return}$("h").removeAttribute("aria-invalid");commit({h:h,s:$("s").value,e:$("e").value})};
 $("off").onclick=()=>commit({h:0,s:"",e:"",off:1});
 $("prem").onchange=()=>{db.prem=$("prem").checked;save();render()};
 $("ot").onchange=()=>{db.ot=$("ot").checked?1:0;if(db.ot&&!db.pr){db.prp="typ";db.pr=Object.assign({},PRESETS.typ)}save();render()};
-$("sick").onclick=()=>commit({h:parseFloat($("h").value)||8,s:"",e:"",sick:1});
-$("sp").oninput=()=>{const v=parseFloat($("sp").value);if(v>=0){db.sp=v;save();render()}};
-$("vac").onclick=()=>commit({h:parseFloat($("h").value)||8,s:"",e:"",vac:1});$("rate").oninput=()=>{const v=parseFloat($("rate").value);if(v>=0){db.rate=v;save();render();}};
+$("sick").onclick=()=>commit({h:hv(),s:"",e:"",sick:1});
+$("sp").oninput=()=>{const v=parseFloat($("sp").value);if(v>=0&&v<=100){db.sp=v;save();render()}};
+$("vac").onclick=()=>commit({h:hv(),s:"",e:"",vac:1});$("rate").oninput=()=>{const v=parseFloat($("rate").value);if(v>=0&&v<=100000){db.rate=v;save();render();}};
 const EYE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3.2"/></svg>',EYE_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5a9.6 9.6 0 0 1 1.4-.1c6.5 0 10.5 7.1 10.5 7.1a17 17 0 0 1-3.2 3.9M6.6 6.7A17 17 0 0 0 1.5 12S5.5 19.5 12 19.5c1.7 0 3.2-.5 4.5-1.2"/><path d="M9.9 9.9a3.2 3.2 0 0 0 4.2 4.2"/></svg>';
 function applyHide(){document.body.classList.toggle("hide",!!db.hide);$("eye").innerHTML=db.hide?EYE_OFF:EYE}
 function toggleHide(){db.hide=db.hide?0:1;save();applyHide()}
@@ -708,27 +715,28 @@ function renderPrem(){
   $("psat").checked=!!P.sat;
 }
 $("prs").onchange=()=>{const v=$("prs").value;db.prp=v;if(PRESETS[v])db.pr=Object.assign({},PRESETS[v]);save();render()};
-PF.forEach(k=>{$("p"+k).oninput=()=>{const raw=$("p"+k).value,v=parseFloat(raw);if(!(v>=0)&&!(k==="t2"&&raw===""))return;
+PF.forEach(k=>{$("p"+k).oninput=()=>{const raw=$("p"+k).value,v=parseFloat(raw);if((!(v>=0)||v>100000)&&!(k==="t2"&&raw===""))return;
   db.pr=Object.assign(PR(),{[k]:(k==="t2"&&raw==="")?24:v});db.prp="own";save();render()}});
 $("psat").onchange=()=>{db.pr=Object.assign(PR(),{sat:$("psat").checked?1:0});db.prp="own";save();render()};
 async function saveFile(blob,fn){
-  try{const dls=window.claude&&window.claude.use?await window.claude.use("downloads"):null;
-    if(dls){await dls.save({filename:fn,data:blob});return true}}
-  catch(e){if(e&&e.code==="declined")return true}
   const file=new File([blob],fn,{type:blob.type});
   try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:fn});return true}}
-  catch(e){if(e&&e.name==="AbortError")return true}
+  catch(e){if(e&&e.name==="AbortError")return false}
   const u=URL.createObjectURL(blob),an=document.createElement("a");an.href=u;an.download=fn;document.body.append(an);an.click();an.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
   return true;
 }
-$("bks").onclick=async()=>{const d=new Date();db.bkAt=Date.now();save();renderBkr();
-  await saveFile(new Blob([JSON.stringify(db)],{type:"application/json"}),"godziny-kopia-"+d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+".json")};
+$("bks").onclick=async()=>{const d=new Date();
+  const ok=await saveFile(new Blob([JSON.stringify(db)],{type:"application/json"}),"godziny-kopia-"+d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+".json");
+  if(ok){db.bkAt=Date.now();save();renderBkr()}};
 $("bkl").onclick=()=>$("bkf").click();
 $("bkf").onchange=async()=>{const f=$("bkf").files[0];$("bkf").value="";if(!f)return;
   if(f.size>5*1024*1024){flash("bkmsg","bk_bad");return}
-  let o=null;try{o=sanitize(JSON.parse(await f.text()))}catch(e){}
+  let o=null,raw=null;try{raw=JSON.parse(await f.text());o=sanitize(raw)}catch(e){}
   if(!o){flash("bkmsg","bk_bad");return}
-  if(!confirm(t("bk_confirm")))return;
+  const cnt=x=>{let n=0;for(const k in x.months)if(x.months[k]&&typeof x.months[k]==="object")n+=Object.keys(x.months[k]).length;return n};
+  const a=cnt(db),b=cnt(o),drop=Math.max(0,cnt(raw)-b);
+  if(!confirm(t("bk_confirm")+"\n\n"+t("bk_cnt",{a:a,b:b})+(b===0&&a>0?"\n"+t("bk_empty"):"")+(drop?"\n"+t("bk_drop",{x:drop}):"")))return;
+  try{localStorage.setItem(K+"-prev",JSON.stringify(db))}catch(e){}
   const prev=db;db=o;if(!save()){db=prev;flash("bkmsg","bk_quota");return}if(Object.hasOwn(I18N,db.ui))ui=db.ui;
   $("rn").value=db.name||"";$("rl").value=db.lang||ui;renderShifts();applyLang();flash("bkmsg","bk_ok")};
 
@@ -753,12 +761,12 @@ function renderYear(){
 const DAY=864e5;
 function entryCount(){let n=0;for(const k in db.months)n+=Object.keys(db.months[k]).length;return n}
 function renderBkr(){
-  const T=Date.now(),need=entryCount()>=8&&(!db.bkAt||T-db.bkAt>30*DAY)&&!(db.bkSn>T);
+  const T=Date.now(),need=entryCount()>=(IOSTAB?1:8)&&(!db.bkAt||T-db.bkAt>30*DAY)&&!(db.bkSn>T);
   $("bkr").hidden=!need;
 }
 $("bkrs").onclick=()=>$("bks").click();
 $("bkrl").onclick=()=>{db.bkSn=Date.now()+7*DAY;save();renderBkr()};
-$("brk").oninput=()=>{const v=parseFloat($("brk").value);if(v>=0&&v<600){db.brk=v;save();calc();renderChips()}};
+$("brk").oninput=()=>{const v=parseFloat($("brk").value);if(v>=0&&v<=600){db.brk=v;save();calc();renderChips()}};
 
 let ob=0;
 function onbDraw(){
@@ -832,9 +840,6 @@ $("pdf").onclick=async()=>{
   const pdf=new window.jspdf.jsPDF({unit:"pt",format:"a4"});
   pages.forEach((p,n)=>{if(n)pdf.addPage();pdf.addImage(p.toDataURL("image/jpeg",0.92),"JPEG",0,0,595.28,841.89)});
   const blob=pdf.output("blob"),fn="hours-"+y+"-"+pad(m+1)+".pdf";
-  try{const dls=window.claude&&window.claude.use?await window.claude.use("downloads"):null;
-    if(dls){await dls.save({filename:fn,data:blob});msg.textContent="";return}}
-  catch(e){if(e&&e.code==="declined"){msg.textContent="";return}}
   const file=new File([blob],fn,{type:"application/pdf"});
   try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:fn});msg.textContent="";return}}
   catch(e){if(e&&e.name==="AbortError"){msg.textContent="";return}}
@@ -842,6 +847,7 @@ $("pdf").onclick=async()=>{
   msg.textContent="";const l=document.createElement("a");l.href=u;l.target="_blank";l.rel="noopener";l.textContent=t("open_pdf");l.style.color="var(--ac)";msg.append(l);
 };
 $("d").value=now.getDate();syncShift();calc();renderShifts();applyLang();
+$("iosw").hidden=!IOSTAB;
 try{localStorage.setItem(K+"-probe","1");localStorage.removeItem(K+"-probe")}catch(e){nsv(true)}
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
 if(!db.onb){if(entryCount()||db.rate>0){db.onb=1;save()}else onbStart()}
@@ -850,6 +856,9 @@ $("ratehint").onclick=()=>{$("set").open=true;$("rate").focus()};
 $("ratehint").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("ratehint").click()}};
 try{if(localStorage.getItem(K+"-ed")==="1")$("ed").open=true}catch(e){}
 $("ed").addEventListener("toggle",()=>{try{localStorage.setItem(K+"-ed",$("ed").open?"1":"0")}catch(e){}});
+
+addEventListener("storage",e=>{if(e.key!==K||e.storageArea!==localStorage||!e.newValue)return;
+  try{const c=sanitize(JSON.parse(e.newValue));if(!c)return;db=c;if(Object.hasOwn(I18N,db.ui))ui=db.ui;$("rn").value=db.name||"";$("rl").value=db.lang||ui;renderShifts();applyLang()}catch(x){}});
 
 </script>
 </body>
