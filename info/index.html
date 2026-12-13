@@ -2,6 +2,7 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GFaq9e4+NK/dvljdIw1Cq5KyU/cpJ/1Z/xiAPlM85ms='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Godziny — kalkulator czasu pracy i wypłaty</title>
 <meta name="description" content="Darmowa aplikacja do liczenia godzin pracy i wypłaty netto w Polsce. Umowa zlecenie i umowa o pracę, polskie święta, raport PDF. Bez rejestracji i reklam.">
@@ -58,7 +59,6 @@ ol li{margin:4px 0}
 @media(min-width:800px){.qr{display:block}}
 footer{text-align:center;padding:48px 0 calc(env(safe-area-inset-bottom,0px) + 40px);color:var(--mut);font-size:14px}
 </style>
-<script data-goatcounter="https://alexbunx.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <div class="w">
@@ -205,7 +205,7 @@ es:{h1:"Tus horas y tu sueldo, calculados por ti",lead:"Apunta un turno con un t
  fb:"¿Tienes una idea o encontraste un error? Escríbenos",title:"Horas — calculadora de horas de trabajo y sueldo"}};
 const SHOTS=[1,2,3,4],ALT={pl:"Zrzut ekranu aplikacji",ru:"Скриншот приложения",uk:"Знімок екрана застосунку",be:"Здымак экрана праграмы",en:"App screenshot",es:"Captura de la app"};
 let L;try{L=localStorage.getItem("info-lang")}catch(e){}
-if(!T[L]){const n=((navigator.languages&&navigator.languages[0])||navigator.language||"pl").toLowerCase();const c=n.slice(0,2);L=T[c]?c:"pl"}
+if(!Object.hasOwn(T,L)){const n=((navigator.languages&&navigator.languages[0])||navigator.language||"pl").toLowerCase();const c=n.slice(0,2);L=Object.hasOwn(T,c)?c:"pl"}
 function apply(){
   document.documentElement.lang=L;document.title=T[L].title;
   document.querySelectorAll("[data-i]").forEach(e=>e.textContent=T[L][e.dataset.i]);

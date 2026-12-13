@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Часы</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-PLACEHOLDER'; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<style>
+/*@STYLES*/
+</style>
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-64.png">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+</head>
+<body>
+<div class="lang" id="lang"><button data-l="pl">PL</button><button data-l="ru">RU</button><button data-l="uk">UA</button><button data-l="be">BY</button><button data-l="en">EN</button><button data-l="es">ES</button></div>
+
+<div class="card" id="bkr" hidden><p data-i="bkr_t"></p><div class="acts" style="margin:0"><button class="p" id="bkrs" style="flex:1" data-i="bk_save"></button><button id="bkrl" style="flex:1" data-i="later"></button></div></div>
+<div class="nav"><button id="prev">‹</button><h1 id="mt"></h1><button id="next">›</button></div>
+
+<div class="card sum">
+  <button id="eye" class="eye" aria-label="Show/hide amounts"></button>
+  <div><b id="sd">0</b><span data-i="sd"></span></div>
+  <div><b id="sh">0</b><span data-i="sh"></span></div>
+  <div><b id="sa">0</b><span data-i="sa"></span></div>
+  <div class="big"><b id="sm">0 zł</b><span data-i="sm"></span></div>
+  <div id="sk" style="grid-column:1/-1;color:var(--mut);font-size:13px;white-space:pre-line"></div>
+</div>
+
+<div class="card" id="ratehint" role="button" tabindex="0" hidden style="color:var(--ac);font-size:15px;cursor:pointer" data-i="rate_hint"></div>
+
+<details class="card" id="ed">
+  <summary><span data-i="ed_t"></span> · <span id="sel"></span></summary>
+  <div class="edh"><button class="x" id="clr">✕</button></div>
+  <label data-i="shift"></label>
+  <div class="chips" id="chips"></div>
+  <div class="row">
+    <div><label data-i="lbl_day" for="d"></label><input id="d" type="number" inputmode="numeric" min="1" max="31"></div>
+    <div><label data-i="lbl_hours" for="h"></label><input id="h" type="number" inputmode="decimal" step="0.25"></div>
+    <div><label data-i="lbl_from" for="s"></label><input id="s" type="time" value="07:00"></div>
+    <div><label data-i="lbl_to" for="e"></label><input id="e" type="time" value="15:00"></div>
+  </div>
+  <div class="ph" data-i="night_hint" style="margin-bottom:8px"></div>
+  <button class="p" id="add" style="width:100%" data-i="add"></button>
+  <div id="addmsg" role="alert" style="color:var(--rd);font-size:14px;margin-top:6px"></div>
+  <div class="st"><button id="off" data-i="off"></button><button id="sick" data-i="sick"></button><button id="vac" data-i="vac"></button></div>
+</details>
+
+<details class="card" id="set">
+  <summary><span data-i="settings"></span> · <span id="setv"></span></summary>
+  <div class="rate" style="margin-top:12px"><label style="margin:0" data-i="rate" for="rate"></label><input id="rate" type="number" inputmode="decimal" step="0.5"></div>
+  <label class="tg"><input id="prem" type="checkbox"><span data-i="prem"></span></label>
+  <div id="prbox" style="margin-top:12px">
+    <label data-i="pr_preset"></label>
+    <select id="prs"><option value="typ" data-i="pr_typ"></option><option value="kp" data-i="pr_kp"></option><option value="own" data-i="pr_own"></option></select>
+    <div class="row" style="margin-top:10px">
+      <div><label data-i="pr_t1" for="pt1"></label><input id="pt1" type="number" inputmode="decimal" step="0.5"></div>
+      <div><label data-i="pr_p1" for="pp1"></label><input id="pp1" type="number" inputmode="decimal" step="5"></div>
+      <div><label data-i="pr_t2" for="pt2"></label><input id="pt2" type="number" inputmode="decimal" step="0.5"></div>
+      <div><label data-i="pr_p2" for="pp2"></label><input id="pp2" type="number" inputmode="decimal" step="5"></div>
+    </div>
+    <div class="rate"><label style="margin:0" data-i="pr_we" for="pwe"></label><input id="pwe" type="number" inputmode="decimal" step="5"></div>
+    <label class="tg"><input id="psat" type="checkbox"><span data-i="pr_sat"></span></label>
+  </div>
+  <div class="ph" id="premhint"></div>
+  <div class="rate" style="margin-top:12px"><label style="margin:0" data-i="sp" for="sp"></label><input id="sp" type="number" inputmode="decimal" step="1"></div>
+  <div class="rate" style="margin-top:12px"><label style="margin:0" data-i="brk" for="brk"></label><input id="brk" type="number" inputmode="numeric" step="5" min="0"></div>
+  <label style="margin-top:16px" data-i="shifts"></label>
+  <div id="shl"></div>
+  <button id="shadd" style="width:100%" data-i="sh_add"></button>
+  <label style="margin-top:16px" data-i="bk_t"></label>
+  <div class="acts" style="margin-top:0"><button id="bks" style="flex:1" data-i="bk_save"></button><button id="bkl" style="flex:1" data-i="bk_load"></button></div>
+  <input id="bkf" type="file" accept=".json,application/json,text/plain" hidden>
+  <div class="ph" id="bkmsg" data-i="bk_hint"></div>
+</details>
+
+<details class="card" id="calcard"><summary data-i="cal_t"></summary><div class="cal" id="cal"></div></details>
+
+<details class="card" id="lw"><summary id="lsum"></summary><div id="list"></div></details>
+
+<details class="card" id="yc"><summary id="ysum"></summary><div id="ylist" style="margin-top:6px"></div></details>
+
+<details class="card" id="rp">
+  <summary data-i="rep_title"></summary>
+  <div class="row" style="margin-top:10px">
+    <div><label data-i="rep_name" for="rn"></label><input id="rn" type="text" data-ph="rep_name_ph"></div>
+    <div><label data-i="rep_lang" for="rl"></label><select id="rl"><option value="pl">Polski</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="be">Беларуская</option><option value="en">English</option><option value="es">Español</option></select></div>
+  </div>
+  <button class="p" id="pdf" style="width:100%" data-i="rep_btn"></button>
+  <div id="pdfmsg" style="color:var(--mut);font-size:14px;margin-top:8px"></div>
+</details>
+
+<div class="card" style="text-align:center;font-size:15px"><a href="https://docs.google.com/forms/d/e/1FAIpQLSe16nd2fWqV62IXGQYWcY2Y6QzOkCPnpTUR6yst1VxJNny38A/viewform" target="_blank" rel="noopener" style="color:var(--ac)" data-i="fb"></a></div>
+<div id="onb" hidden><div class="in" id="onbin"></div></div>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script>
+/*@SCRIPT*/
+</script>
+</body>
+</html>

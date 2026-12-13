@@ -79,3 +79,12 @@ Znalazłeś błąd albo masz pomysł? Wypełnij [formularz](https://docs.google.
 **Суммы ориентировочные:** правила надбавок у работодателей разные, больничный и отпуск считаются упрощённо. Сверяйте с расчётным листком.
 
 **Отзывы:** [форма обратной связи](https://docs.google.com/forms/d/e/1FAIpQLSe16nd2fWqV62IXGQYWcY2Y6QzOkCPnpTUR6yst1VxJNny38A/viewform) или ссылка внизу приложения.
+
+## Для разработчиков
+
+Исходники лежат в `src/`, готовый `index.html` собирается скриптом (правьте `src/`, а не `index.html`):
+
+- `src/i18n.js` переводы, `src/pay.js` чистые функции (время, праздники), `src/storage.js` загрузка и проверка данных, `src/app.js` интерфейс и логика, `src/styles.css`, `src/template.html`.
+- `node build.js` собирает публичную версию (`hours-demo-v1`), `node build.js --personal` личную (`hours-v1`).
+- `npm test` юнит-тесты, `npm run test:e2e` проверки в Chromium (нужен Playwright). CI запускает всё это на каждый push.
+- jsPDF 4.2.1 лежит в `vendor/`, стороннего кода из сети страница не грузит.

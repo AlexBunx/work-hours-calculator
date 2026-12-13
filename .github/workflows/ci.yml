@@ -1,0 +1,29 @@
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Unit tests
+        run: npm test
+      - name: Build is up to date
+        run: |
+          node build.js
+          git diff --exit-code index.html info/index.html
+      - name: No third-party scripts or trackers
+        run: |
+          ! grep -nE '<script[^>]+src="(https?:)?//' index.html info/index.html
+          ! grep -niE 'goatcounter|google-analytics|googletagmanager' index.html info/index.html
+      - name: E2E (Chromium)
+        run: |
+          npm install --no-save playwright@1.63.0
+          npx playwright install --with-deps chromium
+          node tests/e2e.js
