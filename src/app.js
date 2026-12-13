@@ -38,7 +38,7 @@ function render(){
   let th=0,sh=0,sn=0,spay=0,vh=0,vn=0,vpay=0;
   days.forEach(d=>{const e=c[d];if(e.sick){sn++;sh+=e.h;spay+=pay(d,e)}else if(e.vac){vn++;vh+=e.h;vpay+=pay(d,e)}else th+=e.h});
   const wd=days.filter(d=>!c[d].off&&!c[d].sick&&!c[d].vac).length;
-  $("sd").textContent=wd;$("sh").textContent=fmt(th);
+  $("sd").textContent=wd;$("sdl").textContent=dayWord(wd);$("sh").textContent=fmt(th);
   $("sa").textContent=wd?fmt(th/wd):0;
   let tp=0;days.forEach(d=>tp+=pay(d,c[d]));
   $("sm").textContent=fmt(tp)+" zł";
@@ -63,6 +63,12 @@ function render(){
     el.append(info,b);L.append(el);
   });
 }
+function dayWord(n){const a=Math.abs(n)%100,b=a%10;
+  if(ui==="en"||ui==="es")return t(n===1?"sd1":"sd");
+  if(ui==="pl")return t(n===1?"sd1":"sd");
+  if(b===1&&a!==11)return t("sd1");
+  if(b>=2&&b<=4&&(a<12||a>14))return t("sd2");
+  return t("sd")}
 function applyLang(){
   $("prev").setAttribute("aria-label",t("aria_prev"));$("next").setAttribute("aria-label",t("aria_next"));$("clr").setAttribute("aria-label",t("aria_del"));
   if($("pdfmsg").querySelector("a"))$("pdfmsg").textContent="";
@@ -257,10 +263,14 @@ $("pdf").onclick=async()=>{
       const nm=$("rn").value.trim();if(nm)T(t("p_nm",null,rl)+": "+nm,40,104);
       return head(140)}
     return bare?60:head(60)};
+  const sc=days.filter(d=>c[d].sick).length,vcn=days.filter(d=>c[d].vac).length,need=16+40+(sc?20:0)+(vcn?20:0);
+  let sim=140+26,brk=-1;
+  days.forEach(()=>{if(sim>790)sim=60+26;sim+=20});
+  if(sim+need>800&&days.length>3)brk=days.length-3;
   let py=newPage(true);
   let th=0,wk=0,sk=0,skh=0,vc=0,vch=0;
-  days.forEach(d=>{
-    if(py>790)py=newPage(false);
+  days.forEach((d,di)=>{
+    if(py>790||di===brk)py=newPage(false);
     const e=c[d];
     if(e.vac||e.sick){x.fillStyle=e.sick?"#fde2e2":"#dbeafe";x.fillRect(40*S,(py-14)*S,515*S,19*S)}
     x.fillStyle="#000";
@@ -271,7 +281,7 @@ $("pdf").onclick=async()=>{
     else{T(e.s||"",230,py);T(e.e||"",300,py);T(fmt(e.h,rl),555,py,"right");th+=e.h;wk++}
     LN(py+6,"#e5e5e5");py+=20;
   });
-  if(py+16+40+(sk?20:0)+(vc?20:0)>800)py=newPage(false,true);
+  if(py+need>800)py=newPage(false,true);
   const fy=py+16;
   F(12,1);x.fillStyle="#000";T(t("p_wd",null,rl)+": "+wk,40,fy);T(t("p_th",null,rl)+": "+fmt(th,rl),40,fy+20);let ly=fy+40;
   if(sk){T(t("p_skd",null,rl)+": "+sk+" ("+fmt(skh,rl)+" "+t("u",null,rl)+")",40,ly);ly+=20}

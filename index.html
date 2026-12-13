@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Часы</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-E/B/rTRpTi79NKKcw7LUPCUwjs/qbFB0hsW/P2AKGJ0='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-+cOmjpCW9ZQpJO5FrrbpLoEJiwRpLGNdOTENrOQkR0Q='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <style>
 :root{--bg:#000;--card:#1c1c1e;--tx:#fff;--mut:#8e8e93;--ac:#d8b13c;--acx:#000;--ln:#2c2c2e;--rd:#ff453a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
 @media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f2f2f7;--card:#fff;--tx:#000;--mut:#6c6c70;--ac:#8a6a0a;--acx:#fff;--ln:#e5e5ea;color-scheme:light}}
 :root[data-theme="dark"]{--bg:#000;--card:#1c1c1e;--tx:#fff;--mut:#8e8e93;--ac:#d8b13c;--acx:#000;--ln:#2c2c2e}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.4 -apple-system,system-ui,"Segoe UI",sans-serif;padding:12px 16px 40px;max-width:520px;margin-inline:auto}
-.lang{display:flex;justify-content:flex-end;gap:5px;margin-top:4px;flex-wrap:wrap}
-.lang button{padding:6px 12px;min-height:44px;min-width:44px;font-size:13px;border-radius:10px}
+.lang{display:flex;justify-content:flex-end;gap:3px;margin-top:4px;flex-wrap:nowrap}
+.lang button{padding:6px 4px;min-height:44px;min-width:44px;font-size:13px;border-radius:10px}
 .lang button.on{background:var(--ac);color:var(--acx);font-weight:600}
 .nav{display:flex;align-items:center;justify-content:space-between;margin:8px 0 14px}
 .nav h1{font-size:22px;margin:0}
@@ -137,7 +137,7 @@ button:active{transform:scale(.97)}
 
 <div class="card sum">
   <button id="eye" class="eye" aria-label="Show/hide amounts"></button>
-  <div><b id="sd">0</b><span data-i="sd"></span></div>
+  <div><b id="sd">0</b><span id="sdl"></span></div>
   <div><b id="sh">0</b><span data-i="sh"></span></div>
   <div><b id="sa">0</b><span data-i="sa"></span></div>
   <div class="big"><b id="sm">0 zł</b><span data-i="sm"></span></div>
@@ -227,7 +227,7 @@ ru:{
  bad_data:"Сохранённые данные повреждены и не загружены. Копия сохранена отдельно в браузере.",
  mo:["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"],
  wdn:["вс","пн","вт","ср","чт","пт","сб"],
- title:"Часы",settings:"Настройки",shift:"Смена",cs_off:"вых",cs_sick:"бол",cs_vac:"отп",sd:"дней",sh:"часов",sa:"средн./день",sm:"netto за месяц",
+ title:"Часы",settings:"Настройки",shift:"Смена",cs_off:"вых",cs_sick:"бол",cs_vac:"отп",sd:"дней",sd1:"день",sd2:"дня",sh:"часов",sa:"средн./день",sm:"netto за месяц",
  rate:"Ставка, zł/час (netto)",prem:"Umowa o pracę: надбавки и оплата отпуска",sp:"Больничный, % от ставки",
  premOn:"Праздничные дни считаются как воскресенье. Отпуск оплачивается по средней ставке. Надбавки за месяц: +{x} zł",
  cmp:"К прошлому месяцу: {h} ч, {p} zł",yr_t:"Итоги {y} года",total:"Всего",brk:"Неоплачиваемый перерыв, мин",
@@ -270,7 +270,7 @@ pl:{
  bad_data:"Zapisane dane są uszkodzone i nie zostały wczytane. Kopia została zachowana osobno w przeglądarce.",
  mo:["Styczeń","Luty","Marzec","Kwiecień","Maj","Czerwiec","Lipiec","Sierpień","Wrzesień","Październik","Listopad","Grudzień"],
  wdn:["nd","pn","wt","śr","cz","pt","sb"],
- title:"Godziny",settings:"Ustawienia",shift:"Zmiana",cs_off:"wol.",cs_sick:"chor.",cs_vac:"urlop",sd:"dni",sh:"godzin",sa:"śr./dzień",sm:"netto za miesiąc",
+ title:"Godziny",settings:"Ustawienia",shift:"Zmiana",cs_off:"wol.",cs_sick:"chor.",cs_vac:"urlop",sd:"dni",sd1:"dzień",sd2:"dni",sh:"godzin",sa:"śr./dzień",sm:"netto za miesiąc",
  rate:"Stawka, zł/godz. (netto)",prem:"Umowa o pracę: dodatki i płatny urlop",sp:"Chorobowe, % stawki",
  premOn:"Święta liczone są jak niedziela. Urlop płatny wg średniej stawki. Dodatki w miesiącu: +{x} zł",
  cmp:"Względem poprzedniego miesiąca: {h} godz., {p} zł",yr_t:"Podsumowanie {y}",total:"Razem",brk:"Przerwa niepłatna, min",
@@ -313,7 +313,7 @@ en:{
  bad_data:"Saved data is damaged and was not loaded. A copy was kept separately in this browser.",
  mo:["January","February","March","April","May","June","July","August","September","October","November","December"],
  wdn:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],
- title:"Hours",settings:"Settings",shift:"Shift",cs_off:"off",cs_sick:"sick",cs_vac:"vac",sd:"days",sh:"hours",sa:"avg/day",sm:"net for the month",
+ title:"Hours",settings:"Settings",shift:"Shift",cs_off:"off",cs_sick:"sick",cs_vac:"vac",sd:"days",sd1:"day",sd2:"days",sh:"hours",sa:"avg/day",sm:"net for the month",
  rate:"Rate, zł/hour (net)",prem:"Umowa o pracę: premiums and paid vacation",sp:"Sick pay, % of rate",
  premOn:"Public holidays count as Sundays. Vacation is paid at the average rate. Premiums this month: +{x} zł",
  cmp:"vs last month: {h} h, {p} zł",yr_t:"{y} summary",total:"Total",brk:"Unpaid break, min",
@@ -356,7 +356,7 @@ uk:{
  bad_data:"Збережені дані пошкоджені й не завантажені. Копію збережено окремо в браузері.",
  mo:["Січень","Лютий","Березень","Квітень","Травень","Червень","Липень","Серпень","Вересень","Жовтень","Листопад","Грудень"],
  wdn:["нд","пн","вт","ср","чт","пт","сб"],
- title:"Години",settings:"Налаштування",shift:"Зміна",cs_off:"вих",cs_sick:"лік",cs_vac:"відп",sd:"днів",sh:"годин",sa:"сер./день",sm:"netto за місяць",
+ title:"Години",settings:"Налаштування",shift:"Зміна",cs_off:"вих",cs_sick:"лік",cs_vac:"відп",sd:"днів",sd1:"день",sd2:"дні",sh:"годин",sa:"сер./день",sm:"netto за місяць",
  rate:"Ставка, zł/год (netto)",prem:"Umowa o pracę: надбавки та оплачувана відпустка",sp:"Лікарняний, % від ставки",
  premOn:"Святкові дні рахуються як неділя. Відпустка оплачується за середньою ставкою. Надбавки за місяць: +{x} zł",
  cmp:"До минулого місяця: {h} год, {p} zł",yr_t:"Підсумки {y} року",total:"Усього",brk:"Неоплачувана перерва, хв",
@@ -395,7 +395,7 @@ be:{
  bad_data:"Захаваныя даныя пашкоджаны і не загружаны. Копія захавана асобна ў браўзеры.",
  mo:["Студзень","Люты","Сакавік","Красавік","Травень","Чэрвень","Ліпень","Жнівень","Верасень","Кастрычнік","Лістапад","Снежань"],
  wdn:["нд","пн","аў","ср","чц","пт","сб"],
- title:"Гадзіны",settings:"Налады",shift:"Змена",cs_off:"вых",cs_sick:"хв",cs_vac:"адп",sd:"дзён",sh:"гадзін",sa:"сяр./дзень",sm:"netto за месяц",
+ title:"Гадзіны",settings:"Налады",shift:"Змена",cs_off:"вых",cs_sick:"хв",cs_vac:"адп",sd:"дзён",sd1:"дзень",sd2:"дні",sh:"гадзін",sa:"сяр./дзень",sm:"netto за месяц",
  rate:"Стаўка, zł/гадз (netto)",prem:"Umowa o pracę: надбаўкі і аплатны адпачынак",sp:"Бальнічны, % ад стаўкі",
  premOn:"Святочныя дні лічацца як нядзеля. Адпачынак аплачваецца па сярэдняй стаўцы. Надбаўкі за месяц: +{x} zł",
  cmp:"Да мінулага месяца: {h} гадз, {p} zł",yr_t:"Вынікі {y} года",total:"Усяго",brk:"Неаплатны перапынак, хв",
@@ -434,7 +434,7 @@ es:{
  bad_data:"Los datos guardados están dañados y no se cargaron. Se conservó una copia aparte en este navegador.",
  mo:["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"],
  wdn:["dom","lun","mar","mié","jue","vie","sáb"],
- title:"Horas",settings:"Ajustes",shift:"Turno",cs_off:"libre",cs_sick:"baja",cs_vac:"vac",sd:"días",sh:"horas",sa:"media/día",sm:"netos del mes",
+ title:"Horas",settings:"Ajustes",shift:"Turno",cs_off:"libre",cs_sick:"baja",cs_vac:"vac",sd:"días",sd1:"día",sd2:"días",sh:"horas",sa:"media/día",sm:"netos del mes",
  rate:"Tarifa, zł/hora (neto)",prem:"Umowa o pracę: pluses y vacaciones pagadas",sp:"Baja por enfermedad, % de la tarifa",
  premOn:"Los festivos cuentan como domingo. Las vacaciones se pagan a la tarifa media. Pluses del mes: +{x} zł",
  cmp:"Respecto al mes anterior: {h} h, {p} zł",yr_t:"Resumen de {y}",total:"Total",brk:"Pausa no pagada, min",
@@ -581,7 +581,7 @@ function render(){
   let th=0,sh=0,sn=0,spay=0,vh=0,vn=0,vpay=0;
   days.forEach(d=>{const e=c[d];if(e.sick){sn++;sh+=e.h;spay+=pay(d,e)}else if(e.vac){vn++;vh+=e.h;vpay+=pay(d,e)}else th+=e.h});
   const wd=days.filter(d=>!c[d].off&&!c[d].sick&&!c[d].vac).length;
-  $("sd").textContent=wd;$("sh").textContent=fmt(th);
+  $("sd").textContent=wd;$("sdl").textContent=dayWord(wd);$("sh").textContent=fmt(th);
   $("sa").textContent=wd?fmt(th/wd):0;
   let tp=0;days.forEach(d=>tp+=pay(d,c[d]));
   $("sm").textContent=fmt(tp)+" zł";
@@ -606,6 +606,12 @@ function render(){
     el.append(info,b);L.append(el);
   });
 }
+function dayWord(n){const a=Math.abs(n)%100,b=a%10;
+  if(ui==="en"||ui==="es")return t(n===1?"sd1":"sd");
+  if(ui==="pl")return t(n===1?"sd1":"sd");
+  if(b===1&&a!==11)return t("sd1");
+  if(b>=2&&b<=4&&(a<12||a>14))return t("sd2");
+  return t("sd")}
 function applyLang(){
   $("prev").setAttribute("aria-label",t("aria_prev"));$("next").setAttribute("aria-label",t("aria_next"));$("clr").setAttribute("aria-label",t("aria_del"));
   if($("pdfmsg").querySelector("a"))$("pdfmsg").textContent="";
@@ -800,10 +806,14 @@ $("pdf").onclick=async()=>{
       const nm=$("rn").value.trim();if(nm)T(t("p_nm",null,rl)+": "+nm,40,104);
       return head(140)}
     return bare?60:head(60)};
+  const sc=days.filter(d=>c[d].sick).length,vcn=days.filter(d=>c[d].vac).length,need=16+40+(sc?20:0)+(vcn?20:0);
+  let sim=140+26,brk=-1;
+  days.forEach(()=>{if(sim>790)sim=60+26;sim+=20});
+  if(sim+need>800&&days.length>3)brk=days.length-3;
   let py=newPage(true);
   let th=0,wk=0,sk=0,skh=0,vc=0,vch=0;
-  days.forEach(d=>{
-    if(py>790)py=newPage(false);
+  days.forEach((d,di)=>{
+    if(py>790||di===brk)py=newPage(false);
     const e=c[d];
     if(e.vac||e.sick){x.fillStyle=e.sick?"#fde2e2":"#dbeafe";x.fillRect(40*S,(py-14)*S,515*S,19*S)}
     x.fillStyle="#000";
@@ -814,7 +824,7 @@ $("pdf").onclick=async()=>{
     else{T(e.s||"",230,py);T(e.e||"",300,py);T(fmt(e.h,rl),555,py,"right");th+=e.h;wk++}
     LN(py+6,"#e5e5e5");py+=20;
   });
-  if(py+16+40+(sk?20:0)+(vc?20:0)>800)py=newPage(false,true);
+  if(py+need>800)py=newPage(false,true);
   const fy=py+16;
   F(12,1);x.fillStyle="#000";T(t("p_wd",null,rl)+": "+wk,40,fy);T(t("p_th",null,rl)+": "+fmt(th,rl),40,fy+20);let ly=fy+40;
   if(sk){T(t("p_skd",null,rl)+": "+sk+" ("+fmt(skh,rl)+" "+t("u",null,rl)+")",40,ly);ly+=20}
