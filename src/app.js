@@ -136,12 +136,13 @@ function renderChips(){
     b.onclick=()=>quick(x.s,x.e,h);el.append(b)});
   el.style.display=el.children.length?"":"none";
 }
+function syncShift(){const x=SH()[0];if(x&&shH(x)>0){$("s").value=x.s;$("e").value=x.e;$("h").value=shH(x)}}
 function renderShifts(){
   const L=$("shl");if(L.contains(document.activeElement))return;L.innerHTML="";
   SH().forEach((x,i)=>{const r=document.createElement("div");r.className="shr";
     const a=document.createElement("input"),b=document.createElement("input"),x2=document.createElement("button");
     a.type=b.type="time";a.value=x.s;b.value=x.e;x2.className="x";x2.textContent="✕";x2.setAttribute("aria-label",t("aria_del"));
-    const upd=()=>{const S=SH().slice();S[i]={s:a.value,e:b.value};db.shifts=S;save();renderChips()};
+    const upd=()=>{const S=SH().slice();S[i]={s:a.value,e:b.value};db.shifts=S;save();renderChips();if(i===0)syncShift()};
     a.onchange=upd;b.onchange=upd;
     x2.onclick=()=>{const S=SH().slice();S.splice(i,1);db.shifts=S;save();renderShifts();renderChips()};
     r.append(a,b,x2);L.append(r)});
@@ -230,7 +231,7 @@ function onbDraw(){
     f.onchange=e.onchange=upd;k.oninput=upd;upd()}
   const n=$("obn");if(n)n.onclick=()=>{if(ob<N-1){ob++;onbDraw()}else onbEnd()};
 }
-function onbEnd(){db.onb=1;save();$("ed").open=true;$("onb").hidden=true;document.body.style.overflow="";renderShifts();applyLang()}
+function onbEnd(){db.onb=1;save();syncShift();$("ed").open=true;$("onb").hidden=true;document.body.style.overflow="";renderShifts();applyLang()}
 function onbStart(){ob=0;$("onb").hidden=false;document.body.style.overflow="hidden";onbDraw()}
 $("rn").value=db.name||"";$("rl").value=db.lang||ui;
 $("rn").oninput=()=>{db.name=$("rn").value;save()};
@@ -282,7 +283,7 @@ $("pdf").onclick=async()=>{
   const u=URL.createObjectURL(blob),an=document.createElement("a");an.href=u;an.download=fn;document.body.append(an);an.click();an.remove();
   msg.textContent="";const l=document.createElement("a");l.href=u;l.target="_blank";l.rel="noopener";l.textContent=t("open_pdf");l.style.color="var(--ac)";msg.append(l);
 };
-$("d").value=now.getDate();calc();renderShifts();applyLang();
+$("d").value=now.getDate();syncShift();calc();renderShifts();applyLang();
 if(!db.onb){if(entryCount()||db.rate>0){db.onb=1;save()}else onbStart()}
 if(loadFailed){const b=document.createElement("div");b.className="card";b.style.cssText="color:var(--mut);font-size:14px";b.textContent=t("bad_data");document.body.prepend(b)}
 $("ratehint").onclick=()=>{$("set").open=true;$("rate").focus()};
