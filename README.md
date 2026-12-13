@@ -14,8 +14,10 @@ Darmowa, bez rejestracji i bez reklam. Języki: polski, rosyjski, ukraiński, bi
 
 Dla osób w Polsce, które pracują za stawkę godzinową:
 
-- **umowa zlecenie** — wszystkie godziny po jednej stawce;
+- **umowa zlecenie** — wszystkie godziny po jednej stawce; opcjonalnie możesz włączyć dodatki za nadgodziny (po 8. godzinie +50%, po 10. godzinie +100%), bez dodatków za niedziele i płatnego urlopu;
 - **umowa o pracę** — z dodatkami za nadgodziny, za niedziele i święta oraz płatnym urlopem.
+
+> **Ważne.** Aplikacja nie liczy ZUS ani podatków: wpisujesz własną stawkę netto. Wpisy są zapisane tylko w przeglądarce na tym urządzeniu — w trybie incognito i po wyczyszczeniu danych przeglądarki znikną, więc rób kopię do pliku. Najpierw zainstaluj ikonę na ekranie głównym, potem wpisuj dane (przeglądarka i ikona przechowują dane osobno). Nie gwarantujemy pracy offline.
 
 ## Jak zainstalować na telefonie
 
@@ -31,7 +33,7 @@ Nie trzeba niczego pobierać ze sklepu, wystarczy raz dodać ikonę na ekran gł
 
 Przy pierwszym uruchomieniu aplikacja zada cztery krótkie pytania: język, rodzaj umowy, stawka netto i Twoja zwykła zmiana z przerwą. Potem wszystko jest gotowe.
 
-Później w **„Ustawieniach”** możesz zmienić stawkę, dodać kolejne przyciski zmian, ustawić niepłatną przerwę i — przy umowie o pracę — wybrać **schemat dodatków**: typowy (od 9. godziny +50%, od 11. godziny +100%), według Kodeksu pracy albo własny.
+Później w **„Ustawieniach”** możesz zmienić stawkę, dodać kolejne przyciski zmian, ustawić niepłatną przerwę i — przy umowie o pracę — wybrać **schemat dodatków**: przykładowy (po 8. godzinie +50%, po 10. godzinie +100%, niedziele i święta +100%), według Kodeksu pracy albo własny. To tylko przykłady, a nie porada prawna — sprawdź zasady u swojego pracodawcy.
 
 ## Co potrafi
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Часы</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-9EEncZgYMCDRqMr5rykAaIb6I31WurmbakF7eCbgZTo='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-E/B/rTRpTi79NKKcw7LUPCUwjs/qbFB0hsW/P2AKGJ0='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <style>
 :root{--bg:#000;--card:#1c1c1e;--tx:#fff;--mut:#8e8e93;--ac:#d8b13c;--acx:#000;--ln:#2c2c2e;--rd:#ff453a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
 @media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f2f2f7;--card:#fff;--tx:#000;--mut:#6c6c70;--ac:#8a6a0a;--acx:#fff;--ln:#e5e5ea;color-scheme:light}}
@@ -50,10 +50,10 @@ details summary{cursor:pointer;color:var(--ac)}
 @media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--wk:rgba(184,144,28,.22);--sk:rgba(255,69,58,.16);--vc:rgba(10,132,255,.16)}}
 .nav button{width:44px;padding:0;font-size:24px}
 #set summary{padding:2px 0;font-size:15px}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
 .cal .wh{text-align:center;color:var(--mut);font-size:12px;padding-bottom:2px}
 .cal .wh.we{opacity:.65}
-.cd{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0;min-height:46px;aspect-ratio:1/1.05;border-radius:12px;background:transparent;border:1px solid var(--ln);font-size:16px;line-height:1.1;transition:transform .08s}
+.cd{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0;min-height:44px;height:46px;min-width:0;border-radius:12px;background:transparent;border:1px solid var(--ln);font-size:16px;line-height:1.1;transition:transform .08s}
 .cd:active{transform:scale(.9)}
 .cd small{font-size:10px;color:var(--mut);max-width:100%;white-space:nowrap;overflow:hidden}
 .cd.w{background:var(--wk);border-color:transparent}.cd.w small{color:var(--tx);opacity:.75}
@@ -130,6 +130,7 @@ button:active{transform:scale(.97)}
 <body>
 <div class="lang" id="lang"><button data-l="pl">PL</button><button data-l="ru">RU</button><button data-l="uk">UA</button><button data-l="be">BY</button><button data-l="en">EN</button><button data-l="es">ES</button></div>
 
+<div class="card" id="nosave" role="alert" hidden style="border-color:#ff453a"><p data-i="nosave" style="margin:0"></p></div>
 <div class="card" id="bkr" hidden><p data-i="bkr_t"></p><div class="acts" style="margin:0"><button class="p" id="bkrs" style="flex:1" data-i="bk_save"></button><button id="bkrl" style="flex:1" data-i="later"></button></div></div>
 <div class="nav"><button id="prev">‹</button><h1 id="mt"></h1><button id="next">›</button></div>
 
@@ -141,6 +142,7 @@ button:active{transform:scale(.97)}
   <div class="big"><b id="sm">0 zł</b><span data-i="sm"></span></div>
   <div id="sk" style="grid-column:1/-1;color:var(--mut);font-size:13px;white-space:pre-line"></div>
 </div>
+<div class="ph" data-i="disc" style="margin:-4px 4px 12px"></div>
 
 <div class="card" id="ratehint" role="button" tabindex="0" hidden style="color:var(--ac);font-size:15px;cursor:pointer" data-i="rate_hint"></div>
 
@@ -213,7 +215,7 @@ button:active{transform:scale(.97)}
 const TITLE_SUFFIX="";
 const I18N={
 ru:{
- rate_hint:"Укажите ставку, чтобы увидеть сумму",
+ rate_hint:"Укажите ставку, чтобы увидеть сумму", disc:"Вы вводите ставку netto: приложение не считает ZUS и налоги. Суммы ориентировочные, сверяйте с paskiem wypłaty.", nosave:"Данные не сохраняются (приватный режим или нет места). Сделайте копию в файл, иначе записи пропадут.", inst:"Совет: сначала добавьте иконку на главный экран, потом вводите данные. В браузере и в иконке данные хранятся раздельно.",
  err_day:"Введите день месяца",
  err_hours:"Введите часы от 0,25 до 24",
  night_hint:"Если «до» раньше «от», смена закончится на следующий день",
@@ -234,29 +236,29 @@ ru:{
  ob2_t:"Какой у вас договор?",ob2_ad:"Все часы по одной ставке",ob2_bd:"С надбавками за переработку, воскресенья и праздники",
  ob3_t:"Ставка за час",ob3_p:"Netto, то есть на руки. Её можно изменить позже в настройках.",
  ob4_t:"Обычная смена",ob4_p:"Она станет кнопкой: день записывается одним нажатием. Другие смены можно добавить в настройках.",ob4_h:"Оплачиваемых часов: {h}",
- pr_preset:"Схема надбавок",pr_typ:"Типичная (как в большинстве фирм)",pr_kp:"Kodeks pracy",pr_own:"Своя",
+ pr_preset:"Схема надбавок",pr_typ:"Примерная схема",pr_kp:"Kodeks pracy",pr_own:"Своя",
  pr_t1:"Первая надбавка после, ч",pr_p1:"Первая надбавка, %",pr_t2:"Вторая надбавка после, ч",pr_p2:"Вторая надбавка, %",
- pr_we:"Вс и праздники: % за весь день",pr_sat:"Суббота как воскресенье",
+ pr_we:"Вс и праздники: надбавка, % за весь день",pr_sat:"Суббота как воскресенье",
  shifts:"Кнопки смен",sh_add:"+ Добавить смену",hol:"праздник",
  bk_t:"Резервная копия",bk_save:"Сохранить в файл",bk_load:"Восстановить",bk_ok:"Данные восстановлены",bk_bad:"Этот файл не похож на копию данных",
- bk_confirm:"Заменить все текущие записи данными из файла?",bk_hint:"Записи хранятся только на этом устройстве. Сохраняйте копию раз в месяц.",
+ bk_confirm:"Заменить все текущие записи данными из файла?",bk_hint:"Записи хранятся только на этом устройстве. В режиме инкогнито и после очистки данных браузера они пропадут. Сохраняйте копию раз в месяц.",
  premOff:"Выключено: все часы по одной ставке, отпуск не оплачивается (umowa zlecenie).",
  ot:"Umowa zlecenie: надбавки за переработку",otOn:"Надбавки за сверхурочные (без воскресных и отпуска). За месяц: +{x} zł",
  lbl_day:"День",lbl_hours:"Часов",lbl_from:"С",lbl_to:"До",
  vac:"Отпуск",li_vac:"отпуск",p_vac:"отпуск",p_vacd:"Дней отпуска",vac_line:"Дней отпуска: {n} ({h} ч), оплата {p} zł",
  add:"Добавить / обновить",off:"Выходной",sick:"Больничный",empty:"Пока нет записей",list_t:"Записи за месяц",ed_t:"Запись дня",cal_t:"Календарь",
- imp_sum:"Импорт из заметок / экспорт",imp_hint:"Вставь строки вида «2 - 8 (7:00 - 15:00)» — они добавятся в выбранный месяц.",
- do_imp:"Импортировать",added:"Добавлено: {n}",exp:"Копировать месяц",bk:"Копия данных",rs:"Восстановить",
- copied:"Скопировано",text_above:"Текст выше",done:"Готово",paste_backup:"Вставь копию в поле",
+ 
+ bk:"Копия данных",rs:"Восстановить",
+ done:"Готово",
  rep_title:"Отчёт (PDF)",rep_name:"Имя в отчёте",rep_name_ph:"Имя Фамилия",rep_lang:"Язык отчёта",rep_btn:"Сформировать PDF за месяц",
  pdf_empty:"В этом месяце нет записей",pdf_nolib:"Не загрузилась библиотека PDF. Перезагрузите страницу",pdf_busy:"Формирую…",
- pdf_fail:"Не удалось сохранить PDF",pdf_nodl:"Сохранение файла недоступно в этом окне. Открой страницу в приложении Claude.",open_pdf:"Открыть PDF",
- sick_line:"Больничных дней: {n} ({h} ч), оплата {p} zł",u:"ч",li_off:"выходной",li_sick:"больничный",exp_head:"Час = {r} zl. Netto",
- p_title:"Отчёт об отработанных часах",p_per:"Период",p_nm:"Сотрудник",p_date:"Дата",p_day:"День",p_from:"С",p_to:"До",p_hours:"Часы",
+ open_pdf:"Открыть PDF",
+ sick_line:"Больничных дней: {n} ({h} ч), оплата {p} zł",u:"ч",li_off:"выходной",li_sick:"больничный",
+ p_title:"Отчёт об отработанных часах",p_per:"Период",p_nm:"Имя",p_date:"Дата",p_day:"День",p_from:"С",p_to:"До",p_hours:"Часы",
  p_off:"выходной",p_sick:"больничный",p_skd:"Больничных дней",p_wd:"Отработано дней",p_th:"Всего часов",fb:"Оставить отзыв"
 },
 pl:{
- rate_hint:"Ustaw stawkę, aby zobaczyć kwotę",
+ rate_hint:"Ustaw stawkę, aby zobaczyć kwotę", disc:"Wpisujesz stawkę netto: aplikacja nie liczy ZUS ani podatków. Kwoty są orientacyjne, porównuj je z paskiem wypłaty.", nosave:"Dane nie są zapisywane (tryb prywatny lub brak miejsca). Zrób kopię do pliku, inaczej wpisy znikną.", inst:"Wskazówka: najpierw dodaj ikonę do ekranu głównego, potem wpisuj dane. W przeglądarce i w ikonie dane są przechowywane osobno.",
  err_day:"Podaj dzień miesiąca",
  err_hours:"Podaj godziny od 0,25 do 24",
  night_hint:"Jeśli „do” jest wcześniej niż „od”, zmiana kończy się następnego dnia",
@@ -277,29 +279,29 @@ pl:{
  ob2_t:"Jaką masz umowę?",ob2_ad:"Wszystkie godziny po jednej stawce",ob2_bd:"Z dodatkami za nadgodziny, niedziele i święta",
  ob3_t:"Stawka za godzinę",ob3_p:"Netto, czyli na rękę. Możesz ją zmienić później w ustawieniach.",
  ob4_t:"Zwykła zmiana",ob4_p:"Stanie się przyciskiem: dzień zapiszesz jednym dotknięciem. Kolejne zmiany dodasz w ustawieniach.",ob4_h:"Płatnych godzin: {h}",
- pr_preset:"Schemat dodatków",pr_typ:"Typowy (jak w większości firm)",pr_kp:"Kodeks pracy",pr_own:"Własny",
- pr_t1:"Pierwszy dodatek po, godz.",pr_p1:"Pierwszy dodatek, %",pr_t2:"Drugi dodatek po, godz.",pr_p2:"Drugi dodatek, %",
- pr_we:"Niedziele i święta: % za cały dzień",pr_sat:"Sobota jak niedziela",
+ pr_preset:"Schemat dodatków",pr_typ:"Przykładowy schemat",pr_kp:"Kodeks pracy",pr_own:"Własny",
+ pr_t1:"Pierwszy dodatek od, godz.",pr_p1:"Pierwszy dodatek, %",pr_t2:"Drugi dodatek od, godz.",pr_p2:"Drugi dodatek, %",
+ pr_we:"Niedziele i święta: dodatek, % za cały dzień",pr_sat:"Sobota jak niedziela",
  shifts:"Przyciski zmian",sh_add:"+ Dodaj zmianę",hol:"święto",
  bk_t:"Kopia zapasowa",bk_save:"Zapisz do pliku",bk_load:"Przywróć",bk_ok:"Dane przywrócone",bk_bad:"Ten plik nie wygląda na kopię danych",
- bk_confirm:"Zastąpić wszystkie obecne wpisy danymi z pliku?",bk_hint:"Wpisy są zapisane tylko na tym urządzeniu. Zapisuj kopię raz w miesiącu.",
+ bk_confirm:"Zastąpić wszystkie obecne wpisy danymi z pliku?",bk_hint:"Wpisy są zapisane tylko na tym urządzeniu. W trybie incognito i po wyczyszczeniu danych przeglądarki znikną. Zapisuj kopię raz w miesiącu.",
  premOff:"Wyłączone: wszystkie godziny po jednej stawce, urlop nieopłacany (umowa zlecenie).",
  ot:"Umowa zlecenie: dodatki za nadgodziny",otOn:"Dodatki za nadgodziny (bez niedziel i urlopu). W miesiącu: +{x} zł",
  lbl_day:"Dzień",lbl_hours:"Godziny",lbl_from:"Od",lbl_to:"Do",
  vac:"Urlop",li_vac:"urlop",p_vac:"urlop",p_vacd:"Dni urlopu",vac_line:"Dni urlopu: {n} ({h} godz.), wypłata {p} zł",
  add:"Dodaj / zaktualizuj",off:"Dzień wolny",sick:"Chorobowe",empty:"Brak wpisów",list_t:"Wpisy w miesiącu",ed_t:"Wpis dnia",cal_t:"Kalendarz",
- imp_sum:"Import z notatek / eksport",imp_hint:"Wklej wiersze w formacie „2 - 8 (7:00 - 15:00)” — zostaną dodane do wybranego miesiąca.",
- do_imp:"Importuj",added:"Dodano: {n}",exp:"Kopiuj miesiąc",bk:"Kopia danych",rs:"Przywróć",
- copied:"Skopiowano",text_above:"Tekst powyżej",done:"Gotowe",paste_backup:"Wklej kopię w pole",
+ 
+ bk:"Kopia danych",rs:"Przywróć",
+ done:"Gotowe",
  rep_title:"Raport (PDF)",rep_name:"Imię w raporcie",rep_name_ph:"Imię Nazwisko",rep_lang:"Język raportu",rep_btn:"Utwórz PDF za miesiąc",
  pdf_empty:"W tym miesiącu brak wpisów",pdf_nolib:"Nie załadowała się biblioteka PDF. Odśwież stronę",pdf_busy:"Tworzę…",
- pdf_fail:"Nie udało się zapisać PDF",pdf_nodl:"Zapis pliku jest niedostępny w tym oknie. Otwórz stronę w aplikacji Claude.",open_pdf:"Otwórz PDF",
- sick_line:"Dni chorobowego: {n} ({h} godz.), wypłata {p} zł",u:"godz.",li_off:"dzień wolny",li_sick:"chorobowe",exp_head:"Godzina = {r} zł netto",
- p_title:"Wykaz przepracowanych godzin",p_per:"Okres",p_nm:"Pracownik",p_date:"Data",p_day:"Dzień",p_from:"Od",p_to:"Do",p_hours:"Godziny",
+ open_pdf:"Otwórz PDF",
+ sick_line:"Dni chorobowe: {n} ({h} godz.), wypłata {p} zł",u:"godz.",li_off:"dzień wolny",li_sick:"chorobowe",
+ p_title:"Wykaz przepracowanych godzin",p_per:"Okres",p_nm:"Imię i nazwisko",p_date:"Data",p_day:"Dzień",p_from:"Od",p_to:"Do",p_hours:"Godziny",
  p_off:"dzień wolny",p_sick:"zwolnienie lekarskie",p_skd:"Dni zwolnienia",p_wd:"Przepracowane dni",p_th:"Razem godzin",fb:"Prześlij opinię"
 },
 en:{
- rate_hint:"Set your rate to see the amount",
+ rate_hint:"Set your rate to see the amount", disc:"You enter a net rate: the app does not calculate ZUS or taxes. Amounts are approximate, compare them with your payslip.", nosave:"Data is not being saved (private mode or no space). Save a backup file or entries will be lost.", inst:"Tip: add the icon to your home screen first, then enter data. The browser and the icon keep separate data.",
  err_day:"Enter a day of the month",
  err_hours:"Enter hours from 0.25 to 24",
  night_hint:"If “to” is earlier than “from”, the shift ends the next day",
@@ -320,29 +322,29 @@ en:{
  ob2_t:"What's your contract?",ob2_ad:"All hours at one rate",ob2_bd:"With overtime, Sunday and holiday premiums",
  ob3_t:"Hourly rate",ob3_p:"Net, i.e. take-home. You can change it later in settings.",
  ob4_t:"Your usual shift",ob4_p:"It becomes a button, so you log a day with one tap. Add more shifts in settings.",ob4_h:"Paid hours: {h}",
- pr_preset:"Premium scheme",pr_typ:"Typical (most employers)",pr_kp:"Kodeks pracy",pr_own:"Custom",
+ pr_preset:"Premium scheme",pr_typ:"Example scheme",pr_kp:"Kodeks pracy",pr_own:"Custom",
  pr_t1:"First premium after, h",pr_p1:"First premium, %",pr_t2:"Second premium after, h",pr_p2:"Second premium, %",
- pr_we:"Sundays and holidays: % for the whole day",pr_sat:"Treat Saturday like Sunday",
+ pr_we:"Sundays and holidays: premium, % for the whole day",pr_sat:"Treat Saturday like Sunday",
  shifts:"Shift buttons",sh_add:"+ Add shift",hol:"holiday",
  bk_t:"Backup",bk_save:"Save to file",bk_load:"Restore",bk_ok:"Data restored",bk_bad:"This file doesn't look like a backup",
- bk_confirm:"Replace all current entries with the data from the file?",bk_hint:"Entries are stored only on this device. Save a backup once a month.",
+ bk_confirm:"Replace all current entries with the data from the file?",bk_hint:"Entries are stored only on this device. In incognito mode or after clearing browser data they are lost. Save a backup once a month.",
  premOff:"Off: all hours at one rate, vacation is unpaid (umowa zlecenie).",
  ot:"Umowa zlecenie: overtime premiums",otOn:"Overtime premiums only (no Sunday/holiday pay or paid vacation). This month: +{x} zł",
  lbl_day:"Day",lbl_hours:"Hours",lbl_from:"From",lbl_to:"To",
  vac:"Vacation",li_vac:"vacation",p_vac:"vacation",p_vacd:"Vacation days",vac_line:"Vacation days: {n} ({h} h), pay {p} zł",
  add:"Add / update",off:"Day off",sick:"Sick leave",empty:"No entries yet",list_t:"Entries this month",ed_t:"Day entry",cal_t:"Calendar",
- imp_sum:"Import from notes / export",imp_hint:"Paste lines like “2 - 8 (7:00 - 15:00)” — they will be added to the selected month.",
- do_imp:"Import",added:"Added: {n}",exp:"Copy month",bk:"Backup data",rs:"Restore",
- copied:"Copied",text_above:"Text above",done:"Done",paste_backup:"Paste the backup into the field",
+ 
+ bk:"Backup data",rs:"Restore",
+ done:"Done",
  rep_title:"Report (PDF)",rep_name:"Name in report",rep_name_ph:"First Last",rep_lang:"Report language",rep_btn:"Create PDF for the month",
  pdf_empty:"No entries this month",pdf_nolib:"The PDF library didn't load. Reload the page",pdf_busy:"Creating…",
- pdf_fail:"Couldn't save the PDF",pdf_nodl:"Saving files isn't available in this window. Open the page in the Claude app.",open_pdf:"Open PDF",
- sick_line:"Sick days: {n} ({h} h), pay {p} zł",u:"h",li_off:"day off",li_sick:"sick leave",exp_head:"Hour = {r} zł net",
- p_title:"Hours worked report",p_per:"Period",p_nm:"Employee",p_date:"Date",p_day:"Day",p_from:"From",p_to:"To",p_hours:"Hours",
+ open_pdf:"Open PDF",
+ sick_line:"Sick days: {n} ({h} h), pay {p} zł",u:"h",li_off:"day off",li_sick:"sick leave",
+ p_title:"Hours worked report",p_per:"Period",p_nm:"Name",p_date:"Date",p_day:"Day",p_from:"From",p_to:"To",p_hours:"Hours",
  p_off:"day off",p_sick:"sick leave",p_skd:"Sick days",p_wd:"Days worked",p_th:"Total hours",fb:"Send feedback"
 },
 uk:{
- rate_hint:"Вкажіть ставку, щоб побачити суму",
+ rate_hint:"Вкажіть ставку, щоб побачити суму", disc:"Ви вводите ставку netto: застосунок не рахує ZUS і податки. Суми орієнтовні, звіряйте з paskiem wypłaty.", nosave:"Дані не зберігаються (приватний режим або немає місця). Зробіть копію у файл, інакше записи зникнуть.", inst:"Порада: спершу додайте іконку на головний екран, потім вводьте дані. У браузері й в іконці дані зберігаються окремо.",
  err_day:"Введіть день місяця",
  err_hours:"Введіть години від 0,25 до 24",
  night_hint:"Якщо «до» раніше за «від», зміна закінчується наступного дня",
@@ -363,12 +365,12 @@ uk:{
  ob2_t:"Який у вас договір?",ob2_ad:"Усі години за однією ставкою",ob2_bd:"З надбавками за понаднормові, неділі та свята",
  ob3_t:"Ставка за годину",ob3_p:"Netto, тобто на руки. Її можна змінити пізніше в налаштуваннях.",
  ob4_t:"Звичайна зміна",ob4_p:"Вона стане кнопкою: день записується одним натисканням. Інші зміни можна додати в налаштуваннях.",ob4_h:"Оплачуваних годин: {h}",
- pr_preset:"Схема надбавок",pr_typ:"Типова (як у більшості фірм)",pr_kp:"Kodeks pracy",pr_own:"Своя",
+ pr_preset:"Схема надбавок",pr_typ:"Приклад схеми",pr_kp:"Kodeks pracy",pr_own:"Своя",
  pr_t1:"Перша надбавка після, год",pr_p1:"Перша надбавка, %",pr_t2:"Друга надбавка після, год",pr_p2:"Друга надбавка, %",
- pr_we:"Неділі та свята: % за весь день",pr_sat:"Субота як неділя",
+ pr_we:"Неділі та свята: надбавка, % за весь день",pr_sat:"Субота як неділя",
  shifts:"Кнопки змін",sh_add:"+ Додати зміну",hol:"свято",
  bk_t:"Резервна копія",bk_save:"Зберегти у файл",bk_load:"Відновити",bk_ok:"Дані відновлено",bk_bad:"Цей файл не схожий на копію даних",
- bk_confirm:"Замінити всі поточні записи даними з файлу?",bk_hint:"Записи зберігаються лише на цьому пристрої. Зберігайте копію раз на місяць.",
+ bk_confirm:"Замінити всі поточні записи даними з файлу?",bk_hint:"Записи зберігаються лише на цьому пристрої. У режимі інкогніто та після очищення даних браузера вони зникнуть. Зберігайте копію раз на місяць.",
  premOff:"Вимкнено: усі години за однією ставкою, відпустка не оплачується (umowa zlecenie).",
  ot:"Umowa zlecenie: надбавки за понаднормові",otOn:"Надбавки за понаднормові (без недільних і відпустки). За місяць: +{x} zł",
  lbl_day:"День",lbl_hours:"Годин",lbl_from:"З",lbl_to:"До",
@@ -377,11 +379,11 @@ uk:{
  rep_title:"Звіт (PDF)",rep_name:"Ім'я у звіті",rep_name_ph:"Ім'я Прізвище",rep_lang:"Мова звіту",rep_btn:"Створити PDF за місяць",
  pdf_empty:"У цьому місяці немає записів",pdf_nolib:"Не завантажилась бібліотека PDF. Перезавантажте сторінку",pdf_busy:"Створюю…",open_pdf:"Відкрити PDF",
  sick_line:"Лікарняних днів: {n} ({h} год), оплата {p} zł",u:"год",li_off:"вихідний",li_sick:"лікарняний",
- p_title:"Звіт про відпрацьовані години",p_per:"Період",p_nm:"Працівник",p_date:"Дата",p_day:"День",p_from:"З",p_to:"До",p_hours:"Години",
+ p_title:"Звіт про відпрацьовані години",p_per:"Період",p_nm:"Ім'я",p_date:"Дата",p_day:"День",p_from:"З",p_to:"До",p_hours:"Години",
  p_off:"вихідний",p_sick:"лікарняний",p_skd:"Днів лікарняного",p_wd:"Відпрацьовано днів",p_th:"Усього годин",fb:"Залишити відгук"
 },
 be:{
- rate_hint:"Укажыце стаўку, каб убачыць суму",
+ rate_hint:"Укажыце стаўку, каб убачыць суму", disc:"Вы ўводзіце стаўку netto: праграма не лічыць ZUS і падаткі. Сумы арыентыровачныя, звяраеце з paskiem wypłaty.", nosave:"Даныя не захоўваюцца (прыватны рэжым або няма месца). Зрабіце копію ў файл, інакш запісы знікнуць.", inst:"Парада: спачатку дадайце іконку на галоўны экран, потым уводзьце даныя. У браўзеры і ў іконцы даныя захоўваюцца асобна.",
  err_day:"Увядзіце дзень месяца",
  err_hours:"Увядзіце гадзіны ад 0,25 да 24",
  night_hint:"Калі «да» раней за «ад», змена заканчваецца наступнага дня",
@@ -402,12 +404,12 @@ be:{
  ob2_t:"Які ў вас дагавор?",ob2_ad:"Усе гадзіны па адной стаўцы",ob2_bd:"З надбаўкамі за звышурочную працу, нядзелі і святы",
  ob3_t:"Стаўка за гадзіну",ob3_p:"Netto, гэта значыць на рукі. Яе можна змяніць пазней у наладах.",
  ob4_t:"Звычайная змена",ob4_p:"Яна стане кнопкай: дзень запісваецца адным націскам. Іншыя змены можна дадаць у наладах.",ob4_h:"Аплатных гадзін: {h}",
- pr_preset:"Схема надбавак",pr_typ:"Тыповая (як у большасці фірмаў)",pr_kp:"Kodeks pracy",pr_own:"Свая",
+ pr_preset:"Схема надбавак",pr_typ:"Прыклад схемы",pr_kp:"Kodeks pracy",pr_own:"Свая",
  pr_t1:"Першая надбаўка пасля, гадз",pr_p1:"Першая надбаўка, %",pr_t2:"Другая надбаўка пасля, гадз",pr_p2:"Другая надбаўка, %",
- pr_we:"Нядзелі і святы: % за ўвесь дзень",pr_sat:"Субота як нядзеля",
+ pr_we:"Нядзелі і святы: надбаўка, % за ўвесь дзень",pr_sat:"Субота як нядзеля",
  shifts:"Кнопкі зменаў",sh_add:"+ Дадаць змену",hol:"свята",
  bk_t:"Рэзервовая копія",bk_save:"Захаваць у файл",bk_load:"Аднавіць",bk_ok:"Даныя адноўлены",bk_bad:"Гэты файл не падобны на копію даных",
- bk_confirm:"Замяніць усе бягучыя запісы данымі з файла?",bk_hint:"Запісы захоўваюцца толькі на гэтай прыладзе. Захоўвайце копію раз на месяц.",
+ bk_confirm:"Замяніць усе бягучыя запісы данымі з файла?",bk_hint:"Запісы захоўваюцца толькі на гэтай прыладзе. У рэжыме інкогніта і пасля ачысткі даных браўзера яны знікнуць. Захоўвайце копію раз на месяц.",
  premOff:"Выключана: усе гадзіны па адной стаўцы, адпачынак не аплачваецца (umowa zlecenie).",
  ot:"Umowa zlecenie: надбаўкі за звышурочныя",otOn:"Надбаўкі за звышурочныя (без нядзельных і адпачынку). За месяц: +{x} zł",
  lbl_day:"Дзень",lbl_hours:"Гадзін",lbl_from:"З",lbl_to:"Да",
@@ -416,11 +418,11 @@ be:{
  rep_title:"Справаздача (PDF)",rep_name:"Імя ў справаздачы",rep_name_ph:"Імя Прозвішча",rep_lang:"Мова справаздачы",rep_btn:"Стварыць PDF за месяц",
  pdf_empty:"У гэтым месяцы няма запісаў",pdf_nolib:"Не загрузілася бібліятэка PDF. Перазагрузіце старонку",pdf_busy:"Ствараю…",open_pdf:"Адкрыць PDF",
  sick_line:"Бальнічных дзён: {n} ({h} гадз), аплата {p} zł",u:"гадз",li_off:"выхадны",li_sick:"бальнічны",
- p_title:"Справаздача пра адпрацаваныя гадзіны",p_per:"Перыяд",p_nm:"Супрацоўнік",p_date:"Дата",p_day:"Дзень",p_from:"З",p_to:"Да",p_hours:"Гадзіны",
+ p_title:"Справаздача пра адпрацаваныя гадзіны",p_per:"Перыяд",p_nm:"Імя",p_date:"Дата",p_day:"Дзень",p_from:"З",p_to:"Да",p_hours:"Гадзіны",
  p_off:"выхадны",p_sick:"бальнічны",p_skd:"Дзён бальнічнага",p_wd:"Адпрацавана дзён",p_th:"Усяго гадзін",fb:"Пакінуць водгук"
 },
 es:{
- rate_hint:"Indica la tarifa para ver el importe",
+ rate_hint:"Indica la tarifa para ver el importe", disc:"Introduces la tarifa neta: la app no calcula ZUS ni impuestos. Los importes son orientativos, compáralos con tu nómina.", nosave:"Los datos no se guardan (modo privado o sin espacio). Haz una copia en un archivo o se perderán.", inst:"Consejo: añade primero el icono a la pantalla de inicio y luego introduce los datos. El navegador y el icono guardan datos por separado.",
  err_day:"Introduce un día del mes",
  err_hours:"Introduce horas de 0,25 a 24",
  night_hint:"Si «hasta» es anterior a «desde», el turno termina al día siguiente",
@@ -441,12 +443,12 @@ es:{
  ob2_t:"¿Qué contrato tienes?",ob2_ad:"Todas las horas a la misma tarifa",ob2_bd:"Con pluses por horas extra, domingos y festivos",
  ob3_t:"Tarifa por hora",ob3_p:"Neta, es decir, lo que cobras. Puedes cambiarla después en los ajustes.",
  ob4_t:"Tu turno habitual",ob4_p:"Se convierte en un botón: apuntas el día con un toque. Puedes añadir más turnos en los ajustes.",ob4_h:"Horas pagadas: {h}",
- pr_preset:"Esquema de pluses",pr_typ:"Típico (la mayoría de empresas)",pr_kp:"Kodeks pracy",pr_own:"Personalizado",
+ pr_preset:"Esquema de pluses",pr_typ:"Esquema de ejemplo",pr_kp:"Kodeks pracy",pr_own:"Personalizado",
  pr_t1:"Primer plus a partir de, h",pr_p1:"Primer plus, %",pr_t2:"Segundo plus a partir de, h",pr_p2:"Segundo plus, %",
- pr_we:"Domingos y festivos: % por todo el día",pr_sat:"Contar el sábado como domingo",
+ pr_we:"Domingos y festivos: plus, % por todo el día",pr_sat:"Contar el sábado como domingo",
  shifts:"Botones de turno",sh_add:"+ Añadir turno",hol:"festivo",
  bk_t:"Copia de seguridad",bk_save:"Guardar en archivo",bk_load:"Restaurar",bk_ok:"Datos restaurados",bk_bad:"Este archivo no parece una copia de seguridad",
- bk_confirm:"¿Sustituir todos los registros actuales por los datos del archivo?",bk_hint:"Los registros se guardan solo en este dispositivo. Guarda una copia una vez al mes.",
+ bk_confirm:"¿Sustituir todos los registros actuales por los datos del archivo?",bk_hint:"Los registros se guardan solo en este dispositivo. En modo incógnito o al borrar los datos del navegador se pierden. Guarda una copia una vez al mes.",
  premOff:"Desactivado: todas las horas a la misma tarifa, vacaciones sin pagar (umowa zlecenie).",
  ot:"Umowa zlecenie: pluses por horas extra",otOn:"Pluses solo por horas extra (sin domingos ni vacaciones). Pluses del mes: +{x} zł",
  lbl_day:"Día",lbl_hours:"Horas",lbl_from:"Desde",lbl_to:"Hasta",
@@ -455,7 +457,7 @@ es:{
  rep_title:"Informe (PDF)",rep_name:"Nombre en el informe",rep_name_ph:"Nombre Apellido",rep_lang:"Idioma del informe",rep_btn:"Crear PDF del mes",
  pdf_empty:"No hay registros este mes",pdf_nolib:"No se cargó la librería PDF. Recarga la página",pdf_busy:"Creando…",open_pdf:"Abrir PDF",
  sick_line:"Días de baja: {n} ({h} h), pago {p} zł",u:"h",li_off:"día libre",li_sick:"baja",
- p_title:"Registro de horas trabajadas",p_per:"Periodo",p_nm:"Trabajador",p_date:"Fecha",p_day:"Día",p_from:"Desde",p_to:"Hasta",p_hours:"Horas",
+ p_title:"Registro de horas trabajadas",p_per:"Periodo",p_nm:"Nombre",p_date:"Fecha",p_day:"Día",p_from:"Desde",p_to:"Hasta",p_hours:"Horas",
  p_off:"día libre",p_sick:"baja médica",p_skd:"Días de baja",p_wd:"Días trabajados",p_th:"Total de horas",fb:"Enviar opinión"
 }};
 
@@ -541,7 +543,8 @@ let ui=Object.hasOwn(I18N,db.ui)?db.ui:detect();
 const t=(k,p,l)=>{const L=I18N[l||ui];let s=L[k];if(s==null)s=I18N.en[k];if(s==null)return k;if(p)for(const q in p)s=s.split("{"+q+"}").join(p[q]);return s};
 const now=new Date();let y=now.getFullYear(),m=now.getMonth();
 const $=i=>document.getElementById(i);
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(db));return true}catch(e){return false}};
+const nsv=v=>{const b=document.getElementById("nosave");if(b)b.hidden=!v};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(db));nsv(false);return true}catch(e){nsv(true);return false}};
 const key=()=>y+"-"+(m+1);
 const cur=()=>db.months[key()]||(db.months[key()]={});
 const pad=n=>String(n).padStart(2,"0");
@@ -552,7 +555,7 @@ function avgRate(){
   for(const k in c){const e=c[k];if(e.off||e.sick||e.vac||!(e.h>0))continue;p+=pay(+k,e);h+=e.h}
   return h>0?p/h:db.rate;
 }
-const PRESETS={typ:{t1:8,p1:50,t2:10,p2:100,we:100,sat:1},kp:{t1:8,p1:50,t2:24,p2:100,we:100,sat:0}};
+const PRESETS={typ:{t1:8,p1:50,t2:10,p2:100,we:100,sat:0},kp:{t1:8,p1:50,t2:24,p2:100,we:100,sat:0}};
 const PR=()=>Object.assign({},PRESETS.typ,db.pr||{});
 const isHol=d=>hols(y).has((m+1)+"-"+d);
 function pay(d,e){
@@ -621,7 +624,8 @@ const nextDay=d=>Math.min(d+1,dim());
 function selectDay(d,load){$("ed").open=true;$("d").value=d;const x=cur()[d];if(load&&x&&!x.off){$("s").value=x.s||"";$("e").value=x.e||"";$("h").value=x.h}render()}
 const err=k=>{const m=$("addmsg");m.textContent=t(k);clearTimeout(err.t);err.t=setTimeout(()=>{m.textContent=""},2500)};
 function commit(o){const d=parseInt($("d").value);if(!(d>=1&&d<=dim())){err("err_day");return}cur()[d]=o;save();selectDay(nextDay(d))}
-function quick(s,e,h){$("s").value=s;$("e").value=e;$("h").value=h;commit({h:h,s:s,e:e})}
+let qt=0;
+function quick(s,e,h){const n=Date.now();if(n-qt<500)return;qt=n;$("s").value=s;$("e").value=e;$("h").value=h;commit({h:h,s:s,e:e})}
 
 $("clr").onclick=()=>{const d=parseInt($("d").value);if(cur()[d]){delete cur()[d];save();render()}};
 $("d").oninput=()=>render();
@@ -756,9 +760,9 @@ function onbDraw(){
   let h="";
   if(ob===0)h='<img src="icon-180.png" alt="" width="72" height="72" style="border-radius:16px;margin-top:16px"><h2 style="margin-top:4px">'+t("ob1_t")+'</h2><p>'+t("ob1_p")+'</p><label style="margin-top:10px">'+t("ob_lang")+'</label><div class="lng">'+["pl","ru","uk","be","en","es"].map(l=>'<button data-l="'+l+'" class="'+(l===ui?"on":"")+'">'+({pl:"Polski",ru:"Русский",uk:"Українська",be:"Беларуская",en:"English",es:"Español"})[l]+'</button>').join("")+'</div><button class="p" id="obn">'+t("ob_next")+'</button>';
   if(ob===1)h='<h2>'+t("ob2_t")+'</h2><button class="opt'+(db.prem?"":" on")+'" data-p="0"><b>Umowa zlecenie</b><small>'+t("ob2_ad")+'</small></button><button class="opt'+(db.prem?" on":"")+'" data-p="1"><b>Umowa o pracę</b><small>'+t("ob2_bd")+'</small></button>';
-  if(ob===2)h='<h2>'+t("ob3_t")+'</h2><p>'+t("ob3_p")+'</p><div class="rate"><input id="obr" type="number" inputmode="decimal" step="0.5" placeholder="31" style="width:100%;font-size:24px;height:56px" value="'+(db.rate>0?db.rate:"")+'"><span style="font-size:20px">zł</span></div><button class="p" id="obn">'+t("ob_next")+'</button>';
+  if(ob===2)h='<h2>'+t("ob3_t")+'</h2><p>'+t("ob3_p")+'</p><div class="rate"><input id="obr" type="number" inputmode="decimal" step="0.5" placeholder="31" style="width:100%;font-size:24px;height:56px" value="'+(db.rate>0?db.rate:"")+'"><span style="font-size:20px">zł</span></div><p class="ph">'+t("disc")+'</p><button class="p" id="obn">'+t("ob_next")+'</button>';
   if(ob===3){const x=SH()[0]||DEF_SH[0];
-    h='<h2>'+t("ob4_t")+'</h2><p>'+t("ob4_p")+'</p><div class="row" style="margin:0"><div><label>'+t("lbl_from")+'</label><input id="obf" type="time" value="'+x.s+'"></div><div><label>'+t("lbl_to")+'</label><input id="obt" type="time" value="'+x.e+'"></div></div><div class="rate"><label style="margin:0">'+t("brk")+'</label><input id="obk" type="number" inputmode="numeric" step="5" min="0" value="'+BRK()+'"></div><p id="obh"></p><button class="p" id="obn">'+t("ob_done")+'</button>'}
+    h='<h2>'+t("ob4_t")+'</h2><p>'+t("ob4_p")+'</p><div class="row" style="margin:0"><div><label>'+t("lbl_from")+'</label><input id="obf" type="time" value="'+x.s+'"></div><div><label>'+t("lbl_to")+'</label><input id="obt" type="time" value="'+x.e+'"></div></div><div class="rate"><label style="margin:0">'+t("brk")+'</label><input id="obk" type="number" inputmode="numeric" step="5" min="0" value="'+BRK()+'"></div><p id="obh"></p><p class="ph">'+t("inst")+'</p><button class="p" id="obn">'+t("ob_done")+'</button>'}
   I.innerHTML=top+h+dots;
   $("obs").onclick=onbEnd;
   if(ob)$("obb").onclick=()=>{ob--;onbDraw()};
@@ -781,22 +785,25 @@ $("pdf").onclick=async()=>{
   if(!days.length){msg.textContent=t("pdf_empty");return}
   if(!window.jspdf){msg.textContent=t("pdf_nolib");return}
   msg.textContent=t("pdf_busy");
-  const S=3,cv=document.createElement("canvas");cv.width=595*S;cv.height=842*S;
-  const x=cv.getContext("2d");
-  x.fillStyle="#fff";x.fillRect(0,0,cv.width,cv.height);
+  const S=3,pages=[];let cv,x;
   const F=(sz,b)=>{x.font=(b?"600 ":"400 ")+sz*S+"px -apple-system,Helvetica,Arial,sans-serif"};
   const T=(s,px,py,al)=>{x.textAlign=al||"left";x.fillText(s,px*S,py*S)};
   const LN=(py,col)=>{x.fillStyle=col;x.fillRect(40*S,py*S,515*S,S)};
-  x.fillStyle="#000";F(20,1);T(t("p_title",null,rl),40,60);
-  F(12);x.fillStyle="#444";T(t("p_per",null,rl)+": "+L.mo[m]+" "+y,40,86);
-  const nm=$("rn").value.trim();if(nm)T(t("p_nm",null,rl)+": "+nm,40,104);
-  const y0=140;
-  F(11,1);x.fillStyle="#000";
-  T(t("p_date",null,rl),40,y0);T(t("p_day",null,rl),140,y0);T(t("p_from",null,rl),230,y0);T(t("p_to",null,rl),300,y0);T(t("p_hours",null,rl),555,y0,"right");
-  LN(y0+6,"#999");
-  F(11);let th=0,wk=0,sk=0,skh=0,vc=0,vch=0;
-  days.forEach((d,i)=>{
-    const e=c[d],py=y0+26+i*20;
+  const head=hy=>{F(11,1);x.fillStyle="#000";
+    T(t("p_date",null,rl),40,hy);T(t("p_day",null,rl),140,hy);T(t("p_from",null,rl),230,hy);T(t("p_to",null,rl),300,hy);T(t("p_hours",null,rl),555,hy,"right");
+    LN(hy+6,"#999");F(11);return hy+26};
+  const newPage=(first,bare)=>{cv=document.createElement("canvas");cv.width=595*S;cv.height=842*S;x=cv.getContext("2d");pages.push(cv);
+    x.fillStyle="#fff";x.fillRect(0,0,cv.width,cv.height);
+    if(first){x.fillStyle="#000";F(20,1);T(t("p_title",null,rl),40,60);
+      F(12);x.fillStyle="#444";T(t("p_per",null,rl)+": "+L.mo[m]+" "+y,40,86);
+      const nm=$("rn").value.trim();if(nm)T(t("p_nm",null,rl)+": "+nm,40,104);
+      return head(140)}
+    return bare?60:head(60)};
+  let py=newPage(true);
+  let th=0,wk=0,sk=0,skh=0,vc=0,vch=0;
+  days.forEach(d=>{
+    if(py>790)py=newPage(false);
+    const e=c[d];
     if(e.vac||e.sick){x.fillStyle=e.sick?"#fde2e2":"#dbeafe";x.fillRect(40*S,(py-14)*S,515*S,19*S)}
     x.fillStyle="#000";
     T(pad(d)+"."+pad(m+1)+"."+y,40,py);
@@ -804,15 +811,15 @@ $("pdf").onclick=async()=>{
     if(e.vac){F(11,1);x.fillStyle="#1e40af";T(t("p_vac",null,rl),230,py);F(11);x.fillStyle="#000";T(fmt(e.h,rl),555,py,"right");vc++;vch+=e.h}
     else if(e.sick){F(11,1);x.fillStyle="#b91c1c";T(t("p_sick",null,rl),230,py);F(11);x.fillStyle="#000";T(fmt(e.h,rl),555,py,"right");sk++;skh+=e.h}
     else{T(e.s||"",230,py);T(e.e||"",300,py);T(fmt(e.h,rl),555,py,"right");th+=e.h;wk++}
-    LN(py+6,"#e5e5e5");
+    LN(py+6,"#e5e5e5");py+=20;
   });
-  const fy=y0+26+days.length*20+16;
+  if(py+16+40+(sk?20:0)+(vc?20:0)>800)py=newPage(false,true);
+  const fy=py+16;
   F(12,1);x.fillStyle="#000";T(t("p_wd",null,rl)+": "+wk,40,fy);T(t("p_th",null,rl)+": "+fmt(th,rl),40,fy+20);let ly=fy+40;
   if(sk){T(t("p_skd",null,rl)+": "+sk+" ("+fmt(skh,rl)+" "+t("u",null,rl)+")",40,ly);ly+=20}
   if(vc)T(t("p_vacd",null,rl)+": "+vc+" ("+fmt(vch,rl)+" "+t("u",null,rl)+")",40,ly);
-  const img=cv.toDataURL("image/jpeg",0.92);
   const pdf=new window.jspdf.jsPDF({unit:"pt",format:"a4"});
-  pdf.addImage(img,"JPEG",0,0,595.28,841.89);
+  pages.forEach((p,n)=>{if(n)pdf.addPage();pdf.addImage(p.toDataURL("image/jpeg",0.92),"JPEG",0,0,595.28,841.89)});
   const blob=pdf.output("blob"),fn="hours-"+y+"-"+pad(m+1)+".pdf";
   try{const dls=window.claude&&window.claude.use?await window.claude.use("downloads"):null;
     if(dls){await dls.save({filename:fn,data:blob});msg.textContent="";return}}
@@ -824,6 +831,8 @@ $("pdf").onclick=async()=>{
   msg.textContent="";const l=document.createElement("a");l.href=u;l.target="_blank";l.rel="noopener";l.textContent=t("open_pdf");l.style.color="var(--ac)";msg.append(l);
 };
 $("d").value=now.getDate();syncShift();calc();renderShifts();applyLang();
+try{localStorage.setItem(K+"-probe","1");localStorage.removeItem(K+"-probe")}catch(e){nsv(true)}
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
 if(!db.onb){if(entryCount()||db.rate>0){db.onb=1;save()}else onbStart()}
 if(loadFailed){const b=document.createElement("div");b.className="card";b.style.cssText="color:var(--mut);font-size:14px";b.textContent=t("bad_data");document.body.prepend(b)}
 $("ratehint").onclick=()=>{$("set").open=true;$("rate").focus()};

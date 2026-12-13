@@ -1,7 +1,8 @@
 const t=(k,p,l)=>{const L=I18N[l||ui];let s=L[k];if(s==null)s=I18N.en[k];if(s==null)return k;if(p)for(const q in p)s=s.split("{"+q+"}").join(p[q]);return s};
 const now=new Date();let y=now.getFullYear(),m=now.getMonth();
 const $=i=>document.getElementById(i);
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(db));return true}catch(e){return false}};
+const nsv=v=>{const b=document.getElementById("nosave");if(b)b.hidden=!v};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(db));nsv(false);return true}catch(e){nsv(true);return false}};
 const key=()=>y+"-"+(m+1);
 const cur=()=>db.months[key()]||(db.months[key()]={});
 const pad=n=>String(n).padStart(2,"0");
@@ -12,7 +13,7 @@ function avgRate(){
   for(const k in c){const e=c[k];if(e.off||e.sick||e.vac||!(e.h>0))continue;p+=pay(+k,e);h+=e.h}
   return h>0?p/h:db.rate;
 }
-const PRESETS={typ:{t1:8,p1:50,t2:10,p2:100,we:100,sat:1},kp:{t1:8,p1:50,t2:24,p2:100,we:100,sat:0}};
+const PRESETS={typ:{t1:8,p1:50,t2:10,p2:100,we:100,sat:0},kp:{t1:8,p1:50,t2:24,p2:100,we:100,sat:0}};
 const PR=()=>Object.assign({},PRESETS.typ,db.pr||{});
 const isHol=d=>hols(y).has((m+1)+"-"+d);
 function pay(d,e){
@@ -81,7 +82,8 @@ const nextDay=d=>Math.min(d+1,dim());
 function selectDay(d,load){$("ed").open=true;$("d").value=d;const x=cur()[d];if(load&&x&&!x.off){$("s").value=x.s||"";$("e").value=x.e||"";$("h").value=x.h}render()}
 const err=k=>{const m=$("addmsg");m.textContent=t(k);clearTimeout(err.t);err.t=setTimeout(()=>{m.textContent=""},2500)};
 function commit(o){const d=parseInt($("d").value);if(!(d>=1&&d<=dim())){err("err_day");return}cur()[d]=o;save();selectDay(nextDay(d))}
-function quick(s,e,h){$("s").value=s;$("e").value=e;$("h").value=h;commit({h:h,s:s,e:e})}
+let qt=0;
+function quick(s,e,h){const n=Date.now();if(n-qt<500)return;qt=n;$("s").value=s;$("e").value=e;$("h").value=h;commit({h:h,s:s,e:e})}
 
 $("clr").onclick=()=>{const d=parseInt($("d").value);if(cur()[d]){delete cur()[d];save();render()}};
 $("d").oninput=()=>render();
@@ -216,9 +218,9 @@ function onbDraw(){
   let h="";
   if(ob===0)h='<img src="icon-180.png" alt="" width="72" height="72" style="border-radius:16px;margin-top:16px"><h2 style="margin-top:4px">'+t("ob1_t")+'</h2><p>'+t("ob1_p")+'</p><label style="margin-top:10px">'+t("ob_lang")+'</label><div class="lng">'+["pl","ru","uk","be","en","es"].map(l=>'<button data-l="'+l+'" class="'+(l===ui?"on":"")+'">'+({pl:"Polski",ru:"Русский",uk:"Українська",be:"Беларуская",en:"English",es:"Español"})[l]+'</button>').join("")+'</div><button class="p" id="obn">'+t("ob_next")+'</button>';
   if(ob===1)h='<h2>'+t("ob2_t")+'</h2><button class="opt'+(db.prem?"":" on")+'" data-p="0"><b>Umowa zlecenie</b><small>'+t("ob2_ad")+'</small></button><button class="opt'+(db.prem?" on":"")+'" data-p="1"><b>Umowa o pracę</b><small>'+t("ob2_bd")+'</small></button>';
-  if(ob===2)h='<h2>'+t("ob3_t")+'</h2><p>'+t("ob3_p")+'</p><div class="rate"><input id="obr" type="number" inputmode="decimal" step="0.5" placeholder="31" style="width:100%;font-size:24px;height:56px" value="'+(db.rate>0?db.rate:"")+'"><span style="font-size:20px">zł</span></div><button class="p" id="obn">'+t("ob_next")+'</button>';
+  if(ob===2)h='<h2>'+t("ob3_t")+'</h2><p>'+t("ob3_p")+'</p><div class="rate"><input id="obr" type="number" inputmode="decimal" step="0.5" placeholder="31" style="width:100%;font-size:24px;height:56px" value="'+(db.rate>0?db.rate:"")+'"><span style="font-size:20px">zł</span></div><p class="ph">'+t("disc")+'</p><button class="p" id="obn">'+t("ob_next")+'</button>';
   if(ob===3){const x=SH()[0]||DEF_SH[0];
-    h='<h2>'+t("ob4_t")+'</h2><p>'+t("ob4_p")+'</p><div class="row" style="margin:0"><div><label>'+t("lbl_from")+'</label><input id="obf" type="time" value="'+x.s+'"></div><div><label>'+t("lbl_to")+'</label><input id="obt" type="time" value="'+x.e+'"></div></div><div class="rate"><label style="margin:0">'+t("brk")+'</label><input id="obk" type="number" inputmode="numeric" step="5" min="0" value="'+BRK()+'"></div><p id="obh"></p><button class="p" id="obn">'+t("ob_done")+'</button>'}
+    h='<h2>'+t("ob4_t")+'</h2><p>'+t("ob4_p")+'</p><div class="row" style="margin:0"><div><label>'+t("lbl_from")+'</label><input id="obf" type="time" value="'+x.s+'"></div><div><label>'+t("lbl_to")+'</label><input id="obt" type="time" value="'+x.e+'"></div></div><div class="rate"><label style="margin:0">'+t("brk")+'</label><input id="obk" type="number" inputmode="numeric" step="5" min="0" value="'+BRK()+'"></div><p id="obh"></p><p class="ph">'+t("inst")+'</p><button class="p" id="obn">'+t("ob_done")+'</button>'}
   I.innerHTML=top+h+dots;
   $("obs").onclick=onbEnd;
   if(ob)$("obb").onclick=()=>{ob--;onbDraw()};
@@ -241,22 +243,25 @@ $("pdf").onclick=async()=>{
   if(!days.length){msg.textContent=t("pdf_empty");return}
   if(!window.jspdf){msg.textContent=t("pdf_nolib");return}
   msg.textContent=t("pdf_busy");
-  const S=3,cv=document.createElement("canvas");cv.width=595*S;cv.height=842*S;
-  const x=cv.getContext("2d");
-  x.fillStyle="#fff";x.fillRect(0,0,cv.width,cv.height);
+  const S=3,pages=[];let cv,x;
   const F=(sz,b)=>{x.font=(b?"600 ":"400 ")+sz*S+"px -apple-system,Helvetica,Arial,sans-serif"};
   const T=(s,px,py,al)=>{x.textAlign=al||"left";x.fillText(s,px*S,py*S)};
   const LN=(py,col)=>{x.fillStyle=col;x.fillRect(40*S,py*S,515*S,S)};
-  x.fillStyle="#000";F(20,1);T(t("p_title",null,rl),40,60);
-  F(12);x.fillStyle="#444";T(t("p_per",null,rl)+": "+L.mo[m]+" "+y,40,86);
-  const nm=$("rn").value.trim();if(nm)T(t("p_nm",null,rl)+": "+nm,40,104);
-  const y0=140;
-  F(11,1);x.fillStyle="#000";
-  T(t("p_date",null,rl),40,y0);T(t("p_day",null,rl),140,y0);T(t("p_from",null,rl),230,y0);T(t("p_to",null,rl),300,y0);T(t("p_hours",null,rl),555,y0,"right");
-  LN(y0+6,"#999");
-  F(11);let th=0,wk=0,sk=0,skh=0,vc=0,vch=0;
-  days.forEach((d,i)=>{
-    const e=c[d],py=y0+26+i*20;
+  const head=hy=>{F(11,1);x.fillStyle="#000";
+    T(t("p_date",null,rl),40,hy);T(t("p_day",null,rl),140,hy);T(t("p_from",null,rl),230,hy);T(t("p_to",null,rl),300,hy);T(t("p_hours",null,rl),555,hy,"right");
+    LN(hy+6,"#999");F(11);return hy+26};
+  const newPage=(first,bare)=>{cv=document.createElement("canvas");cv.width=595*S;cv.height=842*S;x=cv.getContext("2d");pages.push(cv);
+    x.fillStyle="#fff";x.fillRect(0,0,cv.width,cv.height);
+    if(first){x.fillStyle="#000";F(20,1);T(t("p_title",null,rl),40,60);
+      F(12);x.fillStyle="#444";T(t("p_per",null,rl)+": "+L.mo[m]+" "+y,40,86);
+      const nm=$("rn").value.trim();if(nm)T(t("p_nm",null,rl)+": "+nm,40,104);
+      return head(140)}
+    return bare?60:head(60)};
+  let py=newPage(true);
+  let th=0,wk=0,sk=0,skh=0,vc=0,vch=0;
+  days.forEach(d=>{
+    if(py>790)py=newPage(false);
+    const e=c[d];
     if(e.vac||e.sick){x.fillStyle=e.sick?"#fde2e2":"#dbeafe";x.fillRect(40*S,(py-14)*S,515*S,19*S)}
     x.fillStyle="#000";
     T(pad(d)+"."+pad(m+1)+"."+y,40,py);
@@ -264,15 +269,15 @@ $("pdf").onclick=async()=>{
     if(e.vac){F(11,1);x.fillStyle="#1e40af";T(t("p_vac",null,rl),230,py);F(11);x.fillStyle="#000";T(fmt(e.h,rl),555,py,"right");vc++;vch+=e.h}
     else if(e.sick){F(11,1);x.fillStyle="#b91c1c";T(t("p_sick",null,rl),230,py);F(11);x.fillStyle="#000";T(fmt(e.h,rl),555,py,"right");sk++;skh+=e.h}
     else{T(e.s||"",230,py);T(e.e||"",300,py);T(fmt(e.h,rl),555,py,"right");th+=e.h;wk++}
-    LN(py+6,"#e5e5e5");
+    LN(py+6,"#e5e5e5");py+=20;
   });
-  const fy=y0+26+days.length*20+16;
+  if(py+16+40+(sk?20:0)+(vc?20:0)>800)py=newPage(false,true);
+  const fy=py+16;
   F(12,1);x.fillStyle="#000";T(t("p_wd",null,rl)+": "+wk,40,fy);T(t("p_th",null,rl)+": "+fmt(th,rl),40,fy+20);let ly=fy+40;
   if(sk){T(t("p_skd",null,rl)+": "+sk+" ("+fmt(skh,rl)+" "+t("u",null,rl)+")",40,ly);ly+=20}
   if(vc)T(t("p_vacd",null,rl)+": "+vc+" ("+fmt(vch,rl)+" "+t("u",null,rl)+")",40,ly);
-  const img=cv.toDataURL("image/jpeg",0.92);
   const pdf=new window.jspdf.jsPDF({unit:"pt",format:"a4"});
-  pdf.addImage(img,"JPEG",0,0,595.28,841.89);
+  pages.forEach((p,n)=>{if(n)pdf.addPage();pdf.addImage(p.toDataURL("image/jpeg",0.92),"JPEG",0,0,595.28,841.89)});
   const blob=pdf.output("blob"),fn="hours-"+y+"-"+pad(m+1)+".pdf";
   try{const dls=window.claude&&window.claude.use?await window.claude.use("downloads"):null;
     if(dls){await dls.save({filename:fn,data:blob});msg.textContent="";return}}
@@ -284,6 +289,8 @@ $("pdf").onclick=async()=>{
   msg.textContent="";const l=document.createElement("a");l.href=u;l.target="_blank";l.rel="noopener";l.textContent=t("open_pdf");l.style.color="var(--ac)";msg.append(l);
 };
 $("d").value=now.getDate();syncShift();calc();renderShifts();applyLang();
+try{localStorage.setItem(K+"-probe","1");localStorage.removeItem(K+"-probe")}catch(e){nsv(true)}
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
 if(!db.onb){if(entryCount()||db.rate>0){db.onb=1;save()}else onbStart()}
 if(loadFailed){const b=document.createElement("div");b.className="card";b.style.cssText="color:var(--mut);font-size:14px";b.textContent=t("bad_data");document.body.prepend(b)}
 $("ratehint").onclick=()=>{$("set").open=true;$("rate").focus()};
