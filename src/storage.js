@@ -38,6 +38,7 @@ function sanitize(raw){
   if(typeof raw.lang==="string"&&Object.hasOwn(I18N,raw.lang))db.lang=raw.lang;
   if(typeof raw.name==="string")db.name=raw.name.slice(0,100);
   if("prem"in raw)db.prem=flag(raw.prem);
+  if("ot"in raw)db.ot=flag(raw.ot);
   if("hide"in raw)db.hide=flag(raw.hide);
   if("onb"in raw)db.onb=flag(raw.onb);
   if(num(raw.sp,0,100))db.sp=raw.sp;

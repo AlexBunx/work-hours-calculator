@@ -17,9 +17,9 @@ const PR=()=>Object.assign({},PRESETS.typ,db.pr||{});
 const isHol=d=>hols(y).has((m+1)+"-"+d);
 function pay(d,e){
   const h=e.h;if(e.off||!(h>0))return 0;
-  const r=db.rate;if(e.sick)return h*avgRate()*(db.sp==null?80:db.sp)/100;if(e.vac)return db.prem?h*avgRate():0;if(!db.prem)return h*r;
+  const r=db.rate;if(e.sick)return h*avgRate()*(db.sp==null?80:db.sp)/100;if(e.vac)return db.prem?h*avgRate():0;if(!db.prem&&!db.ot)return h*r;
   const P=PR(),w=new Date(y,m,d).getDay();
-  if(w===0||isHol(d)||(P.sat&&w===6))return h*r*(1+P.we/100);
+  if(db.prem&&(w===0||isHol(d)||(P.sat&&w===6)))return h*r*(1+P.we/100);
   const t1=Math.max(0,P.t1),t2=Math.max(t1,P.t2);
   return Math.min(h,t1)*r+Math.min(Math.max(h-t1,0),t2-t1)*r*(1+P.p1/100)+Math.max(h-t2,0)*r*(1+P.p2/100);
 }
@@ -31,7 +31,7 @@ function render(){
   applyHide();
   $("mt").textContent=I18N[ui].mo[m]+" "+y;
   $("rate").value=db.rate;
-  $("prem").checked=!!db.prem;
+  $("prem").checked=!!db.prem;$("ot").checked=!!db.ot;$("otbox").hidden=!!db.prem;
   renderPrem();
   if(document.activeElement!==$("sp"))$("sp").value=db.sp==null?80:db.sp;  const c=cur(),days=Object.keys(c).map(Number).sort((a,b)=>a-b),u=t("u");
   let th=0,sh=0,sn=0,spay=0,vh=0,vn=0,vpay=0;
@@ -47,7 +47,7 @@ function render(){
   $("sk").textContent=[sn?t("sick_line",{n:sn,h:fmt(sh),p:fmt(spay)}):"",vn?t("vac_line",{n:vn,h:fmt(vh),p:fmt(vpay)}):"",cmp].filter(Boolean).join("\n");
   if(document.activeElement!==$("brk"))$("brk").value=BRK();
   renderYear();renderBkr();
-  $("premhint").textContent=db.prem?t("premOn",{x:fmt(tp-spay-vpay-th*db.rate)}):t("premOff");
+  $("premhint").textContent=db.prem?t("premOn",{x:fmt(tp-spay-vpay-th*db.rate)}):db.ot?t("otOn",{x:fmt(tp-spay-th*db.rate)}):t("premOff");
   drawCal(c);
   const L=$("list");$("lsum").textContent=t("list_t")+" ("+days.length+")";
   if(!days.length){L.innerHTML='<div class="empty">'+t("empty")+'</div>';return}
@@ -104,7 +104,7 @@ function drawCal(c){
   $("sel").textContent=sel>=1&&sel<=n?dl(sel):"";
   $("clr").parentNode.style.display=c[sel]?"":"none";
   renderChips();
-  $("setv").textContent=fmt(db.rate)+" zł/"+u+" · "+(db.prem?"umowa o pracę":"umowa zlecenie");
+  $("setv").textContent=fmt(db.rate)+" zł/"+u+" · "+(db.prem?"umowa o pracę":"umowa zlecenie"+(db.ot?" + nadg.":""));
 }
 let tx=null;const cc=$("calcard");
 cc.addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
@@ -112,6 +112,7 @@ cc.addEventListener("touchend",e=>{if(tx==null)return;const dx=e.changedTouches[
 $("add").onclick=()=>{const h=parseFloat($("h").value);if(!(h>0&&h<=24)){err("err_hours");$("h").setAttribute("aria-invalid","true");return}$("h").removeAttribute("aria-invalid");commit({h:h,s:$("s").value,e:$("e").value})};
 $("off").onclick=()=>commit({h:0,s:"",e:"",off:1});
 $("prem").onchange=()=>{db.prem=$("prem").checked;save();render()};
+$("ot").onchange=()=>{db.ot=$("ot").checked?1:0;if(db.ot&&!db.pr){db.prp="typ";db.pr=Object.assign({},PRESETS.typ)}save();render()};
 $("sick").onclick=()=>commit({h:parseFloat($("h").value)||8,s:"",e:"",sick:1});
 $("sp").oninput=()=>{const v=parseFloat($("sp").value);if(v>=0){db.sp=v;save();render()}};
 $("vac").onclick=()=>commit({h:parseFloat($("h").value)||8,s:"",e:"",vac:1});$("rate").oninput=()=>{const v=parseFloat($("rate").value);if(v>=0){db.rate=v;save();render();}};
@@ -149,7 +150,7 @@ function renderShifts(){
 $("shadd").onclick=()=>{const S=SH().slice();if(S.length>=4)return;S.push({s:"08:00",e:"16:00"});db.shifts=S;save();renderShifts();renderChips()};
 const PF=["t1","p1","t2","p2","we"];
 function renderPrem(){
-  $("prbox").hidden=!db.prem;const P=PR();
+  $("prbox").hidden=!(db.prem||db.ot);$("wbox").hidden=!db.prem;const P=PR();
   $("prs").value=db.prp||"typ";
   PF.forEach(k=>{const el=$("p"+k);if(document.activeElement!==el)el.value=(k==="t2"&&P.t2>=24)?"":P[k]});
   $("psat").checked=!!P.sat;

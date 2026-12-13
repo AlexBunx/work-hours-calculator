@@ -52,6 +52,7 @@
   <summary><span data-i="settings"></span> · <span id="setv"></span></summary>
   <div class="rate" style="margin-top:12px"><label style="margin:0" data-i="rate" for="rate"></label><input id="rate" type="number" inputmode="decimal" step="0.5"></div>
   <label class="tg"><input id="prem" type="checkbox"><span data-i="prem"></span></label>
+  <label class="tg" id="otbox"><input id="ot" type="checkbox"><span data-i="ot"></span></label>
   <div id="prbox" style="margin-top:12px">
     <label data-i="pr_preset"></label>
     <select id="prs"><option value="typ" data-i="pr_typ"></option><option value="kp" data-i="pr_kp"></option><option value="own" data-i="pr_own"></option></select>
@@ -61,8 +62,8 @@
       <div><label data-i="pr_t2" for="pt2"></label><input id="pt2" type="number" inputmode="decimal" step="0.5"></div>
       <div><label data-i="pr_p2" for="pp2"></label><input id="pp2" type="number" inputmode="decimal" step="5"></div>
     </div>
-    <div class="rate"><label style="margin:0" data-i="pr_we" for="pwe"></label><input id="pwe" type="number" inputmode="decimal" step="5"></div>
-    <label class="tg"><input id="psat" type="checkbox"><span data-i="pr_sat"></span></label>
+    <div id="wbox"><div class="rate"><label style="margin:0" data-i="pr_we" for="pwe"></label><input id="pwe" type="number" inputmode="decimal" step="5"></div>
+    <label class="tg"><input id="psat" type="checkbox"><span data-i="pr_sat"></span></label></div>
   </div>
   <div class="ph" id="premhint"></div>
   <div class="rate" style="margin-top:12px"><label style="margin:0" data-i="sp" for="sp"></label><input id="sp" type="number" inputmode="decimal" step="1"></div>

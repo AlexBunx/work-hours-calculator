@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Часы</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-yz0pEy7Y7vEH0G5DUhQ7B1iQvt/dalGZH/jKL55x61I='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1sSQQb38a1dHXjObIxqIgdqzcRhzRlLJ71zdFQdNZAo='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <style>
 :root{--bg:#000;--card:#1c1c1e;--tx:#fff;--mut:#8e8e93;--ac:#d8b13c;--acx:#000;--ln:#2c2c2e;--rd:#ff453a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
 @media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f2f2f7;--card:#fff;--tx:#000;--mut:#6c6c70;--ac:#8a6a0a;--acx:#fff;--ln:#e5e5ea;color-scheme:light}}
@@ -165,6 +165,7 @@ button:active{transform:scale(.97)}
   <summary><span data-i="settings"></span> · <span id="setv"></span></summary>
   <div class="rate" style="margin-top:12px"><label style="margin:0" data-i="rate" for="rate"></label><input id="rate" type="number" inputmode="decimal" step="0.5"></div>
   <label class="tg"><input id="prem" type="checkbox"><span data-i="prem"></span></label>
+  <label class="tg" id="otbox"><input id="ot" type="checkbox"><span data-i="ot"></span></label>
   <div id="prbox" style="margin-top:12px">
     <label data-i="pr_preset"></label>
     <select id="prs"><option value="typ" data-i="pr_typ"></option><option value="kp" data-i="pr_kp"></option><option value="own" data-i="pr_own"></option></select>
@@ -174,8 +175,8 @@ button:active{transform:scale(.97)}
       <div><label data-i="pr_t2" for="pt2"></label><input id="pt2" type="number" inputmode="decimal" step="0.5"></div>
       <div><label data-i="pr_p2" for="pp2"></label><input id="pp2" type="number" inputmode="decimal" step="5"></div>
     </div>
-    <div class="rate"><label style="margin:0" data-i="pr_we" for="pwe"></label><input id="pwe" type="number" inputmode="decimal" step="5"></div>
-    <label class="tg"><input id="psat" type="checkbox"><span data-i="pr_sat"></span></label>
+    <div id="wbox"><div class="rate"><label style="margin:0" data-i="pr_we" for="pwe"></label><input id="pwe" type="number" inputmode="decimal" step="5"></div>
+    <label class="tg"><input id="psat" type="checkbox"><span data-i="pr_sat"></span></label></div>
   </div>
   <div class="ph" id="premhint"></div>
   <div class="rate" style="margin-top:12px"><label style="margin:0" data-i="sp" for="sp"></label><input id="sp" type="number" inputmode="decimal" step="1"></div>
@@ -240,6 +241,7 @@ ru:{
  bk_t:"Резервная копия",bk_save:"Сохранить в файл",bk_load:"Восстановить",bk_ok:"Данные восстановлены",bk_bad:"Этот файл не похож на копию данных",
  bk_confirm:"Заменить все текущие записи данными из файла?",bk_hint:"Записи хранятся только на этом устройстве. Сохраняйте копию раз в месяц.",
  premOff:"Выключено: все часы по одной ставке, отпуск не оплачивается (umowa zlecenie).",
+ ot:"Umowa zlecenie: надбавки за переработку",otOn:"Надбавки за сверхурочные (без воскресных и отпуска). За месяц: +{x} zł",
  lbl_day:"День",lbl_hours:"Часов",lbl_from:"С",lbl_to:"До",
  vac:"Отпуск",li_vac:"отпуск",p_vac:"отпуск",p_vacd:"Дней отпуска",vac_line:"Дней отпуска: {n} ({h} ч), оплата {p} zł",
  add:"Добавить / обновить",off:"Выходной",sick:"Больничный",empty:"Пока нет записей",list_t:"Записи за месяц",ed_t:"Запись дня",cal_t:"Календарь",
@@ -282,6 +284,7 @@ pl:{
  bk_t:"Kopia zapasowa",bk_save:"Zapisz do pliku",bk_load:"Przywróć",bk_ok:"Dane przywrócone",bk_bad:"Ten plik nie wygląda na kopię danych",
  bk_confirm:"Zastąpić wszystkie obecne wpisy danymi z pliku?",bk_hint:"Wpisy są zapisane tylko na tym urządzeniu. Zapisuj kopię raz w miesiącu.",
  premOff:"Wyłączone: wszystkie godziny po jednej stawce, urlop nieopłacany (umowa zlecenie).",
+ ot:"Umowa zlecenie: dodatki za nadgodziny",otOn:"Dodatki za nadgodziny (bez niedziel i urlopu). W miesiącu: +{x} zł",
  lbl_day:"Dzień",lbl_hours:"Godziny",lbl_from:"Od",lbl_to:"Do",
  vac:"Urlop",li_vac:"urlop",p_vac:"urlop",p_vacd:"Dni urlopu",vac_line:"Dni urlopu: {n} ({h} godz.), wypłata {p} zł",
  add:"Dodaj / zaktualizuj",off:"Dzień wolny",sick:"Chorobowe",empty:"Brak wpisów",list_t:"Wpisy w miesiącu",ed_t:"Wpis dnia",cal_t:"Kalendarz",
@@ -324,6 +327,7 @@ en:{
  bk_t:"Backup",bk_save:"Save to file",bk_load:"Restore",bk_ok:"Data restored",bk_bad:"This file doesn't look like a backup",
  bk_confirm:"Replace all current entries with the data from the file?",bk_hint:"Entries are stored only on this device. Save a backup once a month.",
  premOff:"Off: all hours at one rate, vacation is unpaid (umowa zlecenie).",
+ ot:"Umowa zlecenie: overtime premiums",otOn:"Overtime premiums only (no Sunday/holiday pay or paid vacation). This month: +{x} zł",
  lbl_day:"Day",lbl_hours:"Hours",lbl_from:"From",lbl_to:"To",
  vac:"Vacation",li_vac:"vacation",p_vac:"vacation",p_vacd:"Vacation days",vac_line:"Vacation days: {n} ({h} h), pay {p} zł",
  add:"Add / update",off:"Day off",sick:"Sick leave",empty:"No entries yet",list_t:"Entries this month",ed_t:"Day entry",cal_t:"Calendar",
@@ -366,6 +370,7 @@ uk:{
  bk_t:"Резервна копія",bk_save:"Зберегти у файл",bk_load:"Відновити",bk_ok:"Дані відновлено",bk_bad:"Цей файл не схожий на копію даних",
  bk_confirm:"Замінити всі поточні записи даними з файлу?",bk_hint:"Записи зберігаються лише на цьому пристрої. Зберігайте копію раз на місяць.",
  premOff:"Вимкнено: усі години за однією ставкою, відпустка не оплачується (umowa zlecenie).",
+ ot:"Umowa zlecenie: надбавки за понаднормові",otOn:"Надбавки за понаднормові (без недільних і відпустки). За місяць: +{x} zł",
  lbl_day:"День",lbl_hours:"Годин",lbl_from:"З",lbl_to:"До",
  vac:"Відпустка",li_vac:"відпустка",p_vac:"відпустка",p_vacd:"Днів відпустки",vac_line:"Днів відпустки: {n} ({h} год), оплата {p} zł",
  add:"Додати / оновити",off:"Вихідний",sick:"Лікарняний",empty:"Поки немає записів",list_t:"Записи за місяць",ed_t:"Запис дня",cal_t:"Календар",
@@ -404,6 +409,7 @@ be:{
  bk_t:"Рэзервовая копія",bk_save:"Захаваць у файл",bk_load:"Аднавіць",bk_ok:"Даныя адноўлены",bk_bad:"Гэты файл не падобны на копію даных",
  bk_confirm:"Замяніць усе бягучыя запісы данымі з файла?",bk_hint:"Запісы захоўваюцца толькі на гэтай прыладзе. Захоўвайце копію раз на месяц.",
  premOff:"Выключана: усе гадзіны па адной стаўцы, адпачынак не аплачваецца (umowa zlecenie).",
+ ot:"Umowa zlecenie: надбаўкі за звышурочныя",otOn:"Надбаўкі за звышурочныя (без нядзельных і адпачынку). За месяц: +{x} zł",
  lbl_day:"Дзень",lbl_hours:"Гадзін",lbl_from:"З",lbl_to:"Да",
  vac:"Адпачынак",li_vac:"адпачынак",p_vac:"адпачынак",p_vacd:"Дзён адпачынку",vac_line:"Дзён адпачынку: {n} ({h} гадз), аплата {p} zł",
  add:"Дадаць / абнавіць",off:"Выхадны",sick:"Бальнічны",empty:"Пакуль няма запісаў",list_t:"Запісы за месяц",ed_t:"Запіс дня",cal_t:"Каляндар",
@@ -442,6 +448,7 @@ es:{
  bk_t:"Copia de seguridad",bk_save:"Guardar en archivo",bk_load:"Restaurar",bk_ok:"Datos restaurados",bk_bad:"Este archivo no parece una copia de seguridad",
  bk_confirm:"¿Sustituir todos los registros actuales por los datos del archivo?",bk_hint:"Los registros se guardan solo en este dispositivo. Guarda una copia una vez al mes.",
  premOff:"Desactivado: todas las horas a la misma tarifa, vacaciones sin pagar (umowa zlecenie).",
+ ot:"Umowa zlecenie: pluses por horas extra",otOn:"Pluses solo por horas extra (sin domingos ni vacaciones). Pluses del mes: +{x} zł",
  lbl_day:"Día",lbl_hours:"Horas",lbl_from:"Desde",lbl_to:"Hasta",
  vac:"Vacaciones",li_vac:"vacaciones",p_vac:"vacaciones",p_vacd:"Días de vacaciones",vac_line:"Días de vacaciones: {n} ({h} h), pago {p} zł",
  add:"Añadir / actualizar",off:"Día libre",sick:"Baja",empty:"Aún no hay registros",list_t:"Registros del mes",ed_t:"Registro del día",cal_t:"Calendario",
@@ -505,6 +512,7 @@ function sanitize(raw){
   if(typeof raw.lang==="string"&&Object.hasOwn(I18N,raw.lang))db.lang=raw.lang;
   if(typeof raw.name==="string")db.name=raw.name.slice(0,100);
   if("prem"in raw)db.prem=flag(raw.prem);
+  if("ot"in raw)db.ot=flag(raw.ot);
   if("hide"in raw)db.hide=flag(raw.hide);
   if("onb"in raw)db.onb=flag(raw.onb);
   if(num(raw.sp,0,100))db.sp=raw.sp;
@@ -549,9 +557,9 @@ const PR=()=>Object.assign({},PRESETS.typ,db.pr||{});
 const isHol=d=>hols(y).has((m+1)+"-"+d);
 function pay(d,e){
   const h=e.h;if(e.off||!(h>0))return 0;
-  const r=db.rate;if(e.sick)return h*avgRate()*(db.sp==null?80:db.sp)/100;if(e.vac)return db.prem?h*avgRate():0;if(!db.prem)return h*r;
+  const r=db.rate;if(e.sick)return h*avgRate()*(db.sp==null?80:db.sp)/100;if(e.vac)return db.prem?h*avgRate():0;if(!db.prem&&!db.ot)return h*r;
   const P=PR(),w=new Date(y,m,d).getDay();
-  if(w===0||isHol(d)||(P.sat&&w===6))return h*r*(1+P.we/100);
+  if(db.prem&&(w===0||isHol(d)||(P.sat&&w===6)))return h*r*(1+P.we/100);
   const t1=Math.max(0,P.t1),t2=Math.max(t1,P.t2);
   return Math.min(h,t1)*r+Math.min(Math.max(h-t1,0),t2-t1)*r*(1+P.p1/100)+Math.max(h-t2,0)*r*(1+P.p2/100);
 }
@@ -563,7 +571,7 @@ function render(){
   applyHide();
   $("mt").textContent=I18N[ui].mo[m]+" "+y;
   $("rate").value=db.rate;
-  $("prem").checked=!!db.prem;
+  $("prem").checked=!!db.prem;$("ot").checked=!!db.ot;$("otbox").hidden=!!db.prem;
   renderPrem();
   if(document.activeElement!==$("sp"))$("sp").value=db.sp==null?80:db.sp;  const c=cur(),days=Object.keys(c).map(Number).sort((a,b)=>a-b),u=t("u");
   let th=0,sh=0,sn=0,spay=0,vh=0,vn=0,vpay=0;
@@ -579,7 +587,7 @@ function render(){
   $("sk").textContent=[sn?t("sick_line",{n:sn,h:fmt(sh),p:fmt(spay)}):"",vn?t("vac_line",{n:vn,h:fmt(vh),p:fmt(vpay)}):"",cmp].filter(Boolean).join("\n");
   if(document.activeElement!==$("brk"))$("brk").value=BRK();
   renderYear();renderBkr();
-  $("premhint").textContent=db.prem?t("premOn",{x:fmt(tp-spay-vpay-th*db.rate)}):t("premOff");
+  $("premhint").textContent=db.prem?t("premOn",{x:fmt(tp-spay-vpay-th*db.rate)}):db.ot?t("otOn",{x:fmt(tp-spay-th*db.rate)}):t("premOff");
   drawCal(c);
   const L=$("list");$("lsum").textContent=t("list_t")+" ("+days.length+")";
   if(!days.length){L.innerHTML='<div class="empty">'+t("empty")+'</div>';return}
@@ -636,7 +644,7 @@ function drawCal(c){
   $("sel").textContent=sel>=1&&sel<=n?dl(sel):"";
   $("clr").parentNode.style.display=c[sel]?"":"none";
   renderChips();
-  $("setv").textContent=fmt(db.rate)+" zł/"+u+" · "+(db.prem?"umowa o pracę":"umowa zlecenie");
+  $("setv").textContent=fmt(db.rate)+" zł/"+u+" · "+(db.prem?"umowa o pracę":"umowa zlecenie"+(db.ot?" + nadg.":""));
 }
 let tx=null;const cc=$("calcard");
 cc.addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
@@ -644,6 +652,7 @@ cc.addEventListener("touchend",e=>{if(tx==null)return;const dx=e.changedTouches[
 $("add").onclick=()=>{const h=parseFloat($("h").value);if(!(h>0&&h<=24)){err("err_hours");$("h").setAttribute("aria-invalid","true");return}$("h").removeAttribute("aria-invalid");commit({h:h,s:$("s").value,e:$("e").value})};
 $("off").onclick=()=>commit({h:0,s:"",e:"",off:1});
 $("prem").onchange=()=>{db.prem=$("prem").checked;save();render()};
+$("ot").onchange=()=>{db.ot=$("ot").checked?1:0;if(db.ot&&!db.pr){db.prp="typ";db.pr=Object.assign({},PRESETS.typ)}save();render()};
 $("sick").onclick=()=>commit({h:parseFloat($("h").value)||8,s:"",e:"",sick:1});
 $("sp").oninput=()=>{const v=parseFloat($("sp").value);if(v>=0){db.sp=v;save();render()}};
 $("vac").onclick=()=>commit({h:parseFloat($("h").value)||8,s:"",e:"",vac:1});$("rate").oninput=()=>{const v=parseFloat($("rate").value);if(v>=0){db.rate=v;save();render();}};
@@ -681,7 +690,7 @@ function renderShifts(){
 $("shadd").onclick=()=>{const S=SH().slice();if(S.length>=4)return;S.push({s:"08:00",e:"16:00"});db.shifts=S;save();renderShifts();renderChips()};
 const PF=["t1","p1","t2","p2","we"];
 function renderPrem(){
-  $("prbox").hidden=!db.prem;const P=PR();
+  $("prbox").hidden=!(db.prem||db.ot);$("wbox").hidden=!db.prem;const P=PR();
   $("prs").value=db.prp||"typ";
   PF.forEach(k=>{const el=$("p"+k);if(document.activeElement!==el)el.value=(k==="t2"&&P.t2>=24)?"":P[k]});
   $("psat").checked=!!P.sat;
