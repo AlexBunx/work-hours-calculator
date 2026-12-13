@@ -88,3 +88,7 @@ Znalazłeś błąd albo masz pomysł? Wypełnij [formularz](https://docs.google.
 - `node build.js` собирает публичную версию (`hours-demo-v1`), `node build.js --personal` личную (`hours-v1`).
 - `npm test` юнит-тесты, `npm run test:e2e` проверки в Chromium (нужен Playwright). CI запускает всё это на каждый push.
 - jsPDF 4.2.1 лежит в `vendor/`, стороннего кода из сети страница не грузит.
+
+---
+
+© 2026 AlexBunx. Все права защищены: использовать можно лично, копировать, публиковать и продавать нельзя. См. файл LICENSE.

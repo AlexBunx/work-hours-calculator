@@ -1,0 +1,17 @@
+Copyright (c) 2026 AlexBunx. All rights reserved.
+
+Source-available license. This is NOT an open-source license.
+
+You MAY:
+- use the calculator (https://alexbunx.github.io/work-hours-calculator) for personal, non-commercial purposes;
+- read the source code, run it locally, and report issues or suggest fixes.
+
+You MAY NOT, without prior written permission from the copyright holder:
+- copy, fork for republication, redistribute, host, or publish this software or substantial parts of it, in source or modified form;
+- sell, sublicense, or use it in any commercial product or service;
+- use the code, text, translations, design, or name to train, fine-tune, or prompt machine-learning or AI systems in order to reproduce or imitate this product;
+- remove or alter this notice or the author's attribution.
+
+The vendored library in vendor/ (jsPDF) is distributed under its own license, see vendor/jspdf.LICENSE.txt.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. The author is not liable for any damages arising from its use. Calculations are informational and are not legal, tax, or payroll advice.
