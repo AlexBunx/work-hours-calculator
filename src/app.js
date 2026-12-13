@@ -283,16 +283,16 @@ $("pdf").onclick=async()=>{
     x.fillStyle="#000";
     T(pad(d)+"."+pad(m+1)+"."+y,40,py);
     T(L.wdn[new Date(y,m,d).getDay()],140,py);
-    if(e.vac){F(11,1);x.fillStyle="#1e40af";T(t("p_vac",null,rl),230,py);F(11);x.fillStyle="#000";T(fmt(e.h,rl),555,py,"right");vc++;vch+=e.h}
-    else if(e.sick){F(11,1);x.fillStyle="#b91c1c";T(t("p_sick",null,rl),230,py);F(11);x.fillStyle="#000";T(fmt(e.h,rl),555,py,"right");sk++;skh+=e.h}
+    if(e.vac){F(11,1);x.fillStyle="#1e40af";T(t("p_vac",null,rl),230,py);F(11);x.fillStyle="#000";vc++;vch+=e.h}
+    else if(e.sick){F(11,1);x.fillStyle="#b91c1c";T(t("p_sick",null,rl),230,py);F(11);x.fillStyle="#000";sk++;skh+=e.h}
     else{T(e.s||"",230,py);T(e.e||"",300,py);T(fmt(e.h,rl),555,py,"right");th+=e.h;wk++}
     LN(py+6,"#e5e5e5");py+=20;
   });
   if(py+need>800)py=newPage(false,true);
   const fy=py+16;
   F(12,1);x.fillStyle="#000";T(t("p_wd",null,rl)+": "+wk,40,fy);T(t("p_th",null,rl)+": "+fmt(th,rl),40,fy+20);let ly=fy+40;
-  if(sk){T(t("p_skd",null,rl)+": "+sk+" ("+fmt(skh,rl)+" "+t("u",null,rl)+")",40,ly);ly+=20}
-  if(vc)T(t("p_vacd",null,rl)+": "+vc+" ("+fmt(vch,rl)+" "+t("u",null,rl)+")",40,ly);
+  if(sk){T(t("p_skd",null,rl)+": "+sk,40,ly);ly+=20}
+  if(vc)T(t("p_vacd",null,rl)+": "+vc,40,ly);
   const pdf=new window.jspdf.jsPDF({unit:"pt",format:"a4"});
   pages.forEach((p,n)=>{if(n)pdf.addPage();pdf.addImage(p.toDataURL("image/jpeg",0.92),"JPEG",0,0,595.28,841.89)});
   const blob=pdf.output("blob"),fn="hours-"+y+"-"+pad(m+1)+".pdf";
