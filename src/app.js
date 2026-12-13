@@ -89,7 +89,7 @@ const dim=()=>new Date(y,m+1,0).getDate();
 const nextDay=d=>Math.min(d+1,dim());
 function selectDay(d,load){$("ed").open=true;$("d").value=d;const x=cur()[d];if(load&&x&&!x.off){$("s").value=x.s||"";$("e").value=x.e||"";$("h").value=x.h}render()}
 const err=k=>{const m=$("addmsg");m.textContent=t(k);clearTimeout(err.t);err.t=setTimeout(()=>{m.textContent=""},2500)};
-function commit(o){const d=parseInt($("d").value);if(!(d>=1&&d<=dim())){err("err_day");return}cur()[d]=o;save();selectDay(nextDay(d))}
+function commit(o){const d=parseInt($("d").value);if(!(d>=1&&d<=dim())){err("err_day");return}cur()[d]=o;save();selectDay(nextDay(d));syncShift()}
 let qt=0;
 function quick(s,e,h){const n=Date.now();if(n-qt<500)return;qt=n;$("s").value=s;$("e").value=e;$("h").value=h;commit({h:h,s:s,e:e})}
 

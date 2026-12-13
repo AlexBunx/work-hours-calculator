@@ -5,7 +5,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Часы</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-gJsGGVFYMRJHycn8Q+u8Z5+xfwAzqRyyvpLhmEmiUUM='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-N9AOvuRqLCIxijFTBhELHCUA+Mc6BS8wIVDP795xmQw='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <style>
 :root{--bg:#000;--card:#1c1c1e;--tx:#fff;--mut:#8e8e93;--ac:#d8b13c;--acx:#000;--ln:#2c2c2e;--rd:#ff453a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
 @media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f2f2f7;--card:#fff;--tx:#000;--mut:#6c6c70;--ac:#8a6a0a;--acx:#fff;--ln:#e5e5ea;color-scheme:light}}
@@ -636,7 +636,7 @@ const dim=()=>new Date(y,m+1,0).getDate();
 const nextDay=d=>Math.min(d+1,dim());
 function selectDay(d,load){$("ed").open=true;$("d").value=d;const x=cur()[d];if(load&&x&&!x.off){$("s").value=x.s||"";$("e").value=x.e||"";$("h").value=x.h}render()}
 const err=k=>{const m=$("addmsg");m.textContent=t(k);clearTimeout(err.t);err.t=setTimeout(()=>{m.textContent=""},2500)};
-function commit(o){const d=parseInt($("d").value);if(!(d>=1&&d<=dim())){err("err_day");return}cur()[d]=o;save();selectDay(nextDay(d))}
+function commit(o){const d=parseInt($("d").value);if(!(d>=1&&d<=dim())){err("err_day");return}cur()[d]=o;save();selectDay(nextDay(d));syncShift()}
 let qt=0;
 function quick(s,e,h){const n=Date.now();if(n-qt<500)return;qt=n;$("s").value=s;$("e").value=e;$("h").value=h;commit({h:h,s:s,e:e})}
 
