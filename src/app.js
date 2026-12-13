@@ -26,6 +26,7 @@ function pay(d,e){
   const t1=Math.max(0,P.t1),t2=Math.max(t1,P.t2);
   return Math.min(h,t1)*r+Math.min(Math.max(h-t1,0),t2-t1)*r*(1+P.p1/100)+Math.max(h-t2,0)*r*(1+P.p2/100);
 }
+let tUser=false; // true, если «С/До» заданы пользователем, а не подставлены из смены по умолчанию
 const BRK=()=>Math.max(0,+db.brk||0);
 const durH=(s,e)=>durMin(s,e,BRK())/60;
 function calc(){const s=$("s").value,e=$("e").value;if(s&&e)$("h").value=durH(s,e)}
@@ -84,10 +85,10 @@ function applyLang(){
 }
 const flash=(id,k)=>{$(id).textContent=t(k);setTimeout(()=>{$(id).textContent=t($(id).dataset.i)},1800)};
 document.querySelectorAll("#lang button").forEach(b=>{b.onclick=()=>{ui=b.dataset.l;db.ui=ui;save();applyLang()}});
-$("s").oninput=calc;$("e").oninput=calc;
+$("s").oninput=()=>{tUser=true;calc()};$("e").oninput=()=>{tUser=true;calc()};
 const dim=()=>new Date(y,m+1,0).getDate();
 const nextDay=d=>Math.min(d+1,dim());
-function selectDay(d,load){$("ed").open=true;$("d").value=d;const x=cur()[d];if(load&&x&&!x.off){$("s").value=x.s||"";$("e").value=x.e||"";$("h").value=x.h}render()}
+function selectDay(d,load){$("ed").open=true;$("d").value=d;const x=cur()[d];if(load&&x&&!x.off){$("s").value=x.s||"";$("e").value=x.e||"";$("h").value=x.h;tUser=!!(x.s&&x.e)}render()}
 const err=k=>{const m=$("addmsg");m.textContent=t(k);clearTimeout(err.t);err.t=setTimeout(()=>{m.textContent=""},2500)};
 function commit(o){const d=parseInt($("d").value);if(!(d>=1&&d<=dim())){err("err_day");return}cur()[d]=o;save();selectDay(nextDay(d));syncShift()}
 let qt=0;
@@ -120,9 +121,9 @@ let tx=null;const cc=$("calcard");
 cc.addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
 cc.addEventListener("touchend",e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>70)(dx<0?$("next"):$("prev")).click()},{passive:true});
 const hv=()=>{const v=parseFloat($("h").value);return v>0&&v<=24?v:8};
-$("add").onclick=()=>{const h=parseFloat($("h").value);if(!(h>0&&h<=24)){err("err_hours");$("h").setAttribute("aria-invalid","true");return}$("h").removeAttribute("aria-invalid");const fs=$("s").value,fe=$("e").value,match=fs&&fe&&Math.abs(durH(fs,fe)-h)<0.01;
+$("add").onclick=()=>{const h=parseFloat($("h").value);if(!(h>0&&h<=24)){err("err_hours");$("h").setAttribute("aria-invalid","true");return}$("h").removeAttribute("aria-invalid");const fs=$("s").value,fe=$("e").value,match=fs&&fe&&(tUser||Math.abs(durH(fs,fe)-h)<0.01);
   commit({h:h,s:match?fs:"",e:match?fe:""})};
-$("h").oninput=()=>{const v=parseFloat($("h").value),a=$("s").value,b=$("e").value;if(a&&b&&Math.abs(durH(a,b)-v)>=0.01){$("s").value="";$("e").value=""}};
+$("h").oninput=()=>{const v=parseFloat($("h").value),a=$("s").value,b=$("e").value;if(a&&b&&!tUser&&Math.abs(durH(a,b)-v)>=0.01){$("s").value="";$("e").value=""}};
 $("off").onclick=()=>commit({h:0,s:"",e:"",off:1});
 $("prem").onchange=()=>{db.prem=$("prem").checked;save();render()};
 $("ot").onchange=()=>{db.ot=$("ot").checked?1:0;if(db.ot&&!db.pr){db.prp="typ";db.pr=Object.assign({},PRESETS.typ)}save();render()};
@@ -149,7 +150,7 @@ function renderChips(){
     b.onclick=()=>quick(x.s,x.e,h);el.append(b)});
   el.style.display=el.children.length?"":"none";
 }
-function syncShift(){const x=SH()[0];if(x&&shH(x)>0){$("s").value=x.s;$("e").value=x.e;$("h").value=shH(x)}}
+function syncShift(){const x=SH()[0];tUser=false;if(x&&shH(x)>0){$("s").value=x.s;$("e").value=x.e;$("h").value=shH(x)}}
 function renderShifts(){
   const L=$("shl");if(L.contains(document.activeElement))return;L.innerHTML="";
   SH().forEach((x,i)=>{const r=document.createElement("div");r.className="shr";
